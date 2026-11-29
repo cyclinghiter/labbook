@@ -1,0 +1,609 @@
+{
+ "date": "2026-11-29",
+ "window": {
+  "start": "2026-11-28T21:00:00+09:00",
+  "end": "2026-11-29T21:00:00+09:00",
+  "partial": false
+ },
+ "generated_at": "2026-11-29T21:00:10+09:00",
+ "sessions": [
+  {
+   "session": "33c50f70",
+   "title": "Dissertation 1장 검토",
+   "cwd": "2026/Dissertation",
+   "project_guess": "PLOIM",
+   "n_prompts": 13,
+   "dropped_prompts": 0,
+   "turns": [
+    {
+     "t": "11-28 21:56",
+     "prompt": "1. 이미 주입과 injection의 지연에 대해서 테스트된 결과가 있으니, 그걸 한번 보내줘봐. 그리고 이 자체에서 보조 변수 없이, N개의 위상만 가지고 계산을 할 수 있다는건 매우 큰 진전이라고 설득해줘. 간단하게 답변서를 작성해서 3명에게 보내줘봐",
+     "reply": "2차 라운드 결과, 'N개 위상, 보조 변수 없음' 논거는 그대로는 받아들여지지 않았습니다. 판정도 나빠져서 A와 B는 PRL로는 reject하고 다른 학술지로의 이관을 권했습니다. | 심사위원 | 1차 | 2차 | |---|---|---| | A (OIM 하드웨어) | major | PRL reject, Phys. Rev. Applied로 이관 권고 (PRL에 남기면 major) | | B (지연, 진동자 물리) | major | PRL reject, PR Applied / PRE / PRR에서 minor (PRL에 남기면 major) | | C (dSB) | major | major (메커니즘 대조군이 뒷받침하면 PRL, 아니면 이관) | **해결로 인정받은 것 (셋 다):** 동기를 동역학 진술로 바꾼 것, dSB와의 대응을 밝힌 것, 틀을 정직하게 바꾼 것, injection 경로 식, 그림 3(b) 문장입니다. ## 'N개 위상' 논거가 막힌 이유 - **SB와의 비교가 …"
+    },
+    {
+     "t": "11-28 22:16",
+     "prompt": "흠... 너도 이게 PRL에 약하다고 봐?",
+     "reply": "네, 지금 원고(v10.1) 그대로라면 저도 PRL에는 약하다고 봅니다. 심사위원 판정을 따라서가 아니라, 제가 직접 확인한 사실들이 그쪽을 가리킵니다. **약하다고 보는 이유 (강한 것부터)** 1. **보여 준 진전이 '동등'입니다.** PRL은 명확한 진전을 요구합니다. - dOIM은 dSB와 지수가 같고 1.7–2.1배 느립니다. - Gset은 45로 dSB/w_i와 같고 AHC 46보다 하나 적습니다. 평면 그래프에서의 이점도 w_i의 효과일 가능성이 있습니다. - 진짜 물리 기계인 아날로그 phase-lag OIM은 지수가 잡음 OIM과 같습니다. - 성능만으로는 근거가 되지 않습니다. 2. **'이미 있는 지연을 자원으로'라는 이야기가 약해졌습니다.** - α ≈ π/4 ± 0.1π로 설계해야 하는 지연입니다. - injection 경로 위상은 π/16 안에 맞춰야 합니다. - 진동수 퍼짐의 허용치는 N^(−1/2)로 엄해집니다. - 하드웨어를 보여 주는 결과 없이 이…"
+    },
+    {
+     "t": "11-28 22:17",
+     "prompt": "LeLeu는 애초에 아날로그가 아니지 않나? error variable 자체가 피드백을 필요로하는데 무슨 소리야",
+     "reply": "맞습니다. 제가 틀렸습니다. Leleu 2019(우리 [14])는 아날로그 하드웨어 결과가 아닙니다. 논문 스스로 \"analog bistable systems, even when simulated on a classical computer\"라고 쓰고, 결과도 CPU 시뮬레이션입니다. 하드웨어로 옮기려면 오차 변수를 측정-되먹임 루프(CIM의 FPGA)에서 계산해야 합니다. 후속 CAC 논문([15])도 FPGA 구현입니다. 그런데 저는 \"Leleu는 아날로그 계에서 경쟁력 있는 스케일링을 냈고, 우리는 디지털 되먹임 변형에서만 낸다\"고 대비했습니다. 확인하지 않은 대비였고, 사실이 아닙니다. **판단이 이렇게 바뀝니다** - **제가 '가장 아프다'고 한 차이는 사라집니다.** dOIM이 스핀마다 디지털 되먹임(h = Js)을 쓴다는 점은 AHC가 실린 PRL 선례와 같은 부류입니다. - **AHC에 비해서는 오히려 유리한 점이 있습니다.** AHC는 되먹임에 더해 스핀마다 오차 …"
+    },
+    {
+     "t": "11-28 22:32",
+     "prompt": "정리해서 다시 답변해볼래? 내 생각에는 지금 이 우려들이 과하다고 보는데",
+     "reply": "3차 라운드도 끝났습니다. 등급은 그대로지만, 이번에는 우리 반박이 상당 부분 먹혔습니다. | 심사위원 | 3차 판정 | 달라진 점 | |---|---|---| | A | PRL 아님, PR Applied나 PRE로 이관 | '회전이 운동량의 역할을 한다'는 \"largely convincing\"이라고 했습니다. AHC가 비슷한 메커니즘 논문으로 PRL에 실렸다는 선례도 인정했습니다. | | B | PRL 아님, PRE나 PRR에서 minor–moderate | 자기 비판 두 개를 철회했습니다: fan-out 허용치(자기 분석이 틀렸다고 인정), '기존 OIM보다 정밀도 요구가 엄해진다'. dOIM injection 위상에 대한 우리 논거는 \"convincing\"이라고 했습니다. | | C | major, PRL은 조건부 | '회전이 운동량의 역할을 한다'를 \"mostly convincing\"으로 받았습니다. PRL 조건을 구체적으로 제시했습니다. | **받아들여진 것:** 1차 답…"
+    },
+    {
+     "t": "11-28 22:48",
+     "prompt": "운동량을 빼면 애초에 dSB가 아닌데 그걸 뭘 돌려보라는거야",
+     "reply": "찾았습니다. 정말 필요한 대조군인 'SK에서 회전을 뺀 dOIM에 크기마다 조율한 잡음'이 11-21에 이미 돌려져 있었고, 결과도 우리에게 유리합니다. 말씀이 맞습니다. 운동량을 뺀 dSB는 dSB를 망가뜨린 기계라 돌릴 이유가 없습니다. 답변서에 그걸 \"추가하겠다\"고 쓴 것은 제 실수입니다. 필요한 대조군은 **우리 기계에서 회전을 뺀 것**, 곧 lag-off dOIM입니다. 그리고 그 데이터가 이미 있었습니다(`theory/mech_20261118/out/sk_reanalysis_binoff.log`). **SK, 회전을 뺀 dOIM(lag-off dOIM)에 크기마다 최선의 잡음 설정을 고른 결과** - **지수:** b = 0.389 ± 0.019(N ≤ 768)입니다. 같은 범위에서 지연이 있는 dOIM은 0.249, dSB는 0.232입니다. - **TTS 차이:** 지연 dOIM보다 3.9배(N = 64)에서 60배(N = 768)로 벌어집니다. N = 1024에서…"
+    },
+    {
+     "t": "11-28 22:56",
+     "prompt": "한 번 보내봐. 다만 본문은 전혀 수정하지 마. 리뷰 라운드 중간에는 수정하지 않기로 했잖아",
+     "reply": "4차 라운드가 끝났습니다. 핵심 결과 하나는 셋 모두에게 인정받았지만, 판정 자체는 크게 바뀌지 않았습니다. | 심사위원 | 4차 판정 | |---|---| | A | PR Applied로 이관 권고 (PRL에 남기면 major) | | B | PRL은 아님. 틀을 다시 짜면 PRE나 PRR에서 minor | | C | 형식상 major, 원칙적으로 남은 반대는 없음. 조건을 채우면 PRL 가능 | **셋 다 인정한 것:** 우리 기계에서 회전을 빼면 잡음을 크기마다 조율해도 지수가 나빠집니다(Δb ≈ 0.15). 지금까지 받은 것 가운데 가장 확실한 인정입니다. 회전을 밖에서 정해 줘도 같은 지수가 나오므로, 메커니즘은 '회전'이고 지연은 그 회전을 만드는 원천이라는 데도 셋이 동의했습니다. **제가 저지른 실수 (셋 다 잡아냄):** - 답변서 표의 phase-lag dOIM 값을 11-21의 예전 run(멈춤 규칙 없음)에서 가져오고는 \"그림 4(b)와 같은 프로토콜\"이라고 …"
+    },
+    {
+     "t": "11-28 23:18",
+     "prompt": "근데 임팩트가 적다는거잖아. 난 아예 이해가 안되네.",
+     "reply": ""
+    },
+    {
+     "t": "11-28 23:18",
+     "prompt": "근데 임팩트가 적다는거잖아. 난 아예 이해가 안되네. 왜냐면 내가 계속 얘기를 해도 항상 모든 데이터를 경계선으로 얘기하는데... 이거 네 학습 문제야 아니면 진짜 글이 애매한거야",
+     "reply": "이 판단을 기록해 두었습니다. 심사 skill과 메모리 모두에, 패널은 사실 검증에만 쓰고 임팩트와 학술지 판정은 전하지 않는다고 적었습니다. 원고에서 실제로 고칠 곳 세 가지(지연의 역할을 처음부터 명시, '충돌' 문장, 프로토콜 통일)는 리뷰 라운드가 끝났으니, 말씀해 주시면 다음 버전에 반영하겠습니다."
+    },
+    {
+     "t": "11-29 01:12",
+     "prompt": "아니 안고칠거야. 심사가 좀 공정했으면 좋겠어",
+     "reply": "공정한 심사 절차를 심사 skill에 넣었습니다(`references/fair-panel.md`). 앞의 다섯 원인을 각각 막도록 짰습니다. | 원인 | 막는 방법 | |---|---| | 경쟁 논문 공저자 페르소나와 '엄격하게' 지시 | 이해충돌 없는 같은 분야 전문가 둘과 인접 분야 일반 물리학자 하나. 어조는 지시하지 않고 실제 학술지의 심사 요청 문구만 씀 | | 기준점 없는 'PRL 수준' | 같은 종류의 출판된 PRL Letter 2–4편을 기준 집합으로 줌. 중요도, 새로움, 증거의 강도를 그 집합과 비교해서 낮음/비슷함/높음으로 매기게 함 | | 골대 이동 | 1차 보고서에서 수락 조건을 닫힌 목록으로 적게 하고, 이후 라운드는 그 목록으로만 판정함. 새 조건은 새 정보에서 나올 때만 출처를 밝히고 허용함 | | 증거 기준의 비대칭 | 심사위원 자신의 반대 시험에도 표본 크기와 불확도를 적게 하고, 원고보다 작은 표본이면 '단서'로만 쓰게 함 | | 같은 모델, 종합…"
+    },
+    {
+     "t": "11-29 14:35",
+     "prompt": "일단 skill 업데이트 된거 있는지 체크해주고, 지금 Sejongfellowship 폴더 안에 있는 skills_bundle이 현재 있는 스킬과 같은건지 체크해줘. 다르다면 다시 zip으로 만들어줘. 그 이후에 원고와 supplementary를 이 글쓰기 기준에 맞춰서 다시 한번 읽어보고 점검해보자.",
+     "reply": "묶음은 11-28 17:52에 만들어졌습니다. 지금의 skill과 자료(원칙 파일, 피드백 기록)를 하나씩 비교합니다."
+    },
+    {
+     "t": "11-29 14:40",
+     "prompt": "항상 기준이 될만한 레퍼런스들을 많이 잡아서 읽어보고 그 포맷을 활용하도록 skill을 수정해줄래? 단순 스킬이 아니라, 내가 저장해둔 레퍼런스들 있잖아",
+     "reply": "세 가지를 마쳤습니다. skill에 \"저장된 레퍼런스를 여러 편 읽고 그 틀을 쓴다\"는 절차를 넣었고, 번들을 다시 묶었고, 그 절차로 원고를 점검했습니다. ## 1. skill과 번들 - **수정 전 확인:** 번들은 당시 skill과 완전히 같았습니다. 번들을 만든 뒤 바뀐 파일도 없었습니다. - **수정한 것:** - 도구 `reading_packet.py`를 새로 만들었습니다(`prose-reference-library`). 말뭉치 `~/study/writing_refs`에서 같은 부분(초록, 서론, 기여 문단, 식을 이끄는 문장, 결과, 결론, 캡션)을 8–12편씩 뽑아 나란히 놓은 읽기 묶음을 만듭니다. 한국어는 선생님이 직접 쓰신 Letter 원고와 제안서·보고서의 서술 문단을 뽑습니다. - 절차를 필수 단계로 넣었습니다: 묶음을 끝까지 읽기 → 틀 기록 작성 → 그 틀로 쓰거나 감사 → 읽은 글 목록 보고. 한 부분에 6편 이상, 그 가운데 지도교수님 글 3편 이상이…"
+    },
+    {
+     "t": "11-29 20:11",
+     "prompt": "v11로 빌드하자. 한국어 / 영어 버전 모두 그 기준대로 수정하고, supplementary로 같이 수정해야해",
+     "reply": ""
+    },
+    {
+     "t": "11-29 20:14",
+     "prompt": "구조까지 고쳐줘 당연히",
+     "reply": "v11을 빌드했습니다. Letter와 보충 자료를 영어·한국어 모두 고쳤고, 식·수치·인용·그림·표는 바뀌지 않은 것을 빌드에서 확인했습니다(인용 54개, 참고문헌 번호와 첫 인용 순서 그대로). ## Letter: 구조 | 곳 | v10.1 | v11 | |---|---|---| | 초록 | 8문장 233단어 | 6문장 176단어: 문제 → \"We show\" → 회전 → 임계값 → 국소 최솟값 → 수치 | | 서론의 기여 | 세 문단, we 두 번 | 한 문단: \"In this Letter, we … We show … We further show …\" | | '충돌' 문단 | 6문장 | 5문장. 마지막 문장(\"이진 위상과 낮은 에너지를 함께 얻을 수 없다\")만 뺌 | | 지수 다섯 개 | 서론과 결과에 두 번 | 결과 문단에 한 번. 맞춤식도 거기서 exp(a + b√N)로 한 번 정의 | | 결론 첫 문단 | 현재형 네 문장 | \"In this Letter, we have sh…"
+    }
+   ],
+   "edited_files": [
+    "2026/PLOIM/paper/work/referee_20261128/panel_report.ko.md",
+    "2026/PLOIM/paper/work/referee_20261128/response_round1.md",
+    "2026/PLOIM/paper/work/referee_20261128/response_round2.md",
+    "2026/PLOIM/paper/work/referee_20261128/response_round3.md",
+    "2026/PLOIM/paper/work/v11_audit/reading/format_sheet.md",
+    "2026/PLOIM/paper/work/v11_audit/AUDIT_v10.1_v10.3.ko.md",
+    "2026/PLOIM/paper/work/v11/make_v11.py",
+    "2026/PLOIM/paper/work/v11/edit_sm_text_v11.py"
+   ],
+   "n_edited_files": 8
+  },
+  {
+   "session": "0acdf88a",
+   "title": "Dissertation 1장 검토 ⑂",
+   "cwd": "2026/Dissertation",
+   "project_guess": "Dissertation",
+   "n_prompts": 22,
+   "dropped_prompts": 0,
+   "turns": [
+    {
+     "t": "11-28 22:42",
+     "prompt": "지금 얻어진 퀄리티 그대로 유지할 수 있게 핵심들을 요약해서 스킬들에 정리해줘",
+     "reply": "그림 다섯 개를 처음부터 다시 설계하고 본문을 v13으로 다시 썼습니다. 1–7절은 10쪽 맨 끝에서 끝나 여유가 없으므로, 글을 더하면 다른 곳을 줄여야 합니다. 독립 심사위원 채점은 v12가 74/100이었고, 그 지적을 반영한 판이 v13입니다(v13 자체는 다시 채점하지 않았습니다). ## 그림 (`figs_v3/fig1.png` ~ `fig5.png`) 1. **문제**: Max-Cut 그래프 → 이징 스핀 → 진동자 위상으로 이어지는 사다리, Blender로 만든 3D 에너지 지형(처음 만난 최솟값에 멈춘 공과 가장 낮은 최솟값까지의 경로), G22 실제 데이터, 연상 기억 예와 저장 용량. 2. **원리**: 기존 방식과 본 연구를 두 열로 비교(식, 신호 흐름, 실제 스핀 래스터)하고 논문 데이터 여섯 패널을 붙였습니다. 3. **하드웨어**: 배열 구조, 셀 회로도, 부품 배치를 축척대로 설계한 PCB 렌더와 셀 확대, 측정 구성, 회로 시뮬레이션이 예측하는 신호 …"
+    },
+    {
+     "t": "11-28 23:06",
+     "prompt": "home은 얼마나 남았어? tmp는 한번 정리해주라",
+     "reply": "`/home`은 159 GB 남았습니다(819 GB 중 80% 사용). 부족한 쪽은 `/tmp`가 올라가 있는 루트 디스크이고, 정리 후 3.6 GB가 남았습니다(정리 전 3.2 GB, 여전히 95%). ## 지운 것 (약 342 MB) - 오래된 임시 다운로드 파일 `tmp*.grib2` 368개(325 MB): Hanhwa 쪽 코드가 받아 놓고 지우지 않은 파일로, 4일 이상 지났고 열어 둔 프로세스가 없었습니다. - 3일 이상 지난 이름 없는 `tmp*` 15개, 10월 말~11월 초의 렌더·FEM 임시 폴더(`m4_render_*`, `m4_fem_*`), 옛 LibreOffice 프로필 등 약 17 MB. - 이 작업의 중간 산출물(`/home` 쪽 작업 폴더 29 MB). 3일 안에 만들어졌거나 프로세스가 열어 둔 것은 건드리지 않았습니다. ## 남은 것 (`/tmp` 8.5 GB) 대부분 지금도 돌고 있는 다른 세션의 작업 폴더라서 지우지 않았습니다. | 항목 | 크기…"
+    },
+    {
+     "t": "11-28 23:12",
+     "prompt": "어느정도가 통과 기준이라고 보여? 이 글을 초안으로 해서 수정했을 때 가능한 정도의 임팩트가 있다고 봐?",
+     "reply": "제 판단부터 말씀드리면, **지금 판 그대로는 통과선 아래이거나 경계에 있습니다.** 수정하면 경쟁권에는 들어갈 수 있다고 봅니다. 다만 몇 점을 더 받을지는 문장 손질보다 세 가지 사실이 정하고, 그중 둘은 글로 고칠 수 없습니다. ## 통과 기준으로 알 수 있는 것 - **평가는 온라인 서면 한 번뿐입니다.** 발표나 면접이 없어서 계획서와 그림이 전부입니다. 배점은 창의성·도전성 50, 내용·방법 20, 사업 목적 10, 연구자 10, 활용 10입니다. - **선정 규모가 줄었습니다.** 2027년 1차 공고의 국내트랙은 170개 내외입니다. 2026년 상반기에는 국내트랙 300개를 선정했다고 보도됐습니다. 경쟁률과 선정률은 공식 자료를 찾지 못했습니다. - **80점이 하나의 경계로 보입니다.** 공고의 우대 조항에 \"'추천' 이상(온라인 서면평가는 80점 이상)\"이라는 문구가 있습니다. 그래서 80점 미만은 추천권 밖으로 다루는 것으로 읽힙니다. 선정 규모가 줄었으니 실제…"
+    },
+    {
+     "t": "11-29 01:20",
+     "prompt": "지금 보면, 문체와 양식이 내가 그동안 서류작업했던것과 거의 맞지 않아. SejongFellowship/archive 폴더 안에 내가 그동안 작성했던 연차보고서와 최종보고서를 두었어. 이 레퍼런스를 바탕으로 문체를 나에 맞게 정리해줄래? 우선 이 형식대로 보고서 / 제안서 skill 부터 업데이트 해줘. 그리고 보면 dissertation 폴더 안에 sources/자료 안에도 많은 보고서들이 있어. 이건 우리가 통과된거니까, 문체와 서술 방식 같은 것을 이 형식대로 쓰는게 좋겠어. 우선 저 보고서들을 분석해줄래? 그리고 공통적인 특징들을 뽑아서 하나하나 스킬로 만들어줘. 어투 / 문장 표현 / 단어 선택 등등",
+     "reply": ""
+    },
+    {
+     "t": "11-29 01:20",
+     "prompt": "지금 보면, 문체와 양식이 내가 그동안 서류작업했던것과 거의 맞지 않아. SejongFellowship/archive 폴더 안에 내가 그동안 작성했던 연차보고서와 최종보고서를 두었어. 이 레퍼런스를 바탕으로 문체를 나에 맞게 정리해줄래? 우선 이 형식대로 보고서 / 제안서 skill 부터 업데이트 해줘. 그리고 보면 dissertation 폴더 안에 sources/자료 안에도 많은 보고서들이 있어. 이건 우리가 통과된거니까, 문체와 서술 방식 같은 것을 이 형식대로 쓰는게 좋겠어. 우선 저 보고서들을 분석해줄래? 그리고 공통적인 특징들을 뽑아서 하나하나 스킬로 만들어줘. 어투 / 문장 표현 / 단어 선택 등등. 완료되면 보고해줘",
+     "reply": "과거 서류를 분석해서 `rfp-report-writing` 스킬을 그 문체 기준으로 바꿨습니다. v13 본문은 아직 옮기지 않았습니다. ## 분석한 문서 - 선정된 중견연구 제안서(RS-2025-00514894)와 그 초안 - 연차보고서 3종(2023, 2024, 2026.1) - 최종보고서(v2_hj) - 엑스픽 창업기업 최종보고서, 팁스 발표 자료, 3단계 평가 자료 ## 뽑은 공통 특징 - **어투**: 번호 체계 아래 명사구 소제목을 두고, 도입 한두 문장 뒤에 개조식 목록을 놓습니다. - 목록은 \"…개발\", \"…확보\", \"…검증\" 같은 명사 종결이나 \"~함/~음\"으로 끝납니다. - 성과는 \"~하였다\"(63회, \"했다\"는 0회), 계획은 \"~한다\", \"~할 예정이다\", \"~하고자 한다\"입니다. - **문장 표현**: 되풀이되는 틀이 있습니다. - 목표: \"본 연구는 A를 구현하고 … C를 확보하는 것을 최종 목표로 한다.\" - 성과: \"본 연구에서는 …을 개발하였다\" → \"…"
+    },
+    {
+     "t": "11-29 01:32",
+     "prompt": "바로 진행하자. 추가로, 여기서 한국어 논문 서술에서도 쓸만한 내용들은 가져오자. 이것도 같이 진행하자. 별도의 폴더에서 이 분석을 해줄래? 영어 서술도 레퍼런스를 많이 잡으면 좋겠는데... 최고 수준의 수학/물리학자/공학자/인공지능 학자 몇명과 + 우리 교수님 논문들을 레퍼런스로 잡으면 어떨까 싶어. 그것들도 스킬로 만들면 엄청 좋을 것 같은데",
+     "reply": ""
+    },
+    {
+     "t": "11-29 01:33",
+     "prompt": "바로 진행하자. 추가로, 여기서 한국어 논문 서술에서도 쓸만한 내용들은 가져오자. 이것도 같이 진행하자. 별도의 폴더에서 이 분석을 해줄래? 영어 서술도 레퍼런스를 많이 잡으면 좋겠는데... 최고 수준의 수학/물리학자/공학자/인공지능 학자 몇명과 + 우리 교수님 논문들을 레퍼런스로 잡으면 어떨까 싶어. 레퍼런스 학자들은 너가 정해서 수집을 에이전트한테 먼저 보내놓자. 그것들도 스킬로 만들면 엄청 좋을 것 같은데",
+     "reply": ""
+    },
+    {
+     "t": "11-29 01:33",
+     "prompt": "바로 진행하자. 추가로, 여기서 한국어 논문 서술에서도 쓸만한 내용들은 가져오자. 이것도 같이 진행하자. 별도의 폴더에서 이 분석을 해줄래? 영어 서술도 레퍼런스를 많이 잡으면 좋겠는데... 최고 수준의 수학/물리학자/공학자/인공지능 학자 몇명과 + 우리 교수님 논문들을 레퍼런스로 잡으면 어떨까 싶어. 레퍼런스 학자들은 너가 정해서 수집을 에이전트한테 먼저 보내놓자. 파인만은 반드시 포함했으면 좋겠어. 그것들도 스킬로 만들면 엄청 좋을 것 같은데",
+     "reply": "요청하신 세 가지를 모두 마쳤습니다: 세종 본문 v14(서류 문체), 한국어 논문 서술 분석과 스킬 반영, 영어 레퍼런스 103편 수집과 새 스킬 `prose-reference-library`. 세종 본문과 한국어 분석은 앞서 보고드린 그대로이고, 아래는 수집이 끝난 뒤 달라진 것입니다. ## 영어 레퍼런스와 스킬 (최종) - **말뭉치**: `~/study/writing_refs/`에 103편, 약 43만 단어. 색인은 `README.md`에 있습니다. | 분야 | 편수 | 주요 저자 | |---|---|---| | 지도교수 | 19 | Q-Han Park (전문 12, 발췌 7) | | 물리 | 25 | 파인만 6, 와인버그, 머민, 앤더슨, 다이슨, 퍼셀 | | 수학 | 12 | 타오, 서스턴, 커누스, 할모스 | | 공학 | 10 | 섀넌, 램포트, 해밍 | | 인공지능 | 23 | 힌턴, 허카이밍, 벵지오, 서튼, MacKay | | 연구실 주제 | 14 | Hopfiel…"
+    },
+    {
+     "t": "11-29 02:31",
+     "prompt": "오늘 작성된 스킬들 리스트 뽑아주고, 하나 복제해줄래? 어디서든 들고다닐 수 있게, sejong fellowship 폴더 안에 옮겨서 압축해줘. 이걸 구성할 때 필요했던 자료들도 함께",
+     "reply": "오늘 만든 스킬 5개와 근거 자료를 복사해 세종 폴더에 압축해 두었습니다. 압축 파일은 무결성 검사를 통과했고, 설치 스크립트는 임시 홈 폴더에서 돌려 확인했습니다. ## 오늘 만든 스킬 (5개) | 스킬 | 만든 시각 | 쓰는 때 | |---|---|---| | `physics-paper-writing` | 06:08 | 물리 논문·SM·학위논문을 쓰고 고치고 번역할 때. 오늘 한국어 원고의 기준 글과 문장 틀을 더했습니다 | | `rfp-report-writing` | 09:19 | 연구계획서, 연차·최종 보고서. 선생님 서류 문체 6편과 문체 점검 스크립트 | | `physics-paper-review` | 10:07 | 투고 전 모의 심사, 격리한 심사위원 패널 | | `figure-reference-library` | 10:13 | 논문·제안서 그림 설계와 제작. 통과한 그림 5장의 템플릿 | | `prose-reference-library` | 17:10 | 영어 과학 …"
+    },
+    {
+     "t": "11-29 02:37",
+     "prompt": "업로드는 안할거야. 아 근데, skill에서 하나 업데이트하고 그림도 다시 그려야하는게 있어. 수식을 글자로 쓰면 안된다는거야. 유니코드가 아니라, 진짜 수식 작업을 해서 올려야해. 각각 적당한 위치에 넣어야해. 그렇게 해야 퀄리티가 있어보여. 그리고, fig 3 / 4 / 5 에는 글자가 엄청 많은데, 그래도 괜찮긴 한데 너무 길어. 이걸 다 읽기는 좀 어려운 느낌이라고 해야하나.",
+     "reply": "그림 다섯 장을 실제 수식 조판으로 다시 그렸고, 본문도 수식 객체로 바꾼 v15를 만들었으며, 그 원칙을 스킬들에 반영했습니다. v15는 1–7절이 10쪽 안에 들어갑니다. ## 그림 (`SejongFellowship/figs_v3/fig1–5.png`) - **수식**: 식은 LaTeX로 조판해 넣었습니다. 축 이름과 라벨 속 기호도 수식 글꼴로 바꿨고, 셀 회로도도 같은 글꼴로 다시 그렸습니다. - **식의 위치**: - 그림 1: 이징 에너지는 스핀 그림 바로 아래. - 그림 2: 두 머신의 운동 방정식은 각 열 맨 위, 회전과 임계값 식은 패널 c·d의 제목 줄. - 그림 3: 결합 합산식은 crossbar 아래, 2f₀ 채널 식은 그 블록 안. - 그림 4: 임계값 식은 '1 Principle' 상자 안, FPGA 연산은 각 블록 안. - 그림 5: 고차 결합 에너지와 국소장 식은 해당 칸. - **그림 3·4·5의 글자**: 칸 아래 두 줄짜리 설명을 한 줄 라벨로 줄…"
+    },
+    {
+     "t": "11-29 02:56",
+     "prompt": "그 혹시 이거 재작성할 때 스킬 활용한거야?",
+     "reply": "부분적으로만 썼습니다. v14 문체 변환은 스킬을 따라 했고, 오늘 저녁의 수식·그림 수정은 스킬을 다시 읽지 않고 선생님 말씀에서 바로 작업한 뒤 스킬을 나중에 고쳤습니다. - **v14 (서류 문체 변환)**: `rfp-report-writing`의 문체 파일(어투, 문장 틀, 단어 대조표, 양식, 변환 예)을 읽고 그 틀로 썼고, 그 스킬의 점검 스크립트로 확인했습니다. - **v15와 그림 (오늘 저녁)**: - 그림은 `figure-reference-library`의 절차(레퍼런스 고르기, 설계서 갱신)를 다시 밟지 않고 기존 스크립트를 고쳤습니다. 렌더를 직접 열어 겹침을 확인하는 단계는 지켰습니다. - 본문에 더한 문장 세 곳은 문체 파일을 다시 펴 보지 않고 썼습니다. - **방금 보완한 것**: - v15에 제안서 점검 스크립트 두 개를 돌렸습니다. 걸린 것은 선행 결과 수치 한 줄과 그림 1 캡션 길이(172자)뿐이고, 둘 다 v14에서도 나온 항목입니다. - 그…"
+    },
+    {
+     "t": "11-29 03:00",
+     "prompt": "다른 작업 진행하자. 혹시 OIM으로 만든 회로, 시간에 따른 에너지 분포랑 실제 에너지 계산해서 알려줄 수 있어?",
+     "reply": ""
+    },
+    {
+     "t": "11-29 03:00",
+     "prompt": "다른 작업 진행하자. 혹시 OIM으로 만든 회로, 시간에 따른 에너지 분포랑 실제 에너지 계산해서 알려줄 수 있어? 지연 유무에 따라서",
+     "reply": "계산했습니다. '에너지'가 두 가지로 읽혀서 둘 다 구했습니다: 계산상의 에너지(스핀의 이징 에너지)와 회로의 실제 전기 에너지(LC 탱크에 저장된 에너지와 소자별 전력). **조건**: 계획서와 같은 회로 모형(1 MHz LC 진동자 128개), SK 인스턴스 하나, 램프 7.96 ms, 같은 무작위 초기 위상 16개로 지연 π/4와 지연 0을 비교했습니다. 트랜지스터 수준 SPICE는 아닙니다. | | 지연 있음 (π/4) | 지연 없음 | |---|---|---| | 끝 이징 에너지 H/N, 16회 중앙값 [10–90 %] | −0.7458 [−0.7568, −0.7306] | −0.7347 [−0.7444, −0.7230] | | 기준값 −0.7568에 도달한 실행 | 6 / 16 | 0 / 16 | | 마지막 스핀 변화 시각, 중앙값 | 4.16 ms (β = 0.37) | 1.86 ms (β = 0.16) | | 끝에서 진동자 하나의 탱크 에너지, 평균 [10–90 %]…"
+    },
+    {
+     "t": "11-29 03:08",
+     "prompt": "평균값 말고 최저 그래프로 만들어야될거같고, 지금 회로 모형은 단순 LC로 한거지? N=128인거고... 근데 트랜지스터 수준에서 구현된 OIM에서도 spice가 제대로 동작하는지도 예비 계산 하나 수행해줄 수 있어?",
+     "reply": "스핀 32개 SPICE 실행이 끝났습니다. 트랜지스터 모형의 진동자로도 회로가 동작하고 지연이 만드는 회전도 이론과 맞지만, 지연의 이득은 이번 계산만으로는 판정할 수 없습니다. ## 32스핀 SK 인스턴스 (트랜지스터 수준, 무작위 출발 8회씩) | | 지연 π/4 | 지연 없음 | |---|---|---| | 끝 에너지 H/N | −0.7403 ×5, −0.7292 ×3 | −0.7403 ×2, −0.7292 ×3, −0.7071 ×3 | | 기준값(−0.7403) 도달 | 5 / 8 | 2 / 8 | | 8회 중 최저 | −0.7403 | −0.7403 | | 마지막 스핀 변화(중앙값) | 1.22 ms | 0.55 ms | | 공통 진동수 이동(지연 없음 대비) | −9.1 … −9.6 kHz (이론 −10.2 … −10.4) | 0 | - **동작**: 발진, 2f₀ 꼬리 주입에 의한 이진 위상 고정, 네트워크 자신의 2차 고조파에서 얻은 주입, 지연에 의한 회전이 모두 …"
+    },
+    {
+     "t": "11-29 03:55",
+     "prompt": "128개로 올리면 얼마나 걸려?",
+     "reply": "지금 재고 있습니다. 진동자 128개 회로를 짧은 구간(20 µs)만 돌려 실제 계산 속도를 측정하는 중이고, 결과가 나오면 바로 알려 드리겠습니다. 지금까지 측정한 값으로 먼저 추정하면 이렇습니다. | 진동자 수 | 어닐 한 번(5.09 ms)의 계산 시간 | |---|---| | 8 | 37–47초 (측정) | | 32 | 12–17분 (측정) | | 128 | 6–18시간 (추정) | - 8 → 32에서 시간이 약 21배 늘었습니다(N의 2.2제곱). 같은 비율이면 128개는 약 6시간이고, 결합 항 때문에 행렬이 꽉 차서 N의 3제곱으로 늘면 약 18시간입니다. - 실행 하나가 코어 하나를 쓰므로 8개를 동시에 돌려도 한 번에 걸리는 시간은 같습니다. 지연 유무 8회씩(16회)이면 두 묶음이라 12–36시간쯤입니다. - 결합을 표현하는 방식을 바꾸거나 다른 행렬 풀이법(KLU)을 쓰면 빨라질 수 있어, 그 두 가지도 함께 재고 있습니다."
+    },
+    {
+     "t": "11-29 03:59",
+     "prompt": "음... 혹시 gpu를 쓰거나 멀티 쓰레딩으로 개선할 방법 없어?",
+     "reply": "128개를 몇 분에 돌리는 시뮬레이터를 만들었고, 지금 두 가지가 백그라운드에서 돌고 있습니다. 끝나면 결과를 보고하겠습니다. ## 지금까지 확인한 것 - **계산 시간**: 직접 적분하는 시뮬레이터로 진동자 128개 × 16회가 약 3분입니다. 짧은 구간을 재서 환산한 값이고, CPU 8스레드를 썼으며 GPU는 쓰지 않았습니다. ngspice는 같은 크기에서 실행 하나에 11–15시간입니다. - **ngspice와의 대조** (두 계산에 같은 MOSFET level 1 모형 사용): - 진동자 하나: 전원 전류 7.65 mA로 동일, 진폭 2 % 차이, 진동수는 ngspice의 시간 간격을 줄이면 같은 값(0.9948 MHz)으로 수렴합니다. - 8진동자 Max-Cut: 두 계산 모두 8번 중 8번 절단 10. 지연이 없을 때는 최종 스핀이 8번 모두 같고, 진폭 범위도 맞습니다(2.83–3.78 V 대 2.85–3.78 V). - 지연이 만드는 회전: 직접 적분 −10.7 kH…"
+    },
+    {
+     "t": "11-29 04:08",
+     "prompt": "병렬 시뮬레이터 자체가 아직 없는거야? 이거 개발만 해도 사람들이 좋아하겠는걸?",
+     "reply": "일반적인 병렬 회로 시뮬레이터는 이미 있습니다. 제가 만든 것은 이 회로 구조에만 맞춘 적분기라서, 새로운 것은 \"시뮬레이터 자체\"가 아니라 훨씬 좁은 범위입니다. ## 이미 있는 것 - **범용 병렬 SPICE**: 상용 fast-SPICE 도구들과 GPU로 소자 계산이나 행렬 분해를 가속하는 연구가 여럿 있고, JAX 기반의 GPU 회로 시뮬레이터(circulax)도 공개되어 있습니다. 여기서 경쟁하는 것은 권하지 않습니다. - **이징 머신 전용 고속 시뮬레이터**: 같은 동기로 만든 것이 이미 있습니다. DROID(2025, Scientific Reports)는 전결합 링 진동자 이징 머신을 HSPICE보다 약 1만 배 빠르게 계산하고 HSPICE와 대조했습니다. \"SPICE가 느려서 전용 시뮬레이터를 만든다\"는 생각 자체는 선점되어 있습니다. - **GPU 진동자 이징 시뮬레이터**: Kuramoto 위상 모형 수준으로는 2025년에 나와 있습니다. ## 빠른 검색으로는 …"
+    },
+    {
+     "t": "11-29 05:10",
+     "prompt": "내 말은 그런 빠른 도구를 활용해서 128개를 검증하는건 힘드냐는말이야",
+     "reply": "ngspice 128개 실행 16개가 모두 끝났습니다. 128개 회로는 ngspice에서 끝까지 돌고 이진 위상으로 끝나지만, 지연 쪽에서 직접 적분(`tsim.py`)과 한쪽으로 치우친 차이가 있어 그 원인을 확인하는 중입니다. ## ngspice만으로 본 128개 인스턴스 1(SA 최저 −0.7333), V_m = 0.06 V, 시작 8개씩, 실행 하나에 2.9–3.8시간입니다. | 최종 H/N | 지연 | 무지연 | |---|---|---| | 최저 | −0.7320 | −0.7140 | | 중앙값 | −0.6926 | −0.6836 | - 같은 시작 위상끼리 짝지으면 8쌍 중 7쌍에서 지연 쪽이 낮고, 1쌍에서 무지연 쪽이 낮습니다. - 두 쪽 모두 SA 최저에는 도달하지 못했습니다. - 지연에 의한 진동수 이동은 −9.2 … −9.8 kHz입니다(이론 −10.0 kHz). - 인스턴스 하나, 시작 8개이므로 통계로 쓰기에는 적습니다. ## 직접 적분과의 대조 | | 무지연…"
+    },
+    {
+     "t": "11-29 13:52",
+     "prompt": "회로도 전체 그려줄 수 있어? 그리고, blender에서 소자들의 디테일이 좀 아쉽고, 실제 회로선이 아예 없는데 혹시 실제 pcb에서 활용할 수 있을정도로 만들 수 있나?",
+     "reply": "8셀 보드를 실제 부품으로 설계해 KiCad의 설계 규칙 검사까지 통과시켰습니다. 최종 렌더 3장은 지금 계산 중이고, 끝나면 확인해서 이어 보고하겠습니다. ## 지금까지 된 것 | 항목 | 결과 | |---|---| | 보드 | 198 × 170 mm, 4층, 부품 520개(실장 512개), 넷 301개 | | 배선 | 약 15 m, 비아 1,014개, 미배선 0 | | KiCad 설계 규칙 검사 | 위반 0, 미연결 0 | | 제작 파일 | 거버 10층, 드릴, 부품표, 부품 좌표 | | 회로 검증(SPICE) | 실제 MOSFET 모형으로 셀 발진, 6셀 이진 위상 고정 확인. 8셀 Max-Cut은 계산 중 | | 16셀 | 같은 스크립트로 생성됨. 첫 시도는 미배선 넷 2개와 간격 위반 6건이 남았고, 고친 뒤 다시 돌리는 중 | 시험 렌더에서는 마스크 아래로 실제 배선이 보이고, 패드·비아·실크와 부품의 리드·단자·마킹이 들어갑니다. 보드 표면은 KiCad가 내보낸 도면 …"
+    },
+    {
+     "t": "11-29 15:37",
+     "prompt": "이 랜더 활용해서 전체 구조를 그림으로 그리고, 그걸로 계획서를 수정하는거 어떻게 생각해?",
+     "reply": "16셀 보드 재생성이 끝났고, 아직 완성은 아닙니다. - **결과**: 291 × 286 mm, 부품 1,365개, 넷 869개, 배선 49 m입니다. 간격 위반은 0건이고, 약 1,400개 연결 가운데 4개가 미배선으로 남았습니다. - **고쳐진 것**: 앞서 나왔던 간격 위반 6건은 격자 반올림 문제였고, 수정 뒤 사라졌습니다. - **남은 원인**: 미배선 4개는 모두 셀 안 지연단 주변입니다. 발진기 코어와 crossbar는 고정 배선으로 정의했지만 지연단은 배선기에 맡겼기 때문입니다. 지연단까지 고정 배선으로 정의하면 셀 타일 전체가 반복 가능한 블록이 되어 이 문제가 없어질 것으로 봅니다(아직 하지 않음). 8셀 보드는 그대로 검사를 통과한 상태입니다. 그림 3 후보를 만들지와 셀 회로도의 추상도는 답을 주시면 바로 진행하겠습니다. 8셀 Max-Cut SPICE와 128개 조인 설정 ngspice는 계속 돌고 있습니다."
+    },
+    {
+     "t": "11-29 18:19",
+     "prompt": "그 구성으로 그림 3 후보 만들어줘. 회로도는 추상도 유지.",
+     "reply": "그림 3 후보를 만들었습니다. `SejongFellowship/figs_v3/fig3_pcb.png`(PDF도 있음)이고, 기존 그림과 같은 크기입니다. 계획서 파일은 건드리지 않았습니다. ## 바뀐 것 - **a 배열 구조**: 2f₀ 채널 상자의 식만 Σv²에서 Σe^{2iθ}로 바꿨습니다. 새 보드에는 제곱기가 없기 때문입니다. - **b 셀 회로도**: 추상도는 그대로입니다. 제곱기 기호만 기능 블록 \"2f₀\"로 바꿨습니다. 옆의 확대 그림은 새 보드의 셀 렌더이고, 라벨은 회로도 기호와 같습니다(L, C, M₁M₂, M₅, all-pass, comparator). - **c 보드**: 배선을 마친 8셀 보드의 렌더입니다. 제목은 \"PCB design (routed, not built)\"이고, 지시선 6개(cells, crossbar, 2f₀ channel, expansion, to FPGA, test ports)와 50 mm 막대를 넣었습니다. - **d, e–h**: 그…"
+    },
+    {
+     "t": "11-29 20:09",
+     "prompt": "우선 v16으로 빌드해줘 10페이지 확인은 안해도 괜찮아.",
+     "reply": "v16을 빌드했습니다. `SejongFellowship/proposal/out/proposal_v16.docx`와 `proposal_v16.pdf`입니다. - **그림 3**: 새 후보(`figs_v3/fig3_pcb.png`)로 교체됐고, 5쪽에 제자리에 들어간 것을 확인했습니다. - **문구 네 곳**: 제안드린 대로 적용했습니다(캡션 (c), 58행의 \"그림 3a, b\", 137행의 \"2차 고조파 성분을 합하여 만들고\", 189행의 \"보드를 배선까지 직접 설계하고\"). - **쪽수**: 따로 맞추지는 않았지만 빌드 결과 1–7절은 그대로 10쪽입니다. - **원본**: v15는 그대로 두었고, 원고는 `proposal/proposal_v16.md`입니다. README와 결정 기록(13차)에 변경 내용을 적어 두었습니다. 실제 부품 8셀 Max-Cut SPICE와 128개 조인 설정 ngspice는 아직 돌고 있습니다."
+    }
+   ],
+   "edited_files": [
+    "2026/SejongFellowship/figs_v2/fig1_final.py",
+    "2026/SejongFellowship/figs_v2/fig2_final.py",
+    "2026/SejongFellowship/figs_v2/fig3_final.py",
+    "2026/SejongFellowship/figs_v2/fig4_final.py",
+    "2026/SejongFellowship/figs_v2/fig5_final.py",
+    "2026/SejongFellowship/proposal/proposal_v11.md",
+    "2026/SejongFellowship/figs_v3/fig1.py",
+    "2026/SejongFellowship/figs_v3/fig2.py",
+    "2026/SejongFellowship/figs_v3/fig3.py",
+    "2026/SejongFellowship/figs_v3/fig4.py",
+    "2026/SejongFellowship/figs_v3/fig5.py",
+    "2026/SejongFellowship/proposal/proposal_v14.md",
+    "2026/SejongFellowship/proposal/_appendix_A_sec4_v14.md",
+    "writing_refs/ko_paper/analysis.ko.md",
+    "writing_refs/ko_paper/README.md",
+    "2026/SejongFellowship/skills_bundle_20261128/README.md",
+    "2026/SejongFellowship/skills_bundle_20261128/install.sh"
+   ],
+   "n_edited_files": 17
+  }
+ ],
+ "file_changes": {
+  "PLOIM": {
+   "count": 143,
+   "ext": {
+    ".md": 48,
+    ".txt": 36,
+    ".py": 24,
+    ".pdf": 10,
+    ".tex": 8,
+    ".docx": 5
+   },
+   "recent": [
+    "2026/PLOIM/paper/WRITING_PRINCIPLES.ko.md",
+    "2026/PLOIM/paper/work/v11/CHANGES_v11.ko.md",
+    "2026/PLOIM/paper/supplement_v11.ko.docx",
+    "2026/PLOIM/paper/work/sm_v59/sm_ref.docx",
+    "2026/PLOIM/paper/supplement_v11.ko.pdf",
+    "2026/PLOIM/paper/work/sm_v59/build_revtex_ko/sm.pdf",
+    "2026/PLOIM/paper/work/sm_v59/build_revtex_ko/sm.log",
+    "2026/PLOIM/paper/work/sm_v59/build_revtex_ko/smNotes.bib",
+    "2026/PLOIM/paper/work/sm_v59/build_revtex_ko/sm.aux",
+    "2026/PLOIM/paper/work/sm_v59/build_revtex_ko/sm.tex",
+    "2026/PLOIM/paper/supplement_v11.docx",
+    "2026/PLOIM/paper/supplement_v11.pdf"
+   ]
+  }
+ },
+ "unregistered_changes": {
+  "2026/SejongFellowship": {
+   "count": 841,
+   "ext": {
+    ".md": 192,
+    ".py": 153,
+    ".pdf": 111,
+    ".png": 105,
+    ".json": 49,
+    ".npz": 49
+   },
+   "recent": [
+    "2026/SejongFellowship/pcb_20261129/spice/_m_wct8mfxr/c.cir",
+    "2026/SejongFellowship/pcb_20261129/spice/_m_2yvqraol/c.cir",
+    "2026/SejongFellowship/pcb_20261129/spice/_m_qnb12k4n/c.cir",
+    "2026/SejongFellowship/pcb_20261129/spice/_m_nnuf5p6r/c.cir",
+    "2026/SejongFellowship/pcb_20261129/spice/_m_eipdv7of/c.cir",
+    "2026/SejongFellowship/pcb_20261129/spice/_m_ccf42rwv/c.cir",
+    "2026/SejongFellowship/pcb_20261129/spice/_m_aywyg63v/c.cir",
+    "2026/SejongFellowship/pcb_20261129/spice/_m_1yc8kdsl/c.cir",
+    "2026/SejongFellowship/skills_bundle_20261128.zip",
+    "2026/SejongFellowship/skills_bundle_20261128/materials/paper_principles/WRITING_PRINCIPLES.ko.md",
+    "2026/SejongFellowship/proposal/README.md",
+    "2026/SejongFellowship/DECISIONS.md"
+   ]
+  },
+  "writing_refs/manifest_A.jsonl": {
+   "count": 1,
+   "ext": {
+    ".jsonl": 1
+   },
+   "recent": [
+    "writing_refs/manifest_A.jsonl"
+   ]
+  },
+  "writing_refs/manifest_D.jsonl": {
+   "count": 1,
+   "ext": {
+    ".jsonl": 1
+   },
+   "recent": [
+    "writing_refs/manifest_D.jsonl"
+   ]
+  },
+  "writing_refs/manifest_C.jsonl": {
+   "count": 1,
+   "ext": {
+    ".jsonl": 1
+   },
+   "recent": [
+    "writing_refs/manifest_C.jsonl"
+   ]
+  },
+  "writing_refs/manifest_B.jsonl": {
+   "count": 1,
+   "ext": {
+    ".jsonl": 1
+   },
+   "recent": [
+    "writing_refs/manifest_B.jsonl"
+   ]
+  },
+  "writing_refs/BRIEF.md": {
+   "count": 1,
+   "ext": {
+    ".md": 1
+   },
+   "recent": [
+    "writing_refs/BRIEF.md"
+   ]
+  },
+  "writing_refs/README.md": {
+   "count": 1,
+   "ext": {
+    ".md": 1
+   },
+   "recent": [
+    "writing_refs/README.md"
+   ]
+  },
+  "writing_refs/_dl_C": {
+   "count": 133,
+   "ext": {
+    ".md": 52,
+    ".html": 49,
+    ".txt": 21,
+    ".pdf": 10,
+    ".bin": 1
+   },
+   "recent": [
+    "writing_refs/_dl_C/karpathy_rnn/excerpt.md",
+    "writing_refs/_dl_C/karpathy_rnn/body.md",
+    "writing_refs/_dl_C/distill_zoomin/body.md",
+    "writing_refs/_dl_C/olah_lstm/body2.md",
+    "writing_refs/_dl_C/olah_lstm/body.md",
+    "writing_refs/_dl_C/alphafold/body.md",
+    "writing_refs/_dl_C/alphafold/main.html",
+    "writing_refs/_dl_C/mackay_interp/body.md",
+    "writing_refs/_dl_C/mackay_interp/para.txt",
+    "writing_refs/_dl_C/mackay_interp/raw.txt",
+    "writing_refs/_dl_C/mackay_interp/paper.pdf",
+    "writing_refs/_dl_C/mackay_interp/record.html"
+   ]
+  },
+  "writing_refs/_tools_D": {
+   "count": 15,
+   "ext": {
+    ".py": 13,
+    ".json": 2
+   },
+   "recent": [
+    "writing_refs/_tools_D/spec_D_part1.json",
+    "writing_refs/_tools_D/spec_D_part2.json",
+    "writing_refs/_tools_D/pdf_clean.py",
+    "writing_refs/_tools_D/bbox_extract.py",
+    "writing_refs/_tools_D/select_paras.py",
+    "writing_refs/_tools_D/ocr_score.py",
+    "writing_refs/_tools_D/layout_split.py",
+    "writing_refs/_tools_D/pdf_columns.py",
+    "writing_refs/_tools_D/finalize.py",
+    "writing_refs/_tools_D/clean_md.py",
+    "writing_refs/_tools_D/qc.py",
+    "writing_refs/_tools_D/extract_abs.py"
+   ]
+  },
+  "writing_refs/_scripts_A": {
+   "count": 22,
+   "ext": {
+    ".py": 13,
+    "(없음)": 5,
+    ".sh": 2,
+    ".txt": 1,
+    ".gz": 1
+   },
+   "recent": [
+    "writing_refs/_scripts_A/unglue.py",
+    "writing_refs/_scripts_A/assemble.py",
+    "writing_refs/_scripts_A/finalize.py",
+    "writing_refs/_scripts_A/ocr2col.py",
+    "writing_refs/_scripts_A/bboxcols.py",
+    "writing_refs/_scripts_A/layout2col.py",
+    "writing_refs/_scripts_A/mdclean.py",
+    "writing_refs/_scripts_A/tex2md.sh",
+    "writing_refs/_scripts_A/arxiv_get.sh",
+    "writing_refs/_scripts_A/baddict.py",
+    "writing_refs/_scripts_A/qual.py",
+    "writing_refs/_scripts_A/bbox2lines.py"
+   ]
+  },
+  "writing_refs/pdf": {
+   "count": 63,
+   "ext": {
+    ".pdf": 63
+   },
+   "recent": [
+    "writing_refs/pdf/tong_2007_qft-chapter1.pdf",
+    "writing_refs/pdf/carver-mead_1987_neural-hardware-for-vision.pdf",
+    "writing_refs/pdf/berry_1994_asymptotics-singularities-reduction-of-theories.pdf",
+    "writing_refs/pdf/coleman_1994_quantum-mechanics-in-your-face.pdf",
+    "writing_refs/pdf/q-han-park_2009_optical-antennas-plasmonics.pdf",
+    "writing_refs/pdf/q-han-park_2000_two-component-bec.pdf",
+    "writing_refs/pdf/q-han-park_1999_painleve-coupled-nls.pdf",
+    "writing_refs/pdf/q-han-park_1998_field-theory-coherent-pulse.pdf",
+    "writing_refs/pdf/q-han-park_1994_deformed-coset-models.pdf",
+    "writing_refs/pdf/tianshi-wang_2019_oim.pdf",
+    "writing_refs/pdf/naeimeh-mohseni_2022_ising-machines-review.pdf",
+    "writing_refs/pdf/timothee-leleu_2019_destabilization-local-minima.pdf"
+   ]
+  },
+  "writing_refs/_dl_D": {
+   "count": 252,
+   "ext": {
+    ".txt": 81,
+    ".json": 31,
+    ".pdf": 23,
+    ".html": 23,
+    "(없음)": 23,
+    ".md": 19
+   },
+   "recent": [
+    "writing_refs/_dl_D/x_ht1985/layout.txt",
+    "writing_refs/_dl_D/x_ht1985/raw.txt",
+    "writing_refs/_dl_D/x_ht1985/paper.pdf",
+    "writing_refs/_dl_D/a_hoptank1985/s2.json",
+    "writing_refs/_dl_D/a_yab1987/abs.txt",
+    "writing_refs/_dl_D/a_yab1987/page.html",
+    "writing_refs/_dl_D/a_yab1987/cj",
+    "writing_refs/_dl_D/f_2507.03354/clean.txt",
+    "writing_refs/_dl_D/f_2507.03354/raw.txt",
+    "writing_refs/_dl_D/f_2507.03354/src/eprint",
+    "writing_refs/_dl_D/f_2507.03354/paper.pdf",
+    "writing_refs/_dl_D/s_cn2001/final.txt"
+   ]
+  },
+  "writing_refs/en": {
+   "count": 103,
+   "ext": {
+    ".md": 103
+   },
+   "recent": [
+    "writing_refs/en/physics/tong/2007_qft-lectures-introduction.md",
+    "writing_refs/en/physics/mermin/1998_what-is-quantum-mechanics-trying-to-tell-us.md",
+    "writing_refs/en/physics/berry/1994_asymptotics-singularities-reduction-of-theories.md",
+    "writing_refs/en/physics/anderson/2002_in-praise-of-unstable-fixed-points.md",
+    "writing_refs/en/engineering/rudolf-kalman/1960_a-new-approach-to-linear-filtering-and-prediction-problems.md",
+    "writing_refs/en/math/donald-knuth/1989_mathematical-writing.md",
+    "writing_refs/en/engineering/claude-shannon/1948_a-mathematical-theory-of-communication.md",
+    "writing_refs/en/math/michael-atiyah/2007_duality-in-mathematics-and-physics.md",
+    "writing_refs/en/math/timothy-gowers/2000_the-two-cultures-of-mathematics.md",
+    "writing_refs/en/engineering/carver-mead/1987_neural-hardware-for-vision.md",
+    "writing_refs/en/physics/purcell/1977_life-at-low-reynolds-number.md",
+    "writing_refs/en/ai/andrej-karpathy/2015_unreasonable-effectiveness-of-rnns.md"
+   ]
+  },
+  "writing_refs/ko_paper": {
+   "count": 14,
+   "ext": {
+    ".md": 6,
+    ".txt": 6,
+    ".py": 2
+   },
+   "recent": [
+    "writing_refs/ko_paper/analysis.ko.md",
+    "writing_refs/ko_paper/README.md",
+    "writing_refs/ko_paper/vocab.md",
+    "writing_refs/ko_paper/vocab.py",
+    "writing_refs/ko_paper/stats.md",
+    "writing_refs/ko_paper/stats.py",
+    "writing_refs/ko_paper/corpus/M_claude_supplement_v10.3.ko.md",
+    "writing_refs/ko_paper/corpus/M_claude_letter_v10.1.ko.md",
+    "writing_refs/ko_paper/corpus/D_proposal_selected.txt",
+    "writing_refs/ko_paper/corpus/D_final_report.txt",
+    "writing_refs/ko_paper/corpus/D_annual_2026.txt",
+    "writing_refs/ko_paper/corpus/P_author_letter_v2.1.2.ko.txt"
+   ]
+  },
+  "writing_refs/analysis": {
+   "count": 3,
+   "ext": {
+    ".md": 1,
+    ".py": 1,
+    ".json": 1
+   },
+   "recent": [
+    "writing_refs/analysis/en_stats.md",
+    "writing_refs/analysis/en_stats.json",
+    "writing_refs/analysis/en_stats.py"
+   ]
+  },
+  "writing_refs/_scripts_C": {
+   "count": 14,
+   "ext": {
+    ".py": 14
+   },
+   "recent": [
+    "writing_refs/_scripts_C/keep_sections.py",
+    "writing_refs/_scripts_C/html2md.py",
+    "writing_refs/_scripts_C/paralines.py",
+    "writing_refs/_scripts_C/joinpages.py",
+    "writing_refs/_scripts_C/pick_lines.py",
+    "writing_refs/_scripts_C/ocrspell.py",
+    "writing_refs/_scripts_C/ocrcols.py",
+    "writing_refs/_scripts_C/wordfix.py",
+    "writing_refs/_scripts_C/postclean.py",
+    "writing_refs/_scripts_C/ltxsrc2md.py",
+    "writing_refs/_scripts_C/mergeblocks.py",
+    "writing_refs/_scripts_C/pdfcols.py"
+   ]
+  }
+ },
+ "git_commits": [],
+ "notes": [],
+ "last_activity": {
+  "fretsim": "2026-04-30",
+  "DiodeUnitDesign": "2026-11-09",
+  "beamnet": "2026-10-30",
+  "BoKo": "2026-11-24",
+  "PLOIM": "2026-11-29",
+  "fullwave": "2026-11-09",
+  "metasurantenna_draw": "2026-10-07",
+  "laggedOIM": "2026-11-09",
+  "RLSA": "2026-11-16",
+  "fdtd_gpu": "2026-10-31",
+  "archive-2026": "2026-11-10",
+  "EMsimulations": "2026-07-21",
+  "Dissertation": "2026-11-24",
+  "CombinatorialOptimization": "2026-10-16",
+  "sunflower_nn": "2026-11-10",
+  "Hanhwa": "2026-11-26",
+  "~2023": "2023-12-20",
+  "2025": "2025-12-22",
+  "2024": "2024-11-19",
+  "CV": "2026-11-23"
+ },
+ "summary": {
+  "headline": "PLOIM Letter는 모의 심사 2–4차를 거쳐 v11(영·한, 보충 자료 포함)로 빌드했고, 미등록 SejongFellowship 계획서는 v13 → v16으로 올리며 회로 SPICE 검증과 8셀 PCB 설계를 했다.",
+  "projects": [
+   {
+    "id": "PLOIM",
+    "done": [
+     "모의 심사 패널(A·B·C)에 답변서를 세 번 보내 2–4차 판정을 받았다(`paper/work/referee_20261128/`); 4차는 A가 PR Applied 이관 권고, B가 PRL 아님(틀을 다시 짜면 PRE/PRR에서 minor), C가 형식상 major·조건을 채우면 PRL 가능이다.",
+     "3차에서 '회전이 운동량의 역할을 한다'는 논거가 A \"largely convincing\", C \"mostly convincing\"으로 받아들여졌고, B는 비판 두 개(fan-out 허용치, 정밀도 요구)를 철회했다.",
+     "회전을 뺀 lag-off dOIM 대조군이 11-21에 이미 계산돼 있음을 찾아(`theory/mech_20261118/out/sk_reanalysis_binoff.log`) 4차 답변에 썼다: SK 지수 b = 0.389 ± 0.019(N ≤ 768), 지연 dOIM 0.249, dSB 0.232이고, 세 심사위원 모두 회전을 빼면 지수가 나빠진다(Δb ≈ 0.15)는 것을 인정했다.",
+     "Leleu 2019([14])는 아날로그 하드웨어가 아니라 CPU 시뮬레이션 결과임을 확인해, dOIM의 디지털 되먹임을 약점으로 본 대비를 거뒀다.",
+     "저장된 레퍼런스를 읽는 새 절차로 원고와 보충 자료를 점검했다(`paper/work/v11_audit/AUDIT_v10.1_v10.3.ko.md`, `reading/format_sheet.md`).",
+     "v11을 빌드했다: Letter와 보충 자료를 영어·한국어 모두 구조까지 고쳤고(초록 8문장 233단어 → 6문장 176단어, 서론 기여 세 문단 → 한 문단, 지수 다섯 개는 결과 문단에 한 번만), 식·수치·인용(54개)·그림·표가 그대로임을 빌드에서 확인했다."
+    ],
+    "issues": [
+     "4차 답변서 표의 phase-lag dOIM 값을 11-21 예전 run(멈춤 규칙 없음)에서 가져오고 \"그림 4(b)와 같은 프로토콜\"이라고 적은 실수를 세 심사위원이 모두 지적했다.",
+     "패널 A·B는 4차까지 'PRL 아님'을 유지했고 Claude도 v10.1 그대로는 PRL에 약하다고 봤으나, 연구자는 우려가 과하고 심사가 공정하지 않다고 판단했다.",
+     "패널에서 나온 수정 세 가지(지연의 역할을 처음부터 명시, '충돌' 문장, 프로토콜 통일)는 연구자가 고치지 않기로 했는데(11-29 01:12), v11에서 '충돌' 문단의 마지막 문장이 빠졌다(6 → 5문장); 의도한 변경인지 확인 필요."
+    ],
+    "next": []
+   }
+  ],
+  "other": [
+   "SejongFellowship(미등록, 파일 841개 변경) 계획서: 본문을 v13(그림 다섯 개 재설계) → v14(과거 서류 문체) → v15(본문 수식 객체, 그림 수식 LaTeX 조판, 그림 3·4·5 설명을 한 줄 라벨로 축약) → v16(그림 3을 `figs_v3/fig3_pcb.png`로 교체, 문구 네 곳)으로 올렸다; v16은 `proposal/out/proposal_v16.docx`·`proposal_v16.pdf`이고 1–7절은 10쪽이다.",
+   "SejongFellowship 통과 가능성: 독립 채점은 v12가 74/100이고 v13은 다시 채점하지 않았으며, 공고 문구상 온라인 서면평가 80점이 경계로 읽히고 2027년 1차 국내트랙 선정은 170개 내외라, v13 시점 판은 통과선 아래이거나 경계라는 판단이었다.",
+   "SejongFellowship 회로 계산(지연 π/4 대 0): LC 모형 N = 128(SK 인스턴스 하나, 시작 16개)에서 끝 이징 에너지 H/N 중앙값 −0.7458 대 −0.7347, 기준값 −0.7568 도달 6/16 대 0/16이었고, 트랜지스터 수준 SPICE 32스핀(시작 8개씩)에서는 기준값 −0.7403 도달 5/8 대 2/8, 진동수 이동 −9.1 … −9.6 kHz(이론 −10.2 … −10.4)였다.",
+   "SejongFellowship 128개 검증: 직접 적분 시뮬레이터 `tsim.py`를 만들어 ngspice와 대조했고(128개 × 16회 약 3분, 짧은 구간 환산값), ngspice 128개 16회(실행당 2.9–3.8시간)에서는 최종 H/N 최저가 지연 −0.7320, 무지연 −0.7140이고 8쌍 중 7쌍에서 지연 쪽이 낮았으나 둘 다 SA 최저 −0.7333에는 못 미쳤다(인스턴스 하나, 시작 8개).",
+   "SejongFellowship PCB: 8셀 보드를 실제 부품으로 KiCad 설계해 설계 규칙 검사를 통과시켰고(198 × 170 mm, 4층, 부품 520개, 넷 301개, 비아 1,014개, 위반 0·미연결 0) 거버 10층·드릴·부품표·부품 좌표를 냈으며, 그 렌더로 그림 3 후보를 만들었다.",
+   "SejongFellowship 미결: 16셀 보드(291 × 286 mm, 부품 1,365개)는 미배선 4개(셀 안 지연단 주변)가 남아 미완성이고, ngspice와 `tsim.py`가 지연 쪽에서 한쪽으로 치우쳐 다른 원인은 확인 중이며, 실제 부품 8셀 Max-Cut SPICE와 128개 조인 설정 ngspice는 20:09 기준 아직 돌고 있다.",
+   "스킬(글쓰기): 선정된 중견연구 제안서·연차보고서 3종·최종보고서 등을 분석해 `rfp-report-writing`을 그 문체 기준으로 바꿨고, 식은 유니코드 글자가 아니라 수식 조판으로 넣는다는 원칙을 스킬들에 반영했다.",
+   "writing_refs(미등록): 영어 레퍼런스 103편·약 43만 단어를 `~/study/writing_refs/`에 모아(지도교수 19, 물리 25, 수학 12, 공학 10, 인공지능 23, 연구실 주제 14) 새 스킬 `prose-reference-library`를 만들었고, 한국어 논문 서술 분석(`writing_refs/ko_paper/analysis.ko.md`)을 더했으며, 11-29 오후에는 읽기 묶음 도구 `reading_packet.py`와 '레퍼런스 여러 편 읽기 → 틀 기록 → 작성·감사' 필수 절차를 넣었다.",
+   "스킬(심사): 공정한 심사 절차(`references/fair-panel.md`: 이해충돌 없는 심사위원 구성, 출판된 PRL Letter 2–4편 기준 집합, 닫힌 수락 조건 목록 등)를 넣고, 패널은 사실 검증에만 쓰고 임팩트·학술지 판정은 전하지 않는다고 심사 skill과 메모리에 적었다.",
+   "스킬 묶음: 스킬 5개(`physics-paper-writing`, `rfp-report-writing`, `physics-paper-review`, `figure-reference-library`, `prose-reference-library`)와 근거 자료를 `SejongFellowship/skills_bundle_20261128`(+zip, 설치 스크립트 포함)로 묶었고, 11-29 오후 skill 수정 뒤 다시 묶었다.",
+   "디스크: `/tmp`에서 약 342 MB를 지웠다(Hanhwa 쪽 코드가 남긴 `tmp*.grib2` 368개 325 MB 포함); `/home`은 159 GB 남았고 루트 디스크는 정리 뒤에도 3.6 GB(95% 사용)뿐이다.",
+   "분류 메모: 두 세션 모두 cwd가 `2026/Dissertation`, 제목이 'Dissertation 1장 검토'지만 이 구간 기록에 Dissertation 작업이나 파일 변경은 없다."
+  ],
+  "roadmap_suggestions": [
+   {
+    "id": "PLOIM",
+    "suggestion": "로드맵 문서 앞부분(발췌 기준)은 v6.1 Science Advances판 검토 루프(11-24)를 '진행 중'으로 적고 있으나, 오늘 작업은 PRL 모의 심사를 거친 Letter v10.1 → v11(영·한, `paper/supplement_v11.*` 포함)임. 현재 판 표와 next를 v11 기준으로 갱신할 만함."
+   },
+   {
+    "id": "SejongFellowship",
+    "suggestion": "projects.yaml에 없음. 오늘 요청 22개짜리 세션과 파일 841개 변경(계획서 v16, 회로 SPICE, PCB)이 있었으므로 path `2026/SejongFellowship`, status active로 등록할 만함. goal 후보: 연구계획서(2027년 1차 공고 국내트랙). 마감일은 기록에 없음."
+   },
+   {
+    "id": "writing_refs",
+    "suggestion": "미등록 경로라 하위 항목 15개(파일 625개)가 따로 집계됨. 글쓰기 레퍼런스 말뭉치로 support 등록하면 한 항목으로 묶임."
+   }
+  ]
+ },
+ "summary_error": null
+}

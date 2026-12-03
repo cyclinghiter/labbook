@@ -1,0 +1,276 @@
+{
+ "date": "2026-12-03",
+ "window": {
+  "start": "2026-12-02T21:00:00+09:00",
+  "end": "2026-12-03T21:00:00+09:00",
+  "partial": false
+ },
+ "generated_at": "2026-12-03T21:00:01+09:00",
+ "sessions": [
+  {
+   "session": "88cd1ee0",
+   "title": null,
+   "cwd": "2026/PLOIM",
+   "project_guess": "PLOIM",
+   "n_prompts": 1,
+   "dropped_prompts": 0,
+   "turns": [
+    {
+     "t": "12-02 21:51",
+     "prompt": "ls",
+     "reply": ""
+    }
+   ],
+   "edited_files": [],
+   "n_edited_files": 0
+  },
+  {
+   "session": "720f2ebb",
+   "title": "OIM 논문 서론 annealing 중심",
+   "cwd": "2026/PLOIM/paper_final_polish",
+   "project_guess": "PLOIM",
+   "n_prompts": 14,
+   "dropped_prompts": 0,
+   "turns": [
+    {
+     "t": "12-02 21:52",
+     "prompt": "OIM 논문 서론을 여러개 써서 검토하고 있는데... 하나같이 다 마음에 안들어. PRL 급으로 만드려면 어떻게 해야할까... 교수님은 annealing을 위주로 쓰라고 하셨는데",
+     "reply": "세 서론이 마음에 들지 않는 원인은 문장이 아니라 뼈대에 있다고 봅니다. 세 편이 서로 다른 것을 \"문제\"로 세우고, 어느 것도 \"어닐링\"을 확인할 수 있는 주장으로 정해 두지 않았습니다. 교수님 말씀대로 어닐링을 축으로 한 서론 초안을 하나 새로 썼습니다. ## 세 서론이 걸리는 곳 | | 서론이 세운 빈 곳 | 기여 문장이 내놓는 것 | 걸리는 점 | |---|---|---|---| | v3 한국어 | 내재적 어닐링이 없다 | 비경사 성분을 이용한다 | 중간에 \"비경사 성분이 필요하다\"로 주제가 바뀝니다. 비경사라고 어닐링이 되는 것은 아니어서 논리에 빈 고리가 남고, 마지막 문단은 로드맵입니다. | | v8 | 경사 하강이 \"제한 요인 중 하나\" | 동역학적 안정성의 제어 | 기여의 명사가 서론에 한 번도 나오지 않았고, 어닐링은 마지막 낱말로만 나옵니다. | | 서론 수정본 | 약한 스핀이 먼저 고정된다 | 고정 순서를 뒤집는다 | 그림은 가장 좋지만 핵심 전제가 인용 TO…"
+    },
+    {
+     "t": "12-02 22:28",
+     "prompt": "이게 내가 멍청해서 그런건지 글이 정신이 없고 마음에 안들어. 원인이 뭘까?",
+     "reply": "지금까지 나온 판 가운데 가장 좋습니다. 제 두 초안보다도 낫습니다. - **이야기가 한 줄입니다.** OIM은 경사 흐름이라 갇힌다 → 다른 머신은 비경사 동역학으로 푼다 → OIM에도 비경사 성분(위상 지연)이 있는데 억제해 왔다 → 그 장애물을 제거한다. 문단마다 앞 문단이 남긴 질문에 답합니다. - **2문단이 마지막 문장을 받칩니다.** CAC의 보조 변수와 SB의 운동량을 먼저 보여 줬기 때문에 \"관성이나 보조 변수 없이 1차 위상 동역학만으로\"가 주장으로 읽힙니다. 이 문장이 PRL 독자에게 가장 힘이 있으니 그대로 두시길 권합니다. - **메커니즘을 미리 풀지 않았습니다.** 임계값도 토크도 없어서 정신없지 않습니다. ## 고칠 곳 세 가지 1. **\"내재적 어닐링\"이 자기 글에 걸립니다.** 1문단은 기존 방식을 \"동역학 바깥에서 부과된 스케줄\"이라고 하는데, 우리 머신의 주입 ramp도 바깥에서 주는 스케줄입니다. 12-01 모의 심사가 짚은 곳과 같습니다. 또 …"
+    },
+    {
+     "t": "12-03 16:27",
+     "prompt": "너가 너무 많은 정보를 보고 있어서 그런거야. 이건 그렇게 보면 안돼.",
+     "reply": ""
+    },
+    {
+     "t": "12-03 16:28",
+     "prompt": "아냐 멈춰",
+     "reply": "멈췄습니다. 독자 agent는 하나도 띄우지 않았고, 파일도 건드리지 않았습니다. 제가 \"그렇게 보면 안 된다\"를 잘못 짚은 것 같습니다. 어떻게 봐야 하는지 말씀해 주시면 그대로 하겠습니다."
+    },
+    {
+     "t": "12-03 16:29",
+     "prompt": "이 논문에서 너가 갖고 있는 데이터들로, 이 서론을 정당화하는게 가능한지로 평가해야해. 너는 지금 그것을 반박하는 데이터들만 모아서 보려고 하고 있어. 그리고 서론은 전달하고자 하는 부분이 명확하게 전달되고 있는지를 기준으로 판단해야지 쥐잡듯이 보려고 하면 안돼",
+     "reply": "이 기준으로 다시 봤습니다. 서론의 주장은 전부 가지고 있는 데이터로 받칠 수 있고, 전달하려는 바도 분명하게 전달됩니다. 제가 읽은 전달 내용은 이렇습니다. OIM에는 내재적 어닐링이 없고, 지금까지 억제해 온 위상 지연이 질서 변수 기준의 주입과 함께 그 어닐링을 주며, 관성이나 보조 변수 없이 dSB 수준에 도달한다. 다섯 문단이 이 한 줄을 순서대로 따라갑니다. | 서론의 주장 | 받치는 데이터 | |---|---| | 기존 OIM은 스스로 빠져나오지 못한다 | 지연이 없으면 퍼텐셜이 한 번도 증가하지 않음(G22, 기록 2,083개 중 0). 잡음 없는 lag-off는 Gset 2/54 | | 고정 기준 주입에서는 지연이 이진화를 깨뜨린다 | SM 그림 S2(b), S3: 회전하는 동안 위상이 원 전체에 퍼져 있고, 회전이 멈출 때에야 lock되며 그때 XY 에너지는 0 근처 | | 질서 변수 기준이면 지연이 있어도 이진화가 유지된다 | 그림 S3: η가 증가하는 동안 X…"
+    },
+    {
+     "t": "12-03 19:29",
+     "prompt": "paper_final_polish를 만들었어. 원문만 올렸으니, 마지막 figure 파일랑 레퍼런스 작업만 정리해줄래? 내용은 전혀 바꾸지 말고, 수식이랑 인용들만 제대로 달아줘. 한번 먼저 읽어봐. 수정 제안으 하지마",
+     "reply": ""
+    },
+    {
+     "t": "12-03 19:29",
+     "prompt": "paper_final_polish를 만들었어. 원문만 올렸으니, 마지막 figure 파일랑 레퍼런스 작업만 정리해줄래? 내용은 전혀 바꾸지 말고, 수식이랑 인용들만 제대로 달아줘. 한번 먼저 읽어봐. 수정 제안은 하지마",
+     "reply": "읽은 뒤 정리까지 끝냈습니다. 본문의 글자는 바꾸지 않았고, 수식 조판과 식 번호, 인용 번호만 고친 뒤 참고문헌, 그림, 표를 뒤에 붙였습니다. 올리신 원본 파일은 그대로 있습니다. 원문과 대조한 결과, 본문의 한글 낱말 1,335개가 순서까지 같습니다. 식 밖의 숫자도 식 안으로 옮긴 것 말고는 같습니다. 화면 확인은 LibreOffice로 PDF를 만들어서 했고, Word에서는 열어 보지 못했습니다. ## 한 일 - **식 번호:** (3)에서 시작하고 (9)가 두 번 나오던 것을 (1)–(9)로 매겼습니다. 본문의 \"식 (n)\"도 따라 바꿨습니다: (3)→(1), (4)→(2), (5)→(3), (6)→(4). - **수식 조판:** 글자로 치신 식(A_i, |h_i|, γ ≤ min_i A_i/μ_i, β_F 등)을 수식 개체로 바꿨습니다. 수식 안에 들어가 있던 \"이고,\"와 \"실제로\"는 밖으로 뺐고, sin, cos, sgn, Im은 세운 글자로, 절댓값 막대는 괄호 개…"
+    },
+    {
+     "t": "12-03 19:50",
+     "prompt": ".ko_hj 버전을 올렸어. 이제, 여기서 수정을 제안한 파일을 하나 줄래? 제안은 워드에서 제안내용들을 표시하는 식으로 해줘. 내용은 건드리지말고, 표현, 조사나 호응이 어색한 polish만 가능해.",
+     "reply": "You've hit your Fable limit · resets Dec 4, 3pm (UTC)"
+    },
+    {
+     "t": "12-03 19:55",
+     "prompt": "계속 진행해줘",
+     "reply": "제안 파일을 만들었습니다. 올리신 `letter_final_polish.ko_hj.docx`에 Word 변경 내용 추적으로 49곳을 표시했고, 작성자는 \"Claude\"로 되어 있습니다. 원본 파일은 건드리지 않았습니다. - **수식 148개는 그대로입니다.** 바꾼 것은 수식 밖의 글자뿐입니다. - **모두 거절하면 올리신 글과 완전히 같아집니다.** 텍스트로 변환해 비교해서 확인했습니다. - 파일은 Word 형식 검사를 통과했고, 변경 표시가 제대로 보이는지는 LibreOffice로 화면에 띄워 확인했습니다. Word에서는 열어 보지 못했습니다. ## 제안 내용 | 종류 | 곳 | 예 | |---|---|---| | 띄어쓰기, 문장부호 | 17 | \"$H$ 를\" → \"$H$를\", \"더 이상2배\" → \"더 이상 2배\", \"시뮬레이션 으로\", \"정의된다. [그림 1(b)].\" → \"정의된다 [그림 1(b)].\", \"100 회\" → \"100회\" | | 조사와 호응 | 16 | \"첫째 …"
+    },
+    {
+     "t": "12-03 20:00",
+     "prompt": "수식 잘못된것도 검토하긴 해야해",
+     "reply": ""
+    },
+    {
+     "t": "12-03 20:03",
+     "prompt": "아 그리고, 참고문헌들 기존에 달았던것들 넣을거 있음 적절한 위치들에 넣어줄래? 지금 수정들 다 괜찮은거같아서 지금 제안들은 다 받아들일게",
+     "reply": "받아들이신 제안 49개를 반영한 판을 만들고, 그 위에 참고문헌 추가는 추적 변경으로, 수식 검토는 Word 메모로 넣었습니다. - **모두 거절하면** 받아들이신 판과 글자 하나까지 같습니다. - **모두 받아들이면** 인용이 처음 나오는 순서대로 [1]–[25]가 되고 목록 번호도 맞습니다. 수식 148개와 본문 한글은 바뀌지 않습니다. - Word 형식 검사를 통과했고, 변경 표시는 LibreOffice로 화면에 띄워 확인했습니다. Word에서는 열어 보지 못했습니다. ## 다시 넣은 참고문헌 (8편) 11-28 인용 대조에서 원문 구절로 확인했던 내용을 지금 문장이 그대로 말하는 곳에만 넣었습니다. | 위치 | 넣은 인용 | 원문에서 확인한 내용 | |---|---|---| | \"진동자 이징 머신(OIM) [2–5]은\" | Moy 추가 (Wang 2019, 2021, Graber와 함께) | OIM 구현의 예 | | \"…스스로 빠져나올 수 없다 [6,7].\" | Bashar…"
+    },
+    {
+     "t": "12-03 20:37",
+     "prompt": "OIM 논문 v3 국문 파일을 올렸어. 한번 봐볼래?",
+     "reply": ""
+    },
+    {
+     "t": "12-03 20:37",
+     "prompt": "OIM 논문 v3 국문 파일을 올렸어. 한번 봐볼래? 이대로 교수님께 보내면서, 번역을 검토하려고 하니까 자꾸 글이 이상해지는거 같아서 아예 한국어로 써버렸다고 해버릴라고",
+     "reply": "이대로 보내셔도 됩니다. 국소 최솟값 → OIM에는 어닐링이 없다 → 위상 지연은 비경사인데 이진화를 깨서 억제돼 왔다 → 질서 변수 기준 주입으로 둘이 양립한다 → 지연이 어닐링을 만든다 → dOIM과 벤치마크까지, 한 줄로 읽힙니다. 교수님이 말씀하신 어닐링 중심의 틀도 서론에서 분명하게 드러납니다. 주장마다 받치는 식이나 그림도 본문에 있습니다. ## 보내기 전에 고칠 곳 초록은 교수님이 가장 먼저 읽는 곳이라, 오타 몇 개만 고치시길 권합니다. - \"진동자 이징머신\" → \"이징 머신\" - \"calibration 해 없애야하는\" → \"calibration해 없애야 하는\" - \"우리는2차\" → \"우리는 2차\" - \"질서 변수을\" → \"질서 변수를\" - \"phase lag dOIM\" → \"phase-lag dOIM\" (본문 표기와 맞춤, 두 곳) 본문은 \"준 안정 상태\" → \"준안정 상태\" 정도만 보입니다. ## 한국어로 썼다고 말씀드리는 것 좋다고 봅니다. 실제로 이번 판은 한…"
+    },
+    {
+     "t": "12-03 20:39",
+     "prompt": "오타 수정해서 교수님께 보낼 버전 줄래?",
+     "reply": "교수님께 보낼 파일을 만들었습니다. 경로는 `/home/nol/study/2026/PLOIM/paper_final_polish/OIM_논문_v3_국문_교수님송부.docx`입니다. 변경 표시 없이 바로 고친 깨끗한 판이고, 올리신 원본은 그대로 두었습니다. 원본과 비교해 보니 다른 곳은 아래 7곳뿐이고, 그림 5개와 서식도 그대로입니다. Word 형식 검사를 통과했고, 첫 페이지를 LibreOffice로 띄워 확인했습니다. **초록** - 이징머신 → 이징 머신 - calibration 해 없애야하는 → calibration해 없애야 하는 - 우리는2차 → 우리는 2차 - 질서 변수을 → 질서 변수를 - phase lag dOIM → phase-lag dOIM (2곳) **본문** - 준 안정 상태 → 준안정 상태"
+    }
+   ],
+   "edited_files": [
+    "2026/PLOIM/paper/work/intro_20261202/reading/format_sheet.md",
+    "2026/PLOIM/paper/work/intro_20261202/intro_annealing.ko.md",
+    "2026/PLOIM/paper/work/intro_20261202/intro_annealing_v2.ko.md",
+    "2026/PLOIM/paper_final_polish/work/make_polish.py",
+    "2026/PLOIM/paper_final_polish/work/make_suggest.py",
+    "2026/PLOIM/paper_final_polish/work/make_refs.py"
+   ],
+   "n_edited_files": 6
+  },
+  {
+   "session": "e8827483",
+   "title": "연구계획서및대표실적_v21 figure 초안 모음",
+   "cwd": "2026/SejongFellowship/call_2027",
+   "project_guess": null,
+   "n_prompts": 5,
+   "dropped_prompts": 0,
+   "turns": [
+    {
+     "t": "12-03 14:41",
+     "prompt": "혹시 지금 들어가 있는 figure들 있잖아. 구성을 내가 손보고 싶은데 전부 모아줄 수 있어? 내가 연구계획서및대표실적_v21에 넣었던 초안들을 모으면 될 거 같아. 가장 최근에 작성된거 말고. 전부편집 가능하게 ppt로 만들어줘. 각 요소를 내가 다 직접 움직일 수 있어야할듯",
+     "reply": "수식 폭 문제(변환 도구가 2% 줄이던 것)와 글자 기준선 계산을 고쳤고, 다시 렌더해서 원본과 겹쳐 확인하고 있습니다."
+    },
+    {
+     "t": "12-03 15:09",
+     "prompt": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation. <system-reminder> <tools-used-before-summary>Bash, Read, Skill, Write</tools-used-before-summary> </system-reminder> Summary: 1. Primary Request and Intent: The user (Korean-speaking physics researcher preparing a 2027 세종과학펠로우십 proposal; IRIS deadline 12/8) made one request: > \"혹시 지금 들어가 있는 figure들 있잖아. 구성을 내가 손보고 싶은데 전부 모아줄 수 있어? 내가 연구계획서및대표실적_v21에 넣었던 초안들을 모으면 될 거 같아. 가장 최근에 작성된거 말고. 전부편집 가능하게 ppt로 만들어줘. 각 요소를 내가 다 직접 움직일 수 있어야할듯\" i.e. colle…",
+     "reply": "v21 HWP에 들어 있는 그림 6개를 요소별로 움직일 수 있는 PowerPoint로 만들었습니다. 다만 실제 PowerPoint에서는 열어 보지 못했고, LibreOffice 렌더로만 확인했습니다. **파일:** `/home/nol/study/2026/SejongFellowship/figs_v3/pptx/figures_v21_editable.pptx` (7장, 6.6 MB) | 슬라이드 | 그림 | 개체 수 | |---|---|---| | 1 | 그림 1 대상 문제 | 254 | | 2 | 그림 2 원리와 근거 | 466 | | 3 | 그림 3 구조와 5년 계획 | 193 | | 4 | 그림 5 하드웨어 | 384 | | 5 | 그림 6 응용 | 184 | | 6 | 그림 7 추진체계 | 31 | | 7 | 참고: 그림 4 이론 | 162 | - **확인한 범위:** LibreOffice 렌더를 HWP 속 그림과 겹쳐 보면 글자 위치가 1픽셀(약 0.25 pt) 이내, 글자 폭이…"
+    },
+    {
+     "t": "12-03 20:50",
+     "prompt": "전문연은 인건비 못받는거 확실해?",
+     "reply": "You've hit your Fable limit · resets Dec 4, 3pm (UTC)"
+    },
+    {
+     "t": "12-03 20:51",
+     "prompt": "전문연은 인건비 못받는거 확실해? 다시 확인좀",
+     "reply": "네, 확실합니다. 2027년도 신청요강 PDF 원문을 다시 열어 봤는데, 세 군데 모두 같은 내용입니다. - **요강 26쪽 (PDF 32쪽), 직접비 표:** \"전문연구요원은 복무기간 중 인건비 계상 불가(그 외 연구비 연 35백만원까지 계상가능)\" - **요강 28쪽 (PDF 34쪽), 박사 전문연구요원 유의사항:** \"복무기간 동안은 인건비 지급이 불가하며, 그 외 연구비 최대 35백만원까지만 신청가능\". 이어서 \"복무종료일이 포함된 연차는 … 복무종료일 후부터 인건비를 일할로 계상하여 신청 가능\"이라고 되어 있습니다. - **FAQ 83쪽 (PDF 89쪽):** 같은 답변에 예시 표가 붙어 있습니다. 이 규정을 바꾼 수정공고는 웹에서 찾지 못했습니다. 다만 IRIS 공고 페이지의 첨부파일까지는 열어 보지 못했습니다. **복무종료일 2028-02-29에 적용하면** - **1년차 (2027.3.1~2028.2.29):** 연차 전체가 복무기간입니다. 복무가 1년차 마지막 날 …"
+    },
+    {
+     "t": "12-03 20:58",
+     "prompt": "너무 열받아. 헌법 소원 못거나?",
+     "reply": ""
+    }
+   ],
+   "edited_files": [
+    "2026/SejongFellowship/figs_v3/pptx/mpl2pptx.py",
+    "2026/SejongFellowship/figs_v3/pptx/build_pptx.py"
+   ],
+   "n_edited_files": 2
+  }
+ ],
+ "file_changes": {
+  "PLOIM": {
+   "count": 28,
+   "ext": {
+    ".docx": 14,
+    ".md": 11,
+    ".py": 3
+   },
+   "recent": [
+    "2026/PLOIM/paper_final_polish/OIM_논문_v3_국문_교수님송부.docx",
+    "2026/PLOIM/paper_final_polish/OIM_논문_v3_국문.docx",
+    "2026/PLOIM/paper_final_polish/letter_final_polish.ko_hj_suggest_refs.docx",
+    "2026/PLOIM/paper_final_polish/letter_final_polish.ko_hj_accepted.docx",
+    "2026/PLOIM/paper_final_polish/work/make_refs.py",
+    "2026/PLOIM/paper_final_polish/letter_final_polish.ko_hj_suggest.docx",
+    "2026/PLOIM/paper_final_polish/work/make_suggest.py",
+    "2026/PLOIM/paper_final_polish/letter_final_polish.ko_hj.docx",
+    "2026/PLOIM/paper_final_polish/letter_final_polish.ko.docx",
+    "2026/PLOIM/paper_final_polish/work/reference.docx",
+    "2026/PLOIM/paper_final_polish/letter_final_polish.ko.md",
+    "2026/PLOIM/paper_final_polish/work/make_polish.py"
+   ]
+  }
+ },
+ "unregistered_changes": {
+  "2026/SejongFellowship": {
+   "count": 22,
+   "ext": {
+    ".svg": 18,
+    ".py": 2,
+    ".md": 1,
+    ".pptx": 1
+   },
+   "recent": [
+    "2026/SejongFellowship/figs_v3/README.md",
+    "2026/SejongFellowship/figs_v3/pptx/figures_v21_editable.pptx",
+    "2026/SejongFellowship/figs_v3/pptx/mpl2pptx.py",
+    "2026/SejongFellowship/figs_v3/pptx/build_pptx.py",
+    "2026/SejongFellowship/figs_v3/pptx/_eq_svg/680a0294f1770cc0.svg",
+    "2026/SejongFellowship/figs_v3/pptx/_eq_svg/0de8172c303f576d.svg",
+    "2026/SejongFellowship/figs_v3/pptx/_eq_svg/74dc3cefe4aa7589.svg",
+    "2026/SejongFellowship/figs_v3/pptx/_eq_svg/fc4aaf7b5f99fe59.svg",
+    "2026/SejongFellowship/figs_v3/pptx/_eq_svg/5b267936fb4f185a.svg",
+    "2026/SejongFellowship/figs_v3/pptx/_eq_svg/d4288ea306df0031.svg",
+    "2026/SejongFellowship/figs_v3/pptx/_eq_svg/dfec3978987321e4.svg",
+    "2026/SejongFellowship/figs_v3/pptx/_eq_svg/9bd9b32589ee76f9.svg"
+   ]
+  }
+ },
+ "git_commits": [],
+ "notes": [],
+ "last_activity": {
+  "fretsim": "2026-04-30",
+  "DiodeUnitDesign": "2026-11-09",
+  "beamnet": "2026-10-30",
+  "BoKo": "2026-11-24",
+  "PLOIM": "2026-12-03",
+  "fullwave": "2026-11-09",
+  "metasurantenna_draw": "2026-10-07",
+  "laggedOIM": "2026-11-09",
+  "RLSA": "2026-11-16",
+  "fdtd_gpu": "2026-10-31",
+  "archive-2026": "2026-11-30",
+  "EMsimulations": "2026-07-21",
+  "Dissertation": "2026-11-30",
+  "CombinatorialOptimization": "2026-10-16",
+  "sunflower_nn": "2026-11-10",
+  "Hanhwa": "2026-11-26",
+  "~2023": "2023-12-20",
+  "2025": "2025-12-22",
+  "2024": "2024-11-19",
+  "CV": "2026-11-23"
+ },
+ "summary": {
+  "headline": "PLOIM 논문 서론을 어닐링 중심으로 다시 봤고, 국문 원고의 수식·인용·문장을 정리해 교수님께 보낼 판을 만들었음. 세종펠로우십 그림은 직접 편집할 수 있는 PPT로 옮김.",
+  "projects": [
+   {
+    "id": "PLOIM",
+    "done": [
+     "기존 서론 세 편(v3 한국어, v8, 서론 수정본)을 비교함. 문제가 문장보다 뼈대에 있다고 보고, 교수님 지시대로 어닐링 중심 서론 초안을 새로 씀(`paper/work/intro_20261202/intro_annealing.ko.md`, `intro_annealing_v2.ko.md`).",
+     "연구자가 평가 기준을 바로잡음: 가진 데이터로 서론을 정당화할 수 있는지, 전하려는 바가 분명한지로 봐야 함. 이 기준으로 다시 본 결과, 서론의 주장은 모두 있는 데이터로 받칠 수 있다고 정리함(G22 퍼텐셜 증가 기록 2,083개 중 0, 잡음 없는 lag-off Gset 2/54, SM 그림 S2(b)·S3 등).",
+     "`paper_final_polish` 원문의 본문 글자는 그대로 둠. 식 번호를 (1)–(9)로 다시 매기고 수식 조판과 인용 번호를 고친 뒤 참고문헌·그림·표를 붙임. 원문과 대조해 한글 낱말 1,335개가 순서까지 같은 것을 확인함.",
+     "`letter_final_polish.ko_hj.docx`에서 표현·조사·띄어쓰기가 어색한 49곳을 Word 변경 추적으로 제안함(수식 148개는 그대로). 연구자가 전부 받아들여 `letter_final_polish.ko_hj_accepted.docx`를 만듦.",
+     "수락본 위에 11-28 인용 대조에서 확인한 참고문헌 8편을 추적 변경으로 넣고, 수식 검토는 Word 메모로 단 `letter_final_polish.ko_hj_suggest_refs.docx`를 만듦. 전부 받아들이면 인용 번호가 [1]–[25]가 됨.",
+     "OIM 논문 v3 국문을 검토해 이대로 보내도 된다고 판단함. 오타 7곳(초록 6곳, 본문 1곳)을 고친 깨끗한 판 `OIM_논문_v3_국문_교수님송부.docx`를 만듦."
+    ],
+    "issues": [
+     "오늘 만든 docx는 모두 LibreOffice로만 화면을 확인했고, Word에서는 열어 보지 않음.",
+     "`letter_final_polish.ko_hj_suggest_refs.docx`에 넣은 참고문헌 8편(추적 변경)과 수식 검토 메모는 아직 연구자가 확인하고 수락 여부를 정해야 함."
+    ],
+    "next": [
+     "`OIM_논문_v3_국문_교수님송부.docx`를 교수님께 보냄(번역하지 않고 한국어로 직접 썼다고 말씀드릴 계획)."
+    ]
+   }
+  ],
+  "other": [
+   "세종과학펠로우십 2027(`2026/SejongFellowship`, projects.yaml 미등록): `연구계획서및대표실적_v21` HWP에 들어 있는 그림 6개와 참고 그림 4를 요소별로 움직일 수 있는 `figs_v3/pptx/figures_v21_editable.pptx`(7장, 6.6 MB)로 만듦. LibreOffice 렌더로만 확인했고 PowerPoint에서는 열어 보지 않음.",
+   "세종과학펠로우십: 2027년도 신청요강(26쪽, 28쪽, FAQ 83쪽)을 다시 확인함. 전문연구요원은 복무기간 동안 인건비를 계상할 수 없고, 그 외 연구비는 연 35백만원까지 신청할 수 있음. 복무종료일 2028-02-29를 적용하면 1년차 전체가 복무기간에 들어감. IRIS 공고 첨부파일에 이를 바꾼 수정공고가 있는지는 확인하지 못함."
+  ],
+  "roadmap_suggestions": [
+   {
+    "id": "PLOIM",
+    "suggestion": "로드맵의 '지금 남아 있는 원고' 표가 v6(11-24)에서 멈춰 있음. `paper_final_polish/`(12-03: letter_final_polish.ko 수식·인용 정리본, ko_hj 수락본과 참고문헌 제안본, v3 국문 교수님 송부본)와 `paper/work/intro_20261202/`(어닐링 중심 서론) 행을 추가할 것을 제안함. 근거: 오늘 PLOIM 작업이 모두 이 두 곳에서 이루어짐."
+   },
+   {
+    "id": "PLOIM",
+    "suggestion": "next에 'v3 국문 교수님 검토 회신 반영'과 'suggest_refs의 참고문헌 8편과 수식 메모 확인'을 넣을 것을 제안함. 근거: 오늘 교수님 송부본을 만들었고, 참고문헌 추가분은 추적 변경 상태로 남아 있음."
+   },
+   {
+    "id": "PLOIM",
+    "suggestion": "goal에 목표 형식을 분명히 적을지 검토할 것을 제안함(Letter, PRL급). Science Advances 전환안(v6)을 계속 둘지도 함께 정리하면 좋음. 근거: 오늘 작업이 `letter_final_polish` 파일과 'PRL 급' 서론 논의를 중심으로 진행됐음."
+   },
+   {
+    "id": "SejongFellowship",
+    "suggestion": "projects.yaml에 없는 프로젝트임. `2026/SejongFellowship`을 status active, deadline 2026-12-08(IRIS 마감)로 등록할 것을 제안함. 근거: 오늘 세션 1개와 파일 22개 변경이 있었음."
+   }
+  ]
+ },
+ "summary_error": null
+}

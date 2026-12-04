@@ -1,0 +1,643 @@
+{
+ "date": "2026-12-04",
+ "window": {
+  "start": "2026-12-03T21:00:00+09:00",
+  "end": "2026-12-04T21:00:00+09:00",
+  "partial": false
+ },
+ "generated_at": "2026-12-04T21:00:02+09:00",
+ "sessions": [
+  {
+   "session": "720f2ebb",
+   "title": "OIM 논문 서론 annealing 중심",
+   "cwd": "2026/PLOIM/theory/pilot2048_20261204",
+   "project_guess": "PLOIM",
+   "n_prompts": 20,
+   "dropped_prompts": 0,
+   "turns": [
+    {
+     "t": "12-03 21:12",
+     "prompt": "리뷰 하나 보내볼래? 한국어 상태로. 평가가 올라가는지 알고싶어",
+     "reply": "평가는 올라가지 않았습니다. 12-01과 같은 판정이고, 등급과 수락 조건도 거의 같습니다. | | 12-01 (영문 v5) | 오늘 (국문 v3) | |---|---|---| | 판정 | major revision | major revision | | 중요도 | 비슷하나 좁음 | 낮음~비슷 | | 새로움 | 낮음~비슷 | 비슷~낮음 | | 증거 강도 | 낮음 | 낮음 | | 수락 조건 | 8개 | 8개, 거의 같음 | 12-01과 같은 역할(이징 머신·벤치마크 전문가)과 같은 모델(sonnet)로 한 명에게 받았습니다. 리뷰어는 받은 파일 밖을 보지 않았습니다(대화 기록 검사로 확인). ## 왜 그대로인가 리뷰어는 글이나 틀이 아니라 증거를 보고 판정했습니다. 유도는 확인했고 맞다고 했습니다(식 (4), U(1) 논증, α = 0에서의 경사 흐름). 감점은 모두 대조군, 통계, 보충 자료가 없는 데서 나왔고, 이번 개정은 이 부분을 바꾸지 않았습니다. ## 지적을 우리 자료와 대…"
+    },
+    {
+     "t": "12-03 21:17",
+     "prompt": "opus로 받아보자. supplementary 까지 같이 보내줘야될듯",
+     "reply": ""
+    },
+    {
+     "t": "12-03 21:18",
+     "prompt": "opus로 받아보자. supplementary 까지 같이 보내줘야될듯. 웹 검색까지 가능하게 해줘.",
+     "reply": "판정은 여전히 major revision이지만, 평가는 올라갔습니다. 증거 강도가 처음으로 \"기준 논문과 비슷\"으로 올라섰고, 새로움도 \"비슷\"으로 올랐습니다. | | 12-01 (sonnet, SM 없음) | 오늘 오전 (sonnet, SM 없음) | 지금 (Opus, SM, 웹) | |---|---|---|---| | 판정 | major | major | major | | 중요도 | 비슷(좁음) | 낮음~비슷 | 낮음(약간) | | 새로움 | 낮음~비슷 | 비슷~낮음 | 비슷 | | 증거 강도 | 낮음 | 낮음 | **비슷** | 리뷰어는 받은 파일 밖을 보지 않았습니다(대화 기록 검사로 확인). 이번에는 모델과 SM이 함께 바뀌어서, 어느 쪽 덕분인지는 구분되지 않습니다. ## 리뷰어가 직접 확인한 것 이번 리뷰어는 실제로 검증을 했고, 대부분 우리 쪽에 유리하게 나왔습니다. - **유도:** 본문과 SM S1.1–S1.4의 네트워크 안정성 증명까지 모두 다시 유도했고 맞다고…"
+    },
+    {
+     "t": "12-03 22:32",
+     "prompt": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation. <system-reminder> <tools-used-before-summary>Agent, Bash, Edit, Read, Skill, SubagentHandback, ToolSearch, WebFetch, WebSearch, Write</tools-used-before-summary> </system-reminder> Summary: 1. Primary Request and Intent: - The user is a physics PhD student, Korea University (advisor Q-Han Park), writing a PRL Letter \"Annealing Induced by Phase Lag in Oscillator Ising Machines\" (phase-lag OIM / phase-lag dOIM). They communicate in Korean; answe…",
+     "reply": ""
+    },
+    {
+     "t": "12-04 01:17",
+     "prompt": "그래도 긍정적인 revision이 나온건가? 일단 그리고 글이 좀 문제가 되는게, 표준적인 한국어 어순이 아니라 도치가 많이 되어있는거 같아. 혹시 어순만 변경한 버전을 만들 수 있을까?",
+     "reply": "두 번 읽어 확인했는데(제 읽기, 원고만 받은 독립 읽기), 원고의 어순은 대체로 표준이었습니다. 실제로 성분이 제자리에서 밀려난 곳은 6곳이고, 그 6곳만 바꿨습니다. **바꾼 곳** | 위치 | 원문 → 수정 | 이유 | |---|---|---| | 서론 1문단 | 위상 동역학으로 *H*를 … 확장한 퍼텐셜 함수를 최소화한 뒤 → *H*를 … 확장한 퍼텐셜 함수를 **위상 동역학으로** 최소화한 뒤 | \"위상 동역학으로\"가 '확장한'을 꾸미는 것으로 먼저 읽힘 | | 같은 문장 | 각 위상을 2차 고조파 주입으로 0 또는 π로 → **2차 고조파 주입으로** 각 위상을 0 또는 π로 | \"-로\" 부사어 둘이 붙어 있음 | | 서론 5문단 | dSB와 오차 범위 내에서 일치하였고 → 오차 범위 내에서 **dSB와** 일치하였고 | \"dSB와 오차 범위\"가 한 명사구로 읽힐 수 있음 | | 식 (2) 뒤 | 따라서 β가 작을 때는 … 방향으로 계가 움직인다 → 따라서 **계는** …"
+    },
+    {
+     "t": "12-04 02:24",
+     "prompt": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation. <system-reminder> <tools-used-before-summary>Agent, Bash, Edit, Read, Skill, SubagentHandback, ToolSearch, WebFetch, WebSearch, Write</tools-used-before-summary> </system-reminder> Summary: 1. Primary Request and Intent: - The user is a physics PhD student at Korea University (advisor Q-Han Park), writing a PRL Letter \"Annealing Induced by Phase Lag in Oscillator Ising Machines\". Communicate in Korean. - Earlier requests in the session, all co…",
+     "reply": ""
+    },
+    {
+     "t": "12-04 03:26",
+     "prompt": "이 논문이 PRL에 올라갈 급의 수준이 된다고 봐?",
+     "reply": "**PRL에 내 볼 만한 논문이지만, 지금 원고는 경계선에 있다고 봅니다.** 경계를 넘는 데 새 결과가 더 필요하지는 않습니다. 결정할 것은 두 가지입니다. 첫째, 중요성을 하드웨어에서 찾을지 동역학에서 찾을지입니다. 둘째, dSB 비교를 데이터가 보여 주는 만큼만 쓰는지입니다. 이 판단은 앞의 모의 심사처럼 같은 계열 모델의 의견이라 증거가 되지는 않습니다. 중요도를 낮게 매기는 쪽으로 치우치는 경향도 있습니다. 어느 학술지에 낼지는 교수님과 정하실 일입니다. **PRL 쪽으로 미는 것** - **한 줄로 말할 수 있는 정확한 결과가 있습니다.** 위상 지연이 만드는 집단 회전 속도가 에너지에 비례합니다(식 (5), Ω = 2 sinα H_XY/N). - U(1) 대칭 주입을 쓰면 이 회전과 이진화가 함께 성립합니다. - 여기서 나온 임계값 γ = |Ω| − 2β가 그대로 어닐링 스케줄이 됩니다. - 식 몇 개로 처음부터 끝까지 따라갈 수 있는 메커니즘이라 Letter 형식에 …"
+    },
+    {
+     "t": "12-04 03:31",
+     "prompt": "수학이 너무 고딩같아서 걱정하는거긴 해",
+     "reply": "**수학이 쉽다는 것 자체는 PRL에서 약점이 아니라고 봅니다.** 심사위원이 따지는 것은 계산의 난이도가 아니라, 짧은 계산이 새로운 것을 보여 주는지입니다. 다만 고딩 같다는 인상이 생기는 이유는 실제로 있고, 그 부분은 고칠 수 있습니다. **비교 기준 논문도 같은 수준입니다** 심사위원이 기준으로 든 Leleu 2019 PRL의 본문 수학을 말뭉치 원문으로 확인했습니다. 고정점을 구하고, Jacobian의 특성다항식으로 고윳값을 계산하는 정도입니다. 학부 미분방정식과 선형대수 수준이고, 이 원고의 SM과 난이도가 같습니다. **고딩 같다는 인상이 생기는 이유** 두 논문을 나란히 놓으면 본문에 무엇을 두었는지가 다릅니다. - **Leleu**는 \"모든 고정점이 이진 국소 최솟값에 대응한다\"와 \"국소 최솟값이 불안정해지는 조건\"을 본문에서 Jacobian으로 직접 보입니다. 논문의 정리가 본문에 있습니다. - **이 원고**에서 같은 자리에 해당하는 결과는 SM에 있습니다. …"
+    },
+    {
+     "t": "12-04 15:44",
+     "prompt": "그렇긴 해. 애초에 OIM 자체가 엄청 쉬운 수학인데, locking 과 alpha 하나에 간단한 수식만으로 이렇게 중요한 일을 할 수 있다는게 중요한거 같아.",
+     "reply": "동의합니다. 이 논문을 PRL에 낼 이유로는 그 점이 가장 좋다고 봅니다. 하드웨어 실현이나 dSB 대비 성능보다 데이터가 이 주장을 가장 단단하게 받쳐 줍니다. **재료는 정확히 세어야 합니다** 기존 OIM에서 바꾼 것은 두 가지입니다. - 주입의 기준 위상을 고정값에서 계의 2차 고조파 질서 변수로 바꾼 것 - 위상 지연 α를 켠 것 β ramp, 2차 고조파 주입, Kuramoto 결합은 기존 OIM 그대로입니다. \"locking과 α 하나\"라고만 쓰면 심사위원이 \"기준 위상도 바꿨다\"고 할 수 있습니다. 그래서 \"기준 위상과 지연\"처럼 둘 다 세는 편이 안전합니다. 그렇게 세어도 새로 더한 변수는 없습니다. CAC는 스핀마다 오차 변수를, SB는 스핀마다 운동량 변수를 더한다는 점과 대비됩니다. **데이터가 이 주장을 받치는지** - **받치는 근거:** 같은 머신에서 α만 켜고 끈 비교입니다. - SK 스케일링 지수가 lag-off 0.6에서 phase-lag OIM 0…"
+    },
+    {
+     "t": "12-04 17:00",
+     "prompt": "자 이제 이 국문을 토대로, supplementary 내용도 다시 점검해야해. 어떤 분석들이 들어가야 PRL 수준에서 합당하게 이 논문을 받을 수 있을까? 본문은 초등적인 내용으로 구성되어있어서 뛰어난 고등학생이 이 논문을 이해하려고 하면 누구나 이해할 수 있는 수준이 내 목표야. 지금은 그렇게 서술되어 있는거 같고. supplementary는 이걸 전문가 입장에서 엄밀하게 보는데 필요한 내용들이 필요한거 같거든?",
+     "reply": "본문은 쉽게, 전문가가 확인할 것은 SM에 두는 분업에 동의합니다. PRL에서 흔한 구성입니다. 다만 지금 SM v13에 들어 있는 것은 유도와 재현 설정까지입니다. 전문가가 가장 먼저 물을 두 질문, 즉 이 메커니즘이 꼭 필요한지와 비교가 공정한지에 대한 답이 빠져 있습니다. 그 답의 대부분은 이미 데이터로 있습니다. 11-27에 SM을 줄이면서 빠진 v9.0.1의 절들과, 11-28 심사 라운드에서 돌린 대조군이 SM에 들어가지 않았을 뿐입니다. ## 먼저 정하셔야 할 것 두 가지 **1. 위상 지연인가, 회전인가. 지난 답에서 제가 이 점을 빠뜨렸습니다.** 11-28 심사 4차에서 돌린 대조군 두 개가 있습니다. - **회전을 뺀 경우:** α = 0인 dOIM에 크기마다 잡음을 조율해 넣어도 지수가 b = 0.389로, phase-lag dOIM의 0.249보다 나쁩니다(N = 64–768). 차이가 상수배가 아니라 지수에서 납니다. - **회전을 밖에서 준 경우:** α…"
+    },
+    {
+     "t": "12-04 17:18",
+     "prompt": "근데 내가 글을 썼을 때는 논리가 같아도 이해를 위한 글이 됐는데, 너가 작성하니까 문제가 크긴했어. 우선 2048 까지의 테스트를 다시 진행하자. 지금까지 결과를 활용하면 dOIM을 SK에서 더 올리는게 가능할 것으로 보이는데 어떻게 생각해? 지금 새로 데이터를 확보하려고 하는 것들이 다 오히려 핵심 주장을 해치는 방향이야. 내 생각에는 핵심 주장은 여기서 뭔가를 더 추가해서 나오는게 아닌것 같은데... 어차피 이 주장들을 단단하게 만들어주는 데이터만 있으면 되는데... 일단 증명들이 별로 마음에 들지가 않아. 가장 간단하고 읽기 좋은 형태로 만들어야 하고, 쓰는 수학이 자코비안 수준으로 올라오더라도 이 원칙은 지켜져야해. 내가 본문 구성을 어떻게 했는지 한번 봐줄래?",
+     "reply": "두 가지 지적이 맞습니다. - **SM 증명:** 제가 쓴 것이라, 본문과 논리가 같아도 읽히는 방식이 다릅니다. 아래에서 그 차이를 구체적으로 짚었습니다. - **데이터 목록:** 앞서 드린 목록은 심사위원의 공격을 미리 막는 시험 위주였습니다. SM에는 주장을 단단하게 받치는 데이터만 있으면 됩니다. 이 기준과 증명 원칙을 메모리와 원칙 파일(WRITING_PRINCIPLES 5절)에 적었습니다. ## 본문의 구성 문단 하나가 주장 사슬의 한 고리이고, 문단의 첫 문장이 그 고리의 주장입니다. 예를 들면 \"위상 지연은 이 주입 하에서 어닐링 메커니즘으로 작동한다\", \"γ의 시간 변화는 어닐링 스케줄에 해당한다\", \"이 어닐링 구조는 위상 지연에서 비롯된다\"입니다. 수식은 매번 같은 틀로 다룹니다. 1. **목적을 말하고 정의를 하나 둡니다.** \"이를 보이기 위해 Σ_j J_ij e^{iθ_j} = A_i e^{iψ_i}로 정의하자. 그러면 식 (1)은 다음과 같이 다시 쓸 수…"
+    },
+    {
+     "t": "12-04 17:28",
+     "prompt": "2048 인스턴스 5개만 먼저 테스트해볼까? 너무 오래 걸리는 감이 있어.",
+     "reply": "N = 2048 인스턴스 0–4 시험이 끝났습니다(총 19분). **결과: 본문 프로토콜로 돌리면 다섯 개를 모두 풀었습니다. 다만 dSB와의 차이는 N ≤ 1024 때보다 커집니다.** | 머신 | 푼 수 | TTS 중앙값 (MVM) | dSB 대비 배율 (인스턴스별 기하평균) | |---|---|---|---| | dOIM, 본문 프로토콜 | 5/5 | 8.3×10⁶ | 19배 | | dOIM + 약한 잡음 (Gset 규칙) | 5/5 | 2.5×10⁶ | 7배 | | dOIM, 지연 0.30π | 1/5 | – | – | | dSB (방문한 최저 배열) | 5/5 | 8.2×10⁵ | – | | 이전 프로토콜 dOIM (ramp 끝 readout, 멈춤 없음, K ≤ 10⁶) | 3/5 | – | – | 1. **이전에 못 풀던 2번, 4번 인스턴스도 풀렸습니다.** 이전 2048 결과에서 dOIM이 못 푼 인스턴스가 많았던 것은 상당 부분 프로토콜 탓이었습니다. E*는 이번…"
+    },
+    {
+     "t": "12-04 18:01",
+     "prompt": "2.5 * 10^6 정도면 스케일링 면에서 크게 차이가 안날 수 있을거같은데 한번 아예 2048에서 20개까지만 테스트해볼래?",
+     "reply": "N = 2048 인스턴스 20개 결과가 나왔습니다(41분). **결론: dOIM은 2048에서도 자기 추세를 그대로 따라갑니다. 2048에서 dSB와 벌어지는 것은 dSB가 자기 추세보다 갑자기 빨라지기 때문입니다.** | 머신 | 푼 수 | TTS 중앙값 (MVM) | N ≤ 1024 추세선 예측 | dSB 대비 (인스턴스별 중앙값) | |---|---|---|---|---| | dOIM, 본문 프로토콜 | 18/20 | 6.5×10⁶ | 1.3×10⁷ | 7.1배 | | dOIM + 약한 잡음 | 16/20 | 5.9×10⁶ | 1.3×10⁷ | 5.2배 | | dSB | 20/20 | 7.5×10⁵ | 5.9×10⁶ | – | 1. **dOIM은 2048에서 나빠지지 않습니다.** 말씀하신 직관이 dOIM에 대해서는 맞습니다. - 중앙값이 N ≤ 1024 추세선 예측의 절반입니다. - 2048을 넣어 다시 맞추면 지수가 0.227에서 0.213으로 오히려 내려갑니다. 1024…"
+    },
+    {
+     "t": "12-04 19:13",
+     "prompt": "tts 플롯 하나 줄래?",
+     "reply": "TTS 그림을 만들었습니다. 본문 그림 5(b)와 같은 양식에 N = 2048 점(인스턴스 20개)을 더했습니다. `/home/nol/study/2026/PLOIM/theory/pilot2048_20261204/tts_2048.png` (PDF도 같은 이름으로 있습니다) - **그린 것:** x축은 √N에 비례하게 놓았습니다. 점은 TTS 중앙값이고, 세로 막대는 인스턴스를 다시 뽑은 bootstrap의 16–84 % 구간입니다. 실선은 N = 64–1024로 맞춘 추세선이고, 점선은 그 추세선을 2048까지 연장한 것입니다. 오른쪽 아래 작은 그림은 dOIM/dSB 중앙값 비입니다. - **dOIM:** 2048에서 6.5×10⁶ [4.1×10⁶, 8.3×10⁶]으로, 추세선 예측 1.3×10⁷보다 아래에 있습니다. 2048을 넣어 다시 맞춘 지수는 0.213입니다. - **dSB:** 2048에서 7.5×10⁵ [5.8×10⁵, 8.8×10⁵]으로, 추세선 예측 5.9×10⁶의…"
+    },
+    {
+     "t": "12-04 19:27",
+     "prompt": "스케일이 늘어나면 오히려 떨어져버리네. dOIM이. 이거 왜이러는걸까? 오히려 스케일 자체가 최적화가 되어있지 않아서 그런걸 수도 있어. 그러니까 알고리즘 자체의 TTS는 더 짧은데, 최적 세팅이 아닌거지. 그래서 작은 범위에서는 램프 스케일이 달라져야하는데, 그렇지 않고 일정하니까 TTS가 별로 안늘어났던거 아닐까? 이 가설 체크해줄 수 있어?",
+     "reply": "**결론: 기존 데이터로 보면, 설정이 N에 맞춰지지 않아서 2048이 추세 아래로 내려갔다는 가설은 맞지 않습니다. dOIM은 2048에서 떨어진 게 아니라 거의 자기 추세 위에 있습니다. 추세선이 N = 64 점 때문에 기울어져 있었습니다.** 다만 2048에서는 가설과 같은 방향의 효과가 하나 있습니다. **1. ramp 길이는 이미 N마다 최적값을 고르고 있습니다.** - TTS는 ramp 길이 격자(K = 30 … 10⁵)에서 인스턴스마다 가장 좋은 K를 골라 계산합니다. - dOIM이 고른 K는 N이 커지면서 자연스럽게 길어집니다. | N | 64 | 256 | 1024 | 2048 | |---|---|---|---|---| | 고른 K | 300 | 1000 | 3×10³–10⁴ | 10⁴–10⁵ | - N에 맞춰지지 않고 고정된 것은 따로 있습니다: 멈춤을 허용하기 전 100스텝, Ω를 평균하는 약 50스텝, 멈춤 여유 0.05, 적분 간격. **2. 고정된 부분이 …"
+    },
+    {
+     "t": "12-04 19:32",
+     "prompt": "3x10^5 테스트해보자. 아마 matrix 곱셈이 지금 3x10^5도 2048에서 불충분했던거 같긴해",
+     "reply": "K = 3×10⁵ 실행이 돌고 있습니다(dOIM 약 40분, 이어서 dSB 약 20분). 분석 스크립트는 기존 결과로 시험해서 이전과 같은 값이 나오는 것을 확인했습니다. **지금 값 (K ≤ 10⁵)** | | dOIM | dSB | |---|---|---| | 푼 수 | 18/20 | 20/20 | | TTS 중앙값 | 6.5×10⁶ | 7.5×10⁵ | | 64–2048 지수 | 0.213 | 0.178 | 실행이 끝나면 K = 3×10⁵을 넣은 격자로 같은 표를 다시 만들어 드리겠습니다. - dOIM: 격자 위쪽 끝(10⁵)이 최적이던 6개 인스턴스와 풀지 못한 2개 인스턴스가 어떻게 바뀌는지 보겠습니다. - dSB: 같은 격자에서 다시 비교합니다."
+    },
+    {
+     "t": "12-04 20:29",
+     "prompt": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation. <system-reminder> <tools-used-before-summary>Agent, Bash, Edit, Read, Skill, SubagentHandback, ToolSearch, WebFetch, WebSearch, Write</tools-used-before-summary> </system-reminder> Summary: 1. Primary Request and Intent: - Context: the user is a physics PhD student at Korea University (advisor Q-Han Park). The paper is the PRL Letter \"Annealing Induced by Phase Lag in Oscillator Ising Machines\". The current Korean manuscript is paper_final_pol…",
+     "reply": ""
+    },
+    {
+     "t": "12-04 20:31",
+     "prompt": "결과 나오면 TTS 플롯 다시 그려줘. 진행사항 한번 보고해주고",
+     "reply": "K = 3×10⁵ 실험이 끝났고 TTS 그래프를 다시 그렸습니다. 3×10⁵을 넣어도 dOIM의 TTS 중앙값은 바뀌지 않았습니다. 대신 이번 실행에서 dSB가 한 인스턴스에서 더 낮은 에너지를 찾아 성공 기준(E*, 지금까지 찾은 최저 에너지)이 바뀌었고, 그 때문에 두 머신의 중앙값이 함께 올라갔습니다. 그래프: `/home/nol/study/2026/PLOIM/theory/pilot2048_20261204/tts_2048_k3e5.png` (같은 이름의 pdf도 있습니다) **결과 (N = 2048, 20개 인스턴스, 새 E* 기준)** | | K ≤ 10⁵ | K ≤ 3×10⁵ | |---|---|---| | dOIM 푼 수 / TTS 중앙값 | 17/20, 8.3×10⁶ | 17/20, 8.3×10⁶ | | dSB 푼 수 / TTS 중앙값 | 19/20, 8.5×10⁵ | 20/20, 8.5×10⁵ | | 중앙값 비 (dOIM/dSB) | 9.8 | 9.8 | | dOIM…"
+    },
+    {
+     "t": "12-04 20:41",
+     "prompt": "4096을 풀어봐야 할듯? 혹시 지금 실행구조보다 더 빠른 계산을 하도록 OIM을 업데이트 할 수 있는지부터 보자.",
+     "reply": "네, 더 빠르게 만들 수 있었습니다. 같은 식과 같은 시드로 N = 2048 전체 K 격자 계산이 인스턴스당 65초에서 7초로 줄었습니다(약 9배). N = 512, 1024, 2048에서 기존 결과와 통계가 같은 것도 확인했습니다. **바꾼 것 (동역학, 정지 규칙, 출력은 그대로)** 1. J·sgn 곱셈을 fp16 텐서코어로 바꿨습니다. SK 결합이 ±1/√N이라 J를 ±1로 저장하면 합이 정수가 되어 결과가 정확합니다. 기존 fp32보다 오히려 반올림 오차가 없습니다. 2. 스텝마다 따로 돌던 약 50개의 작은 GPU 연산을 torch.compile로 몇 개로 합쳤습니다. 3. 50스텝을 CUDA graph 하나로 묶어, 파이썬 반복문의 오버헤드를 없앴습니다. 4. 기존 코드는 모든 run이 멈춘 뒤에도 K까지 계속 돌았습니다. 정지가 평균 0.71 K에서 걸리므로 약 29%가 헛계산이었고, 이제 모두 멈추면 끝냅니다. | N | 기존 스텝 | 새 스텝 | 배수 | |---…"
+    },
+    {
+     "t": "12-04 20:57",
+     "prompt": "근데 그러면 우리가 E*에 도달하는 run이 1-2개인데, dOIM이 더 낮은 해를 찾는거야 아니면 dSB가 더 낮은 해를 찾아?",
+     "reply": "더 낮은 해를 찾는 쪽은 dSB입니다. N = 2048의 모든 실행 결과(dOIM의 모든 변형, dSB, 연속 OIM, SA)를 인스턴스별로 모아 비교했는데, dOIM이 dSB보다 낮은 에너지를 찾은 인스턴스는 하나도 없습니다. | N = 2048, 20개 인스턴스 | 인스턴스 수 | |---|---| | dOIM과 dSB가 같은 최저 에너지에 도달 | 17 | | dSB만 도달 | 3 (5, 14, 17번) | | dOIM만 도달 | 0 | **dSB만 찾은 세 인스턴스**: dOIM의 최선은 E*보다 에너지 간격(1/√N) 단위로 이만큼 위에 있습니다. | 인스턴스 | dOIM 최선과 E*의 차이 | 전체 실행 중 E* 도달 횟수 | |---|---|---| | 5번 | 6 | dSB 81회 | | 14번 | 16 | 2회, 모두 dSB | | 17번 | 12 | 2회, 모두 dSB (3×10⁵ 실행에서 새로 찾음) | 질문하신 \"도달한 run이 1–2개뿐인\" 인스턴스는 14번…"
+    }
+   ],
+   "edited_files": [
+    "2026/PLOIM/paper/work/referee_20261203/README.md",
+    "2026/PLOIM/paper/work/referee_20261203b/README.md",
+    "2026/PLOIM/paper_final_polish/work/reading_order/format_sheet.md",
+    "2026/PLOIM/paper_final_polish/work/make_order.py",
+    "2026/PLOIM/paper_final_polish/work/check_order.py",
+    "2026/PLOIM/paper/work/sm_plan_20261204/PLAN.ko.md",
+    "2026/PLOIM/paper/WRITING_PRINCIPLES.ko.md",
+    "2026/PLOIM/theory/mech_20261118/doim_variants.py",
+    "2026/PLOIM/theory/mech_20261118/dsb_sk_best.py",
+    "2026/PLOIM/theory/pilot2048_20261204/analyze.py",
+    "2026/PLOIM/theory/pilot2048_20261204/README.md",
+    "2026/PLOIM/theory/pilot2048_20261204/plot_tts.py",
+    "2026/PLOIM/theory/pilot2048_20261204/diag_scale.py",
+    "2026/PLOIM/theory/pilot2048_20261204/ext_k.py"
+   ],
+   "n_edited_files": 14
+  },
+  {
+   "session": "e8827483",
+   "title": "연구계획서및대표실적_v21 figure 초안 모음",
+   "cwd": "2026/SejongFellowship",
+   "project_guess": null,
+   "n_prompts": 33,
+   "dropped_prompts": 0,
+   "turns": [
+    {
+     "t": "12-03 21:54",
+     "prompt": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation. <system-reminder> <tools-used-before-summary>Bash, Read, Skill, ToolSearch, WebSearch, Write</tools-used-before-summary> </system-reminder> Summary: 1. Primary Request and Intent: - **First request (completed):** \"혹시 지금 들어가 있는 figure들 있잖아. 구성을 내가 손보고 싶은데 전부 모아줄 수 있어? 내가 연구계획서및대표실적_v21에 넣었던 초안들을 모으면 될 거 같아. 가장 최근에 작성된거 말고. 전부편집 가능하게 ppt로 만들어줘. 각 요소를 내가 다 직접 움직일 수 있어야할듯\" - I delivered `/home/nol/study/2026/SejongFellowship/figs_v3/pptx/figures_v…",
+     "reply": "메일 두 통이 필요합니다. 하나는 연구소에 서명을 부탁하는 메일이고, 하나는 서명본을 김소윤 선생님께 보내는 메일입니다. 마감이 12월 7일(월) 14:00이고 오늘이 금요일이라, 연구소에는 오늘 연락하셔야 합니다. 임용확약서는 11월 30일에 채워 둔 파일이 있습니다: `/home/nol/study/2026/SejongFellowship/paperwork/연구교원(박사후연구원) 임용확약서_마현준.hwp`. 서명을 받기 전에 세 군데를 고쳐야 합니다. - **날짜:** 두 줄 모두 2026년 12월 1일로 되어 있습니다. 실제로 서명하는 날로 바꾸세요. - **연구소장 이름:** 비어 있습니다. 메일에 박규환 교수님은 안 된다고 적혀 있습니다. - **연구소 이름:** 양식에는 \"OOO(연구소)\"로 비어 있었는데, 제가 \"기초과학연구원\"을 넣었습니다. 물리학과 박사후연구원이 실제로 어느 연구소로 임용되는지 학과 사무실에 한 번 확인하세요. **1. 기초과학연구원 행정실에 보낼 메일…"
+    },
+    {
+     "t": "12-04 16:44",
+     "prompt": "이제 다시 그림 편집으로 들어가자. 지금 energy landscape이 실제 진행을 그린거야? 아니면 뭔가 의미가 좀 없어보이고... 수식들이 크기가 너무 작아서 사실 의미가 없어보여. 그리고 AI 냄새가 너무 나는게, 데이터를 좀 제안서 스럽게 ppt figure를 써서 만들어야되는데, 너는 지금 그냥 그림으로 때려박고 있는 중인듯? 실제 제안서 스타일로 만들어서 ppt를 가져와줘. 지금 그림 10개 나눠놓은거 있잖아.",
+     "reply": ""
+    },
+    {
+     "t": "12-04 16:44",
+     "prompt": "이제 다시 그림 편집으로 들어가자. 지금 energy landscape이 실제 진행을 그린거야? 아니면 뭔가 의미가 좀 없어보이고... 수식들이 크기가 너무 작아서 사실 의미가 없어보여. 그리고 AI 냄새가 너무 나는게, 데이터를 좀 제안서 스럽게 ppt figure를 써서 만들어야되는데, 너는 지금 그냥 그림으로 때려박고 있는 중인듯? 실제 제안서 스타일로 만들어서 ppt를 가져와줘. 지금 그림 10개 나눠놓은거 있잖아... 거기서도 별로인 내용과 진짜 제안서 스타일로 바꿔 쓸만한 것으로 나눠야하고, 각 내용 전개에서 필요한 내용들로 치환해서 쓰고 싶거든",
+     "reply": ""
+    },
+    {
+     "t": "12-04 16:45",
+     "prompt": "이제 다시 그림 편집으로 들어가자. 지금 energy landscape이 실제 진행을 그린거야? 아니면 뭔가 의미가 좀 없어보이고... 수식들이 크기가 너무 작아서 사실 의미가 없어보여. 그리고 AI 냄새가 너무 나는게, 데이터를 좀 제안서 스럽게 ppt figure를 써서 만들어야되는데, 너는 지금 그냥 그림으로 때려박고 있는 중인듯? 실제 제안서 스타일로 만들어서 ppt를 가져와줘. 지금 그림 10개 나눠놓은거 있잖아... 거기서도 별로인 내용과 진짜 제안서 스타일로 바꿔 쓸만한 것으로 나눠야하고, 각 내용 전개에서 필요한 내용들로 치환해서 쓰고 싶거든. 교수님이 고쳐주신 버전을 세종펠로우_QP.hwp로 올렸어",
+     "reply": "그림 2는 제안서 형식으로 잘 나왔습니다. 겹치는 곳(φ 라벨, e의 값 표시)은 모아서 고치고, 나머지 그림을 먼저 확인하겠습니다."
+    },
+    {
+     "t": "12-04 17:05",
+     "prompt": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation. <system-reminder> <tools-used-before-summary>Bash, Edit, Read, Skill, ToolSearch, WebSearch, Write</tools-used-before-summary> </system-reminder> Summary: 1. Primary Request and Intent: - **Current main task (latest user message):** rework the proposal figures. The user's message, verbatim: > \"이제 다시 그림 편집으로 들어가자. 지금 energy landscape이 실제 진행을 그린거야? 아니면 뭔가 의미가 좀 없어보이고... 수식들이 크기가 너무 작아서 사실 의미가 없어보여. 그리고 AI 냄새가 너무 나는게, 데이터를 좀 제안서 스럽게 ppt figure를 써…",
+     "reply": "교수님 수정본(QP)의 그림 1–7 순서에 맞춰 7장짜리 PPT를 만들었습니다. 검증 스크립트는 통과했고, 모든 장을 LibreOffice로 렌더해 겹침과 잘림이 없는 것을 확인했습니다. PowerPoint에서 직접 열어 보지는 못했습니다. - PPT: `/home/nol/study/2026/SejongFellowship/figs_ppt/세종펠로우_그림_제안서식.pptx` - 미리보기: `/home/nol/study/2026/SejongFellowship/figs_ppt/preview/fig1.png` ~ `fig7.png` **에너지 지형 질문:** 실제 진행 경로가 아니었습니다. `make_terrain.py`가 만든 가상의 지형이었고, 실제 값은 우물 깊이(G22 국소 최솟값 분포에서 뽑은 값)뿐이었습니다. 파란 경로도 그 가짜 표면 위에서 찾은 최단 경로였습니다. 그래서 버리고 실제 데이터 두 개로 바꿨습니다. - **1b:** G22에서 400회 모두 최선값보다 11% 이…"
+    },
+    {
+     "t": "12-04 17:26",
+     "prompt": "기존 문헌들의 figure들을 더 가져와서 역사성 같은것들을 만들어주면 좋을 거 같고, figure 내부에 색상도 바뀌는데, 그건 전부 통일 해두고 디자인만 바꾸는게 나을 것 같아. five year plan 같은 경우도 구분선도 제대로 없는데 각 항목 표기도 너무 작아서 알아보기 힘들고. 특히 figure 위에 설명들이 너무 덕지덕지 있어서 좀 별로인거같아. 나도 아직 방향성이 없어서 문제인데, 방향성을 정할 수 있게 여러 토의를 해보면 어떨까",
+     "reply": "좋습니다. 다시 그리기 전에 방향부터 정하는 게 맞겠습니다. 지금 그림의 문제를 먼저 정리하고, 정해야 할 것 다섯 가지를 제 추천과 함께 적겠습니다. ## 지금 그림의 문제 - **색:** 패널 테두리만 해도 여섯 색입니다(남색, 회색, 파랑, 주황, 보라, 초록). 그림 3과 7은 세부 목표마다 색이 다르고, 그래프 안에는 빨강 강조도 있습니다. 색이 뜻을 나타내지 않고 칸을 구분하는 데만 쓰이다 보니 그림마다 규칙이 바뀝니다. - **글자:** 글상자가 그림 2에 57개, 그림 5에 71개입니다(눈금 숫자와 회로 라벨 포함). 패널마다 아래에 한국어 결론 한 줄, 그래프 속 콜아웃, \"(circuit simulation)\" 같은 부제가 붙어서 본문을 그림 안에서 한 번 더 쓰는 꼴이 됐습니다. - **5년 계획:** 가로 구분선이 세부 목표 사이에만 있습니다. ●○◆ 기호는 인쇄하면 7 pt라 거의 안 보입니다. - **역사성:** 기존 연구로는 칩 사진 한 장만 있습니다. …"
+    },
+    {
+     "t": "12-04 17:30",
+     "prompt": "연구실 이전 제안서처럼 한국어로 하되, 데이터를 다루는 label들은 영어인게 나을 거 같고, 나머지 방향성은 좋은 거 같아. 꾜수님이 주신 원문 구성을 토대로, 그 설명을 전개하는데 필요한 구성들을 써야 이해가 쉬울 거 같아. 막 데이터 던져주고 너가 이해하라는 방식이 아니라. 그림 하나의 분량은 줄이고 필요한 부분들에서 계속 그림들을 인용해주는 구성이 훨씬 깔끔하지 않나 싶어.",
+     "reply": "교수님 원문 흐름에 맞춰 그림을 다시 나누려면 본문의 설명 순서를 먼저 정확히 따라가야 합니다. QP 본문을 처음부터 읽겠습니다."
+    },
+    {
+     "t": "12-04 17:34",
+     "prompt": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation. <system-reminder> <tools-used-before-summary>Bash, Edit, Read, Skill, ToolSearch, WebSearch, Write</tools-used-before-summary> </system-reminder> Summary: 1. **Primary Request and Intent** **Overall task.** Rework the 세종펠로우십 proposal figures: - in the lab's real proposal style; - as native PowerPoint objects; - following the professor's revision `세종펠로우_QP.hwp`. **Already delivered.** - A 7-slide deck at `figs_ppt/세종펠로우_그림_제안서식.pptx`, validated…",
+     "reply": "새 방식으로 그림 1–3을 먼저 만들었습니다. 이 방향이 맞으면 나머지 그림도 같은 방식으로 이어서 만들겠습니다. **결과물** - PPT: `figs_ppt/세종펠로우_그림_v2.pptx` (3장, 검증 통과) - 미리보기: `figs_ppt/preview_v2/fig1.png` ~ `fig3.png` - 각 슬라이드의 메모 칸에 캡션 제안, 본문 위치, 자료 출처를 적어 두었습니다. **그림 1–3** - **그림 1. 조합 최적화 문제의 아이징 표현:** Max-Cut 그래프 → 아이징 에너지 식 → 진동자 위상 0/π = 스핀의 세 칸입니다. 본문 '연구 배경' 1문단에 붙습니다. - **그림 2. 아이징 머신의 발전과 본 연구:** 그림이 세 줄로 되어 있습니다. - 윗줄은 양자 어닐러 → CIM → OIM → 집적 칩 → 본 연구의 하드웨어입니다. - 가운데 줄은 머신마다 어닐링을 어떻게 하는지입니다. - 아랫줄은 선생님의 선행 연구 [42] → [40] → [41]이 …"
+    },
+    {
+     "t": "12-04 17:58",
+     "prompt": "근데 검은 배경이 너무 별로야. 아예 구성을 깔끔하게 만들어야 할 것 같고, 지금 형태가 너무 이해하기 어려운 구조야. 양자 어닐러는 또 분야가 약간 다르잖아? 빼는게 낫겟어. 그리고 작성중인건 공개가 안돼서 reference 로 놓기가 애매해. \"두 그룹 사이의 변을 최대로\" 같은 표현도 의미가 애매해서 그냥 차라리 수식으로 대체하는게 나을 거 같고. 변의 가중치 -> 결합 이런 얘기도 필요 없어. 캡션에서 다룰 내용이지 그림에 들어갈 이유가 없어. 디자인 적인 부분은 아예 새로 만들어볼래? 방향을 물어봐줘",
+     "reply": "그림 1–3을 고르신 방향으로 다시 만들었습니다. 검증을 통과했고, 렌더해서 겹침이나 잘림이 없는 것도 확인했습니다. **결과물** - PPT: `figs_ppt/세종펠로우_그림_v2.pptx` - 미리보기: `figs_ppt/preview_v2/fig1.png` ~ `fig3.png` - 각 슬라이드 메모 칸에 캡션 제안을 넣었고, 그림에서 뺀 설명은 모두 거기로 옮겼습니다. **바뀐 점** - **틀:** 굵은 남색 외곽 틀과 그림 제목을 없앴습니다. 패널은 테두리 없는 연회색 카드이고, 왼쪽 위에 a, b, c와 짧은 제목만 둡니다. 도형 밑에 깔리던 그림자도 지웠습니다. - **색:** 남색 계열 하나만 씁니다. 진한 남색은 본 연구, 중간·연한 남색은 기존 방식입니다. 문헌 그림만 원래 색을 유지합니다. - **그림 1:** 설명 문구를 없앴습니다. - (a)는 \"두 그룹 사이의 변을 최대로\" 대신 Max-Cut 목적함수 식을 넣었습니다. - (b)는 아이징 에너지 식과 …"
+    },
+    {
+     "t": "12-04 19:05",
+     "prompt": "스타일은 좋은데, 검은 배경의 스타일 부터 바꿔야할 것 같아. 좀 더 제안서 스러우려면 단순 검은색 + 둥근 사각형은 너무 투박해. 구조는 지금 마음에 들고 디자인을 좀 더 fancy하게 할 제안을 부탁할게 기타 피드백은 다음과 같아. 모든 그림에서, a, b, c 표시를 없애는게 더 깔끔한 것 같아. 2번 그림에서, lock threshold 는 phase-lag OIM의 성질로 해서, 주황색 박스가 파란색 안에 들어오게 해서 pahse lag OIM의 길이를 늘리자. 3의 그림 두개는 두개로 쪼개야해. five year goal은 세로는 짧고 가로는 길게 해야해. research structure는 좋지만, digital, risk-free 같은 글자는, digital 하나만 써야해. 강조점과 장점은 스스로 드러나게 해야지 막 설명하면 안돼. 초보같아보여. 4에서 sub-goal 1 theory 파트가 실제적으로 의미 없는 그림들이야. 전부 어떤 이론을 세울건지에 대한 모식도나 흐름으로 대체되어야해. sub-goal 3, 4도 분리해주는게 좋을거 같고. 나머지는 훨씬 좋아진 것 같아.",
+     "reply": "Now the three card styles and the shared band helper in build2.py."
+    },
+    {
+     "t": "12-04 19:11",
+     "prompt": "일단 내가 보게 이 폴더 안으로 옮겨줘",
+     "reply": "디자인 시안 세 가지를 `figs_ppt/style_trial/`에 옮겨 두었습니다. 각 시안마다 미리보기(.png)와 PowerPoint에서 바로 열 수 있는 파일(.pptx)이 있습니다. | 시안 | 미리보기 | PPT | 모양 | |---|---|---|---| | 탭 라벨 | `style_tab.png` | `style_tab.pptx` | 흰 카드와 연한 테두리, 위쪽 모서리에 남색→파랑 그라데이션 알약 모양 제목 탭 | | 헤더 띠 | `style_header.png` | `style_header.pptx` | 카드 위쪽 전체에 그라데이션 띠, 흰 글씨 제목 | | 액센트 바 | `style_accent.png` | `style_accent.pptx` | 연한 카드 위에 얇은 그라데이션 선, 남색 제목 | 세 시안 모두 공통으로 바꾼 점은 다음과 같습니다. - a, b, c 표시를 없앴습니다. - 카드 사이 화살표를 그라데이션 꺾쇠(❯)로 바꿨습니다. - \"본 연구\"는 …"
+    },
+    {
+     "t": "12-04 19:17",
+     "prompt": "어 근데 잠시만. 내가 괜찮다고 말했던 구조가 v2가 아니고, 그림_제안서식 파일이네",
+     "reply": ""
+    },
+    {
+     "t": "12-04 19:17",
+     "prompt": "어 근데 잠시만. 내가 괜찮다고 말했던 구조가 v2가 아니고, 그림_제안서식 파일이네. 아까 말했던 피드백이 오히려 제안서식 첫번째 파일에 대한 부분이야",
+     "reply": ""
+    },
+    {
+     "t": "12-04 19:25",
+     "prompt": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation. <system-reminder> <tools-used-before-summary>AskUserQuestion, Bash, Edit, Read, Skill, ToolSearch, WebSearch, Write</tools-used-before-summary> </system-reminder> Summary: 1. **Primary Request and Intent** **Overall task.** Rework the 세종펠로우십 proposal figures as editable native PowerPoint objects, following the professor's revision (`세종펠로우_QP.hwp`). **Base deck (latest, clarified).** The user's liked structure is the FIRST deck, `figs_ppt/세종펠로우…",
+     "reply": "첫 번째 덱의 구조는 그대로 두고 header 스타일로 다시 만들었습니다. 원본 덱은 그대로 있고, 새 파일로 저장했습니다. 그림은 10개입니다. LibreOffice로 렌더해서 그림마다 겹침과 잘림을 직접 봤고, 파일 검증도 통과했습니다. - **덱:** `figs_ppt/세종펠로우_그림_제안서식_v2.pptx` - **미리보기:** `figs_ppt/preview_제안서식_v2/fig01.png` ~ `fig10.png` - **스크립트:** `figs_ppt/build3.py`(그림), `figs_ppt/prep3.py`(색을 바꾼 영상) **공통으로 바뀐 점** - **디자인:** - 그림 제목은 남색→파랑 그라데이션 바에 넣었습니다. - 패널은 흰 카드 위에 같은 색 계열의 그라데이션 헤더를 얹었습니다. - 패널마다 붙어 있던 a, b, c 글자는 모두 뺐습니다. - **색:** 회색(기존·지연 없음), 파랑(본 연구), 주황(지연·임계값), 남색만 씁니다. 빨강·초록·보…"
+    },
+    {
+     "t": "12-04 19:36",
+     "prompt": "그림 1에서 CIM 같은 analogue 구조는 들어가길 바랐어. quantum만 빼려고",
+     "reply": "그림 1에 CIM과 CMOS 어닐러를 넣고 양자 어닐러만 뺐습니다. 덱은 새로 빌드했고 파일 검증도 통과했습니다. 그림 2–10은 바뀌지 않았습니다. **바뀐 그림 1** (제목: \"Ising machines and this work\") - **왼쪽 회색 칸:** 본문 문장의 순서를 따라 네 개를 놓았습니다. - Optical CIM [6] 2016 - CMOS annealer [7] 2016 - OIM [8, 9] 2019 (자유 진동 → 주입 고정 위상 영상) - OIM chips [10, 11] 2022–2024 (칩 사진) - **오른쪽 파란 칸:** 본 연구(결합 지연 τ)는 그대로입니다. 아래 띠 문구 \"어닐링: 잡음 등 외부 제어 / 결합 지연으로 내장\"도 유지했습니다. - **CIM과 CMOS 어닐러는 PPT 도형으로 그린 모식도입니다.** 원 논문은 Science와 IEEE JSSC라서 그림을 가져다 쓸 수 없기 때문입니다. - CIM은 측정·피드백형 구조입니다. …"
+    },
+    {
+     "t": "12-04 19:41",
+     "prompt": "좋은데, 화살표같은거는 검은색으로 통일하고, 디자인의 통일감을 지키려다 보니 오히려 어색해진게 있어. sub-goal 에서 cmap을 다 파란색 스케일로 바꾼건 실수야. 전반적인 디자인 컨셉이 파란색이여야한다는거지, 그림과 데이터가 파란색일 필요는 없어. 그리고 research structure에서 3, 4의 그림 크기가 너무 작아서 별로야. 또, fig 6자체 구성은 제안서 내용만 가지고는 이해가 어려울 거 같은데.... 그림을 아예 없애버릴지, 아니면 제안서 내용을 맞게 고칠지, 그림을 완전히 간략화할지 생각해야해. 제안해줘",
+     "reply": ""
+    },
+    {
+     "t": "12-04 19:42",
+     "prompt": "좋은데, 화살표같은거는 검은색으로 통일하고, 디자인의 통일감을 지키려다 보니 오히려 어색해진게 있어. sub-goal 에서 cmap을 다 파란색 스케일로 바꾼건 실수야. 전반적인 디자인 컨셉이 파란색이여야한다는거지, 그림과 데이터가 파란색일 필요는 없어. 그리고 research structure에서 3, 4의 그림 크기가 너무 작아서 별로야. 또, fig 6자체 구성은 제안서 내용만 가지고는 이해가 어려울 거 같은데.... 그림을 아예 없애버릴지, 아니면 제안서 내용을 맞게 고칠지, 그림을 완전히 간략화할지 생각해야해. 제안해줘. 그리고 Ising machine 발전사 표현할 때 figure 쓸 수 있는걸 찾아오는게 나을 거 같고. 어닐링 : 잡음 등 외부 제어에 의존 이렇게 써놓고, 그건 OIM 파트에만 써놔야해.",
+     "reply": "요청하신 다섯 가지를 반영해 덱을 다시 만들었습니다. 그림 10개를 모두 렌더해서 확인했고, 파일 검증도 통과했습니다. 그림 6은 아직 바꾸지 않았고, 아래에 제안을 드립니다. **고친 것** 1. **화살표:** 굵은 화살표, 작은 꺾쇠, 선 화살표를 모든 그림에서 검은색으로 통일했습니다. - 연구 구조의 되돌아가는 점선 화살표도 검은색이 됐습니다. 그 위의 \"gain of the delay → theory\" 글자는 지연을 뜻하는 주황색으로 남겨 두었습니다. 2. **데이터 색:** 파란색 컬러맵으로 바꿨던 것을 모두 되돌렸습니다. 역설계 그림, 연구 구조 그림, OIM 위상 영상이 원래 색입니다. 파랑 계열은 디자인(제목 바, 카드, 계열 색)에만 남겼습니다. 3. **연구 구조의 3, 4 칸:** 그림 높이를 키워 영상이 약 1.7배 커졌습니다(약 42pt → 70pt). 역설계 칸에는 목표 빔, 안테나 사진, SLM 패턴 세 개를 넣었습니다. 4. **그림 1 (발전사):*…"
+    },
+    {
+     "t": "12-04 19:53",
+     "prompt": "fig 4에서 패턴 신호는 필요 없을듯. 안테나랑 SLM 사진으로 대체하자 SLM 사진 찍어서 올려줄게. 그리고 sub goal 지정할 때, 저 fig 4에서, 각 annotation의 위치도 안맞고... 퀄리티가 기본적으로 너무 낮아. 데이터를 집어넣던가, 적절한 그림으로 만들어야 될 거 같은데? 모식도로 표현하던가",
+     "reply": "그림 4와 그림 8의 계획 칸들을 구체적인 내용으로 채웠습니다. 덱을 다시 빌드했고 파일 검증도 통과했습니다. 전체 흐름(원리 ⇄ 하드웨어 → 응용 → 점선으로 이론에 되돌아감)은 그대로입니다. **그림 4 (연구 구조)** - **1 Principle:** 원리 시뮬레이션 데이터 두 개를 축 라벨과 함께 넣었습니다. - lock 임계값 지도(locked / slipping, 임계값 γ 점선)와 그 아래 γ = |Ω| − 2β - 좌절된 스핀부터 차례로 고정되는 래스터 - 맨 아래 \"GPU: SK, Gset\" - **2 Hardware:** 세 세대를 같은 크기 틀에 넣고, 본문 문단의 내용을 그대로 그렸습니다. - **FPGA 머신:** 한 스텝에 계산하는 것을 블록도로 그렸습니다. 위상 θᵢ → θⱼ − α(지연) → Σⱼ Jᵢⱼ sin(·) → θᵢ 갱신의 반복 루프입니다. 아래에 \"+ 고차 국소장(연상 기억)\"을 적었습니다. - **PCB 진동자:** 보드 렌더, 셀 하나의…"
+    },
+    {
+     "t": "12-04 20:06",
+     "prompt": "걍 그림 6을 없애는 안이 나을거 같은데... 그리고 CMOS chip 그림에서 AI 냄새가 너무 심해. 실제같은 그림을 그리던가 해야할듯?",
+     "reply": "그림 6은 덱에서 빼고 번호를 하나씩 당기겠습니다. CMOS 칩은 직접 그린 배치도 대신, 본문이 기반으로 삼는 기존 칩 [11](Graber 2024, CC BY 4.0)의 실제 사진을 쓰는 방향을 보고 있습니다. 같은 논문 Fig. 2에 더 맞는 실물 사진이 있는지 먼저 확인하겠습니다."
+    },
+    {
+     "t": "12-04 19:57",
+     "prompt": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation. <system-reminder> <tools-used-before-summary>AskUserQuestion, Bash, Edit, Read, Skill, ToolSearch, WebSearch, Write</tools-used-before-summary> </system-reminder> Summary: 1. Primary Request and Intent **Overall task.** Rework the 세종펠로우십 proposal figures as editable native PowerPoint objects, based on the first deck (`figs_ppt/세종펠로우_그림_제안서식.pptx`, `build.py`) in the chosen 'header' style. - Output: `figs_ppt/세종펠로우_그림_제안서식_v2.pptx`, built by `f…",
+     "reply": "그림 6을 덱에서 뺐고, CMOS 칸은 실제 칩 사진으로 바꿨습니다. 올려 주신 SLM 사진도 넣었습니다. 덱은 9개 그림으로 다시 빌드했고 파일 검증을 통과했습니다. **그림 6 삭제** - 뒤 그림들은 번호가 하나씩 당겨졌습니다. 하드웨어가 6, 역설계가 7, 연상 기억이 8, 추진체계가 9입니다. 슬라이드 노트의 캡션 번호도 바꿨습니다. - 한글 본문의 그림 번호 참조는 직접 고쳐 주셔야 합니다. 세부 목표 1 문단은 이제 그림 없이 갑니다. - 간략안 후보 파일(`style_trial/그림6_간략안.pptx`와 그 미리보기)은 지웠습니다. **CMOS 칩 (그림 4)** - 직접 그린 배치도를 빼고, 계획의 바탕인 기존 칩 [11]의 실제 다이 사진을 넣었습니다. Graber & Hofmann 2024, CC BY 4.0이고, 사진 아래에 \"chip of [11]\"로 출처를 달았습니다. - 그 아래에 이 칩에 더할 것만 글자로 적었습니다: \"+ delay α\", \"+ com…"
+    },
+    {
+     "t": "12-04 20:15",
+     "prompt": "챔버사진 써도 되고, researcher - Hyunjun Ma로 써주라. 긞에",
+     "reply": ""
+    },
+    {
+     "t": "12-04 20:15",
+     "prompt": "챔버사진 써도 되고, researcher - Hyunjun Ma로 써주라. 그림에",
+     "reply": "그림 9(연구 추진체계) 맨 위 칸을 \"Researcher – Hyunjun Ma\"로 바꾸고 덱을 다시 빌드했습니다. 파일 검증을 통과했고 미리보기도 갱신했습니다. - **그림 9:** 같은 칸에 있던 \"(all four sub-goals)\"는 뺐습니다. 왼쪽 줄 라벨에 이미 \"one researcher, four sub-goals\"가 있어서 겹치기 때문입니다. - **챔버 사진:** 그림 7에 그대로 둡니다. 슬라이드 노트의 자료 항목에 사진 출처(연구실 발표 자료)와 사용 확인 날짜(2026-12-04)를 적어 두었습니다. 파일은 `figs_ppt` 폴더에 있습니다. - 덱: `세종펠로우_그림_제안서식_v2.pptx` - 미리보기: `preview_제안서식_v2/fig09.png`"
+    },
+    {
+     "t": "12-04 20:17",
+     "prompt": "CIM, OIM은 사실 별개니까... 아예 화살표를 빼버리자. 그리고 Quantum annealer 자체도 추가하지 뭐. 화살표 없으면 괜찮을듯?",
+     "reply": ""
+    },
+    {
+     "t": "12-04 20:17",
+     "prompt": "CIM, OIM은 사실 별개니까... 아예 화살표를 빼버리자. 그리고 Quantum annealer 자체도 추가하지 뭐. 화살표 없으면 괜찮을듯? 나머지는 괜찮아보이는데",
+     "reply": "그림 1의 화살표를 모두 빼고 양자 어닐러 칸을 맨 앞에 넣었습니다. 덱을 다시 빌드했고 파일 검증을 통과했으며, 미리보기도 갱신했습니다. **그림 1 구성** - 왼쪽부터 네 칸입니다: 양자 어닐러 → coherent Ising machine → oscillator Ising machine → 본 연구. - 기존 방식 셋은 회색 머리띠, 본 연구는 파란 머리띠입니다. 본 연구 칸은 사이 간격을 조금 더 벌려 구분했습니다. - 칸 사이 화살표는 OIM → 본 연구를 포함해 모두 뺐습니다. 본 연구와 OIM의 관계는 두 칸 아래 띠의 대비(\"잡음 등 외부 제어에 의존\" vs \"결합 지연으로 내장\")로 드러납니다. OIM → 본 연구 화살표 하나만 되살리길 원하시면 말씀해 주세요. - 양자 어닐러 칸에는 D-Wave 칩 사진을 넣고, 아래 라벨을 \"superconducting [5] 2011\"로 달았습니다. CMOS 어닐러 [7]는 쓸 수 있는 그림이 없어 이번에도 넣지 않았습니다. …"
+    },
+    {
+     "t": "12-04 20:20",
+     "prompt": "OIM . figure가 실제 하드웨어 그림인게 나을거같은데",
+     "reply": "본문의 OIM 문헌 [8, 9](Wang & Roychowdhury, Springer)은 재사용 허락이 없을 수 있어서, 라이브러리에 있는 CC BY 하드웨어 사진부터 확인하겠습니다."
+    },
+    {
+     "t": "12-04 20:21",
+     "prompt": "SLM 사진은 반시계로 90도 돌려야할듯?",
+     "reply": "그림 1의 OIM 칸을 실제 하드웨어 사진으로 바꾸고, SLM 사진을 반시계 방향으로 90° 돌렸습니다. 덱을 다시 빌드했고 파일 검증을 통과했으며, 미리보기도 갱신했습니다. **그림 1, OIM 칸** - 위상 영상 두 장(자유 진동 → 주입 고정)을 빼고, LC 진동자 아이징 머신의 실제 브레드보드 시제품 사진을 넣었습니다. - 출처는 Chou et al. 2019, Sci. Rep. Fig. 2c이고 CC BY 4.0입니다. - 이 논문은 본문에 이미 [47]로 들어 있어서 참고문헌을 추가할 필요가 없습니다. - 본문의 PCB 진동자(교차 결합 LC 발진기 + 저항 crossbar)와 같은 방식의 회로라서 그림 4, 6의 PCB와 이어집니다. - 라벨은 사진의 실제 출처에 맞춰 \"LC oscillators [47] 2019\"로 바꿨습니다. 그 옆 칸은 그대로 \"Integrated chips [10, 11] 2022–2024\"(Graber 칩 사진)입니다. - OIM 개념 논문…"
+    },
+    {
+     "t": "12-04 20:24",
+     "prompt": "그 인용 순서를 바꿔줘야해.",
+     "reply": "참고문헌 번호를 본문에서 처음 인용되는 순서로 다시 매기고, 그림 속 번호도 새 번호로 맞췄습니다. HWP 원본은 건드리지 않았습니다. 대신 본문에 그대로 옮기면 되는 변경 목록을 `참고문헌_번호변경.md`(프로젝트 폴더)로 만들었습니다. **바뀌는 내용** - Chou 2019는 [47]에서 [10]이 되고, 칩 [10, 11]은 [11, 12]가 됩니다. - 교수님 수정본은 이전부터 번호 순서가 섞여 있었습니다([13] 다음에 [17], [41], [23], [15] …). 그래서 이번에 전체를 함께 정리했습니다. [1]–[9]는 그대로입니다. **본문에 반영하실 것** (파일에 모두 들어 있습니다) 1. **연구 배경 2문단 끝 문장에 인용 1곳 추가:** \"… 크게 각광을 받고 있으며, LC 진동자 회로 [10]에서 약 2,000개의 진동자를 결합한 칩 [11,12]까지 구현 사례가 보고되고 있다.\" 2. **본문 인용 34곳의 번호 변경:** 위치, 앞 문맥, 지금 번호,…"
+    },
+    {
+     "t": "12-04 20:29",
+     "prompt": "거의 마지막 수정이야. fig02의 맨 마지막 한국어 세줄을 없애고, 크기를 맞춰야해. Local minima (G22) 이것도 그냥 Local minima 로 바꾸고. 세번 째 그림은 spin-freezing and lag-induced annealing으로 바꿔줘. tau 박스도 너무 커서 박스가 겹쳐보이는 문제도 해결해야해. 스핀 피드백 이름은 dOIM으로 통일하는게 나을 듯. 본문에서도 마찬가지고. 그림 4에서는 gain of the dealy -> theory가 뭔 말인지 모르겠고, render, not built 얘기도 필요 없을 거 같음. digital, plan 이런 얘기도 과하고. 그림 8에서는 capacity가 recall 안에 들어와야 될 거같아. 지수형, 고차결합이 2체 결합보다 많은 패턴을 회상한다는 내용을 할거면. x wrong 체크 recall에서도 x랑 체크 표시 없는게 나을 거 같고 Host laboratory도 박스 네개로 쪼개는게 나을듯",
+     "reply": "말씀하신 수정을 모두 반영하고 덱을 다시 빌드했습니다. 파일 검증을 통과했고 미리보기 9장도 갱신했습니다. - **그림 2:** 아래 한국어 세 줄을 뺐습니다. 그만큼 그림 높이를 줄이고, 가운데·오른쪽 두 그래프의 축 높이를 똑같이 맞췄습니다. 가운데 칸 제목은 \"Local minima\"로 바꿨습니다. - **그림 3:** - 제목을 \"Spin freezing and lag-induced annealing\"으로 바꿨습니다. - τ 상자를 줄이고 oscillators–coupling 사이 간격을 넓혀서 τ가 양쪽 상자에 닿지 않습니다. - 기존 OIM 칸의 블록도도 같은 비율로 맞췄습니다. - **dOIM 통일:** - 그림 3의 범례, 막대 이름, Gset 막대, 아래 한국어 문장(\"dOIM ≈ dSB\")을 모두 바꿨습니다. - 캡션 제안에는 dOIM의 정의(이웃의 스핀을 입력받는 머신)를 넣었습니다. - 본문에는 \"스핀 피드백 머신\"이 두 곳 있습니다. 바꿀 문장을 `참고문헌_…"
+    },
+    {
+     "t": "12-04 20:35",
+     "prompt": "그림 5에서 preparation, follow up 쪽은 없애주라",
+     "reply": "그림 5에서 연한 칸(준비·후속)을 모두 지우고, 범례에서도 \"preparation, follow-up\"을 뺐습니다. 덱을 다시 빌드했고 파일 검증을 통과했으며, 미리보기도 갱신했습니다. - 남은 것은 진한 칸(main work)과 ◆ 표시(첫 측정·시연)뿐이고, 범례는 이 두 항목을 가운데에 다시 놓았습니다. - 슬라이드 노트의 캡션 제안도 \"칸: 주 수행 시기, ◆: 최초 측정·시연\"으로 고쳤습니다. 파일은 `figs_ppt` 폴더에 있습니다. - 덱: `세종펠로우_그림_제안서식_v2.pptx` - 미리보기: `preview_제안서식_v2/fig05.png`"
+    },
+    {
+     "t": "12-04 20:38",
+     "prompt": "그리고 제목이랑 간격을 좀 떨어뜨려서 여유가 있어야할 것 같아. 이징이라고 써있는건 아이징으로 바꿔줘야해. 글이 아이징으로 바뀌어서. 이제 이대로 구성은 확정할건데.... 그 전에 phase-lag OIM에 schematic으로 그려져 있는데, 이거 대체할 방법 없을까? 우리도 PCB 설계한거 넣고 (plan) 으로 써놓는거 어때",
+     "reply": "세 가지 모두 반영하고 덱을 다시 빌드했습니다. 파일 검증을 통과했고 미리보기 9장도 갱신했습니다. **제목 아래 간격** - 9개 그림 모두 제목 띠와 카드 사이를 8pt씩 더 띄웠습니다. - 그림 3은 가장 높아서 그대로 늘리면 슬라이드(540pt) 밖으로 나갑니다. 그래서 위 칸을 2pt 줄여 안에 맞췄습니다. **이징 → 아이징** - 그림 안에서는 그림 7의 \"목표 빔 → 아이징 결합 → 셀 배치\" 한 곳이었고, 캡션 제안의 같은 문구도 바꿨습니다. - `참고문헌_번호변경.md`에 인용해 둔 본문 문장들(dOIM 문장 등)도 아이징으로 맞췄습니다. **그림 1, Phase-lag OIM 칸** - 말씀하신 방법이 좋다고 보고 바로 적용했습니다. 지연 모식도 대신 우리가 설계한 PCB 렌더를 넣고, 라벨을 \"PCB oscillators (plan)\"으로 달았습니다. - 이제 네 칸이 모두 실물(사진, 문헌 그림, 설계 렌더)이라서 한 줄로 나란히 읽힙니다. - 지연 τ의 개…"
+    },
+    {
+     "t": "12-04 20:42",
+     "prompt": "이제 한글 파일로 빌드해주면 될거 같은데...? 교수님 버전에 그림만 적절한 위치로 변경해서 v3로 빌드해줄래?",
+     "reply": ""
+    },
+    {
+     "t": "12-04 20:42",
+     "prompt": "이제 한글 파일로 빌드해주면 될거 같은데...? 교수님 버전에 그림만 적절한 위치로 변경해서 빌드해줘",
+     "reply": "9장 모두 틀이 슬라이드 안에 들어왔습니다. 이제 캡션 문단과 참고문헌 문단의 글자 모양 구성을 확인하겠습니다."
+    },
+    {
+     "t": "12-04 20:47",
+     "prompt": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation. <system-reminder> <tools-used-before-summary>AskUserQuestion, Bash, Edit, Read, Skill, ToolSearch, WebSearch, Write</tools-used-before-summary> </system-reminder> Summary: 1. Primary Request and Intent **Overall task.** Rework the 세종펠로우십 proposal figures as editable PowerPoint objects and then put them into the professor's HWP. - Deck: `figs_ppt/세종펠로우_그림_제안서식_v2.pptx`, built by `figs_ppt/build3.py`, now 9 figures. - Previews: `figs_ppt/preview…",
+     "reply": "교수님 파일에 새 그림 9개를 넣어 새 HWP로 저장했습니다. 원본 `세종펠로우_QP.hwp`는 그대로 두었습니다(07:45 저장본). 한글 프로그램으로는 열어 보지 못했습니다. **결과 파일:** `/home/nol/study/2026/SejongFellowship/세종펠로우_QP_그림교체.hwp` **그림 위치** (모두 본문 폭 180 mm로 맞춤) | 새 그림 | 위치 | |---|---| | 1 아이징 머신과 본 연구 | 기존 그림 1 자리 (연구 배경 끝) | | 2 국소 최솟값 문제 | 새로 넣음: OIM 현황 및 문제점 끝, 착안점 앞 | | 3 스핀 고정과 지연 유도 어닐링 | 기존 그림 2 자리 (가설 1–4 뒤) | | 4 연구 구조 | 새로 넣음: 과제요약 문단 바로 뒤 | | 5 5년 추진 계획 | 기존 그림 3 자리 (1·2단계 문단 뒤) | | 6 하드웨어 | 기존 그림 5 자리 (세부 목표 2 제목 뒤) | | 7 역설계 | 기존 그림 6 자리 (세부 …"
+    }
+   ],
+   "edited_files": [
+    "2026/SejongFellowship/figs_ppt/prep_data.py",
+    "2026/SejongFellowship/figs_ppt/pp.py",
+    "2026/SejongFellowship/figs_ppt/build.py",
+    "2026/SejongFellowship/figs_ppt/build2.py",
+    "2026/SejongFellowship/figs_ppt/build3.py",
+    "2026/SejongFellowship/figs_ppt/prep3.py",
+    "2026/SejongFellowship/proposal/hwp_qp/SwapFigs.java"
+   ],
+   "n_edited_files": 7
+  },
+  {
+   "session": "859c733a",
+   "title": "ksdpa·ksdpa_ui만 남기는 아카이브 정리",
+   "cwd": "2026/Hanhwa/archive/tmp_rust",
+   "project_guess": "Hanhwa",
+   "n_prompts": 17,
+   "dropped_prompts": 0,
+   "turns": [
+    {
+     "t": "12-04 16:47",
+     "prompt": "이제, 이 폴더도 송부된 버전에서 패치를 이어나가자. 나머지는 아카이브화하고, 현재 있는 폴더는 송부본과 paperwork 폴더만 바깥에 보였으면 좋겠어.",
+     "reply": "정리를 끝냈습니다. 이제 이 폴더의 master가 보낸 판에서 이어지고, 맨 위에는 `KSDPA_RF/`, `paperwork/`, `CLAUDE.md`, `archive/`만 있습니다. 숨김 파일(.git, .claude 등)은 그대로 두었습니다. **바뀐 것** - **master:** 보낸 판(태그 `rf-2026.11`, cbf4898)까지 앞당긴 뒤, 커밋 67c72aa에서 README, VERSION, ksdpa, ksdpa_ui, docs, validation을 `KSDPA_RF/`로 옮겼습니다. - 파일 내용은 그대로이고, 옮긴 폴더들은 태그 시점과 git 트리가 같습니다. - .gitignore와 .gitattributes의 경로만 새 위치에 맞게 고쳤습니다. - 정리 전 스냅샷(dd0b7b6)은 master 이력에 남아 있습니다. - **IR 폴더(rfir_ui, ShipIR_KU, ir, env):** `archive/ir_2026-11/`로 옮겼습니다. rfi…"
+    },
+    {
+     "t": "12-04 16:58",
+     "prompt": "이걸 크롬만 다운로드 되어있는 컴퓨터에서 실행할 수 있게 해달라고 요청이 왔어. 인터넷도 끊겨있고, 실시간 데이터가 아니라 이제 어떤 특정한 상황을 입력했을 때 계산이 가능한 모듈을 만들어달라는거지? 그래서 데이터 하나를 넣어놓고, 그 상황에서 테스트가 돌아가는 스모크 환경을 만들어달라는거같아. 대신 UI가 exe 파일로 작동했으면 좋겠다는데, 어떻게 해야할까?",
+     "reply": "네, 그렇게 이해하는 게 맞아 보입니다. 요청을 정리하면 이렇습니다. - 인터넷이 끊긴 Windows PC에서, 크롬 말고는 아무것도 깔지 않고 돌아가야 합니다. - GFS 같은 실시간 자료는 빼고, 정해 둔 상황을 넣으면 계산하는 판입니다. - 그 상황 하나를 묶어 넣고, 받는 PC에서 제대로 도는지 확인하는 스모크 시험을 함께 줍니다. - 실행은 exe를 더블클릭하는 방식입니다. ## 권하는 방법: exe가 서버를 띄우고 크롬을 앱 창으로 연다 지금 판은 백엔드가 빌드된 화면을 함께 내보내는 구조라서, 이 구조를 거의 그대로 쓸 수 있습니다. 1. **KSDPA.exe** - 같은 폴더의 백엔드를 127.0.0.1의 빈 포트로 띄웁니다. - 크롬을 `--app` 모드로 엽니다. 주소창 없이 프로그램 창처럼 보입니다. - 콘솔 창을 닫으면 끝납니다. 2. **묶는 방식: PyInstaller의 폴더 방식(onedir)** - Python과 패키지가 폴더 안에 들어가므로 설치도, …"
+    },
+    {
+     "t": "12-04 17:02",
+     "prompt": "아니 아예 UI 자체도 html로 하는게 아니라 exe 파일을 누르면 바로 실행되는 방식을 원하는거같은데",
+     "reply": "그러면 브라우저 탭이 아니라, exe를 누르면 일반 프로그램처럼 창이 바로 뜨는 형태입니다. 방법은 둘입니다. ## A. 지금 화면을 프로그램 창 안에 넣기 (권장) exe를 누르면 주소창도 탭도 없는 \"KSDPA OPS\" 창이 하나 뜨고, 그 안에서 지금 화면이 그대로 돕니다. 계산 서버는 창 뒤에서 혼자 돌다가 창을 닫으면 같이 꺼집니다. 쓰는 사람은 HTML인지 알 수 없습니다. VS Code나 Teams 같은 프로그램도 이렇게 만들어져 있습니다. 창 안에서 화면을 그리는 엔진은 셋 중에서 고릅니다. | 방식 | 창 안 엔진 | 더해지는 크기 | 받는 PC 조건 | |---|---|---|---| | pywebview | Windows에 들어 있는 Edge WebView2 | 거의 없음 | WebView2 런타임이 있어야 함. 없으면 오프라인 설치본(약 170 MB)을 함께 넣음 | | PySide6 (Qt WebEngine) | 크로미움을 직접 넣음 | 약 200 MB 이상…"
+    },
+    {
+     "t": "12-04 17:05",
+     "prompt": "이 컴퓨터 램 몇기가지? VM 환경 너가 만들어볼 수 있어? 그리고 UI에 있는 기능들을 그냥 Java 같은걸 통해서 구현하는게 제일 베스트일거같긴한데... 적절한 방법이 있을까? Rust를 써도 좋고",
+     "reply": "## 이 컴퓨터 - 램: 62 GiB(64 GB), 지금 52 GiB가 비어 있습니다. - CPU: i7-12700K, 20스레드, 가상화(VT-x) 켜짐. - GPU: RTX A6000. - 디스크: /home에 156 GB 남음. Windows VM 하나(램 8–16 GB, 디스크 64 GB)는 충분히 돌릴 수 있습니다. ## VM 만들 수 있습니다. 다만 관리자 권한이 필요한 두 가지는 제가 못 합니다. 이 계정은 sudo 비밀번호가 필요하고 /dev/kvm 접근 권한이 없습니다. 터미널에서 이것만 한 번 실행해 주시면 됩니다. ```bash sudo apt install -y qemu-system-x86 qemu-utils ovmf swtpm sudo usermod -aG kvm nol ``` 그다음은 제가 합니다. 1. Windows 11 Enterprise 평가판(90일, 정식으로 무료) ISO를 준비합니다. Microsoft 평가판 센터에서 받는데 이름 등을 적는 양식…"
+    },
+    {
+     "t": "12-04 17:13",
+     "prompt": "아예VM이 필요한가 근데? exe 빌드 안하고 아예 실행 프로그램을 만들어놓는 방법은 없어? Rust 의존성이 여기는 있어도 되는데, 거기는 없어도 실행이 가능하게 할 수 있는지 3. 우선 1단계 까지 하고 2단계로 전환이 가능한가는 나중에 보자. 4. 유지보수 하려면 할텐데, 어차피 다 AI 도움 받지 않을까?",
+     "reply": "## VM이 꼭 필요한가 만드는 데는 필요 없습니다. Rust는 이 Linux에서 Windows용 exe를 바로 만들 수 있고, Windows용 내장 Python과 패키지도 여기서 내려받아 폴더에 넣을 수 있습니다. 그래서 받는 쪽에 갈 완성된 프로그램 폴더(KSDPA.exe 포함)는 전부 이 컴퓨터에서 만들어집니다. 한화에서는 설치나 빌드 없이 폴더를 풀고 exe를 누르기만 하면 됩니다. 말씀하신 \"exe 빌드 없이\"가 받는 쪽에서 빌드하지 않는다는 뜻이라면 이미 그렇게 됩니다. 아예 exe가 아닌 형태(bat 같은 스크립트)는 받는 쪽에 그걸 돌릴 프로그램이 있어야 하거나 결국 HTML 화면이 되므로, 네이티브 화면이라면 exe가 맞습니다. VM은 시험용입니다. 깨끗한 Windows에서만 드러나는 문제가 있기 때문입니다(아래 2번의 DLL 같은 것). Windows에서 한 번도 돌려 보지 않고 보내면 한화에서 처음 실행하게 되니, 시험 방법은 둘 중 하나가 있으면 됩니다. - …"
+    },
+    {
+     "t": "12-04 17:20",
+     "prompt": "테일스케일에 우리 집 윈도우 컴퓨터가 하나 있어. 거기서 테스트해보는게 나을듯. 네트워크는 끊지 말고. 또, 전체 프로그램이 막 몇 Gb가 되는건 원치 않아서 프로그램 자체가 가볍게 유지되어야해. VM 없이 가자. 진행 순서는 승인할게. 또, UI를 만들 때, 복잡한 설명은 최소화하는게 낫겠어. 사용자 입장에서 정말 필요로 하는 구조로 만들어줘",
+     "reply": "UI 기능 목록 정리가 끝났습니다. Rust 빌드와 spawn 시험 결과를 기다리고 있습니다."
+    },
+    {
+     "t": "12-04 17:24",
+     "prompt": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation. <system-reminder> <tools-used-before-summary>Agent, AskUserQuestion, Bash, Edit, ListAgents, Monitor, Read, ScheduleWakeup, SendFeedback, Skill, StructuredOutput, SubagentHandback, TaskStop, ToolSearch, WebFetch, WebSearch, Workflow, Write</tools-used-before-summary> </system-reminder> Summary: 1. Primary Request and Intent **Current direction (Dec 4)** - Hanhwa asked for a version that runs on a Windows PC with only Chrome installed and no in…",
+     "reply": "승인하신 순서 가운데 1~4단계(백엔드 수정, Rust 화면, 묶음 스크립트, 예제와 자가 시험)를 마쳤습니다. 5단계 Windows 실기 시험은 아직 못 했습니다. 내장 Python, 숨긴 서버 실행, Windows에서의 계산 작업자 실행, 화면 그리기, 파일 대화상자는 실제 Windows에서 한 번도 돌려 보지 않았습니다. **확인한 것 (Linux)** - 실제 계산 서버에 화면을 붙여 가상 디스플레이에서 다섯 탭을 클릭하며 확인했습니다. 한글, 지도, 계산 결과가 제대로 나옵니다. - 자가 시험: 조립한 폴더에서 22개 항목이 모두 통과했습니다. 예제 상황을 \"표준 R3\"와 \"직접 입력\" 두 조건으로 계산해 기대값과 비교하며, 15초쯤 걸립니다. - 엔진 시험 313개가 모두 통과했습니다. - Windows 방식(spawn)으로 띄운 서버 점검은 589개 중 588개 통과했습니다. 실패한 1개는 낮은 우선순위로 돌려서 1초 기준을 넘긴 시간 항목입니다. **화면 구성** -…"
+    },
+    {
+     "t": "12-04 17:59",
+     "prompt": "windows인데 지금 당장 쓸 수는 없단말이지... 포트를 열어야하는데... 애매하네 book은 쓰면 안돼.",
+     "reply": "알겠습니다. book은 쓰지 않겠습니다. - 아까 book에 접속을 시도한 것은 SSH 서버 종류만 확인하는 데서 끝났습니다. 로그인은 하지 않았습니다. - 그때 이 컴퓨터의 `~/.ssh/known_hosts`에 저장된 book 항목은 지웠습니다. `windows` PC를 쓸 수 있게 되면 방법은 두 가지입니다. **1. 포트를 열 경우 (제가 원격으로 시험)** 관리자 PowerShell에서 아래를 실행하면 됩니다. 방화벽 규칙은 Tailscale 주소에서 오는 접속만 받게 했습니다. ```powershell Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0 Start-Service sshd; Set-Service sshd -StartupType Automatic Disable-NetFirewallRule -Name OpenSSH-Server-In-TCP # 기본 규칙(모든 주소 허용)은 끔 New-NetFirewal…"
+    },
+    {
+     "t": "12-04 18:01",
+     "prompt": "맥북에서 실행할 수 있게 그쪽으로 컴파일한걸 내가 볼 수 있을까? 당장 쓸수있는건 맥인데",
+     "reply": ""
+    },
+    {
+     "t": "12-04 17:50",
+     "prompt": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation. <system-reminder> <tools-used-before-summary>Agent, AskUserQuestion, Bash, Edit, ListAgents, Monitor, Read, ScheduleWakeup, SendFeedback, Skill, StructuredOutput, SubagentHandback, TaskStop, ToolSearch, WebFetch, WebSearch, Workflow, Write</tools-used-before-summary> </system-reminder> Summary: 1. Primary Request and Intent: **Current direction (Dec 4)** - Hanhwa asked for a version that runs on a Windows PC with only Chrome installed and no i…",
+     "reply": "Mac 버전을 바로 실행되는 파일로 만들어 보내 드리지는 못했습니다. 실행 파일을 완성하려면 Apple의 SDK가 필요한데, 이 SDK는 Linux에서 쓸 수 없습니다. 그래서 마지막 빌드를 Mac에서 하도록 꾸러미와 스크립트를 준비했습니다. Mac에서 실제로 돌려 보지는 못했고, 맥북은 SSH가 닫혀 있어 제가 접속할 수 없습니다. **여기서 확인한 것** - 화면 프로그램 코드가 Apple Silicon과 Intel Mac 양쪽 대상으로 컴파일 오류 없이 통과합니다. 링크만 못 했습니다. - 서버에 필요한 파이썬 패키지 29개 모두 두 CPU용 Mac 휠이 있습니다. - Mac과 같은 실행 경로를 Linux에서 시험했습니다. 자가 시험 22개 항목이 모두 통과했습니다. **Mac 터미널에서 실행** ```bash cd ~/Downloads scp nol@100.117.160.113:/home/nol/study/2026/Hanhwa/archive/mac_build/KSDPA_ma…"
+    },
+    {
+     "t": "12-04 19:12",
+     "prompt": "머야 어디서 봐",
+     "reply": "지금 바로 볼 수 있는 화면은 아직 없습니다. Mac용 프로그램은 맥북에서 직접 빌드해야 만들어지는데, 그 빌드를 아직 아무도 돌리지 않았습니다. **맥북에서 직접 띄워 보기 (처음 5분 안팎)** 1. 맥북에서 **터미널** 앱을 엽니다 (Cmd+Space → \"터미널\"). 2. 아래 4줄을 붙여 넣습니다. ```bash cd ~/Downloads scp nol@100.117.160.113:/home/nol/study/2026/Hanhwa/archive/mac_build/KSDPA_mac_src.tar.gz . tar -xzf KSDPA_mac_src.tar.gz ./KSDPA_mac_src/desktop/build_mac.sh ``` 3. \"실행: …\" 줄이 나오면 `./KSDPA_mac_src/KSDPA_mac/KSDPA`를 입력합니다. KSDPA 창이 뜹니다. 4. 창에서 **상황 불러오기…** → `east_sea_example.yaml`을 고르면 예제가 계산됩니다. **…"
+    },
+    {
+     "t": "12-04 19:24",
+     "prompt": "잘 작동하는데, 기존 기능들과 작동이 너무 많이 달라졌어. 그리고 RCS 형태 매핑 보여주는 것도 없어졌고, 분석들을 수행할 수 있는 기능이 없어져버렸는데",
+     "reply": ""
+    },
+    {
+     "t": "12-04 19:25",
+     "prompt": "잘 작동하는데, 기존 기능들과 작동이 너무 많이 달라졌어. 그리고 RCS 형태 매핑 보여주는 것도 없어졌고, 분석들을 수행할 수 있는 기능이 없어져버렸는데... 디자인도 너무 투박하고. 기능을 완전히 카피하는게 가능할지 체크하고... 그리고 디자인도 어떻게 해야 전문 프로그램화 될 수 있을지 제안해줘.",
+     "reply": ""
+    },
+    {
+     "t": "12-04 19:25",
+     "prompt": "잘 작동하는데, 기존 기능들과 작동이 너무 많이 달라졌어. 그리고 RCS 형태 매핑 보여주는 것도 없어졌고, 분석들을 수행할 수 있는 기능이 없어져버렸는데... 디자인도 너무 투박하고. 기능을 완전히 카피하는게 가능할지 체크하고... 그리고 디자인도 어떻게 해야 전문 프로그램화 될 수 있을지 제안해줘. 나한테 많이 질문해줘",
+     "reply": "다섯 차례 질문의 답을 모두 받았습니다. 결정 사항을 메모리에 저장한 뒤 1단계(1:1 기능 재현)를 시작하겠습니다."
+    },
+    {
+     "t": "12-04 20:06",
+     "prompt": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation. <system-reminder> <tools-used-before-summary>Agent, AskUserQuestion, Bash, Edit, ListAgents, Monitor, Read, ScheduleWakeup, SendFeedback, Skill, StructuredOutput, SubagentHandback, TaskStop, ToolSearch, WebFetch, WebSearch, Workflow, Write</tools-used-before-summary> </system-reminder> Summary: 1. Primary Request and Intent: **Original goal (Dec 4)** - Hanhwa wants KSDPA as an offline Windows program that opens from an exe, computes a user-ent…",
+     "reply": "페이지 공통 부품(헤딩 조절, 지도 조작·커서 보고, 자함 수정 요청)을 쓰고 있습니다. 그다음 탭을 하나씩 옮깁니다."
+    },
+    {
+     "t": "12-04 20:25",
+     "prompt": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation. <system-reminder> <tools-used-before-summary>Agent, AskUserQuestion, Bash, Edit, ListAgents, Monitor, Read, ScheduleWakeup, SendFeedback, Skill, StructuredOutput, SubagentHandback, TaskStop, ToolSearch, WebFetch, WebSearch, Workflow, Write</tools-used-before-summary> </system-reminder> Summary: 1. Primary Request and Intent: **Original goal (Dec 4)** - Hanhwa wants KSDPA as an offline Windows program: it opens from an exe, computes a situation…",
+     "reply": "Coverage tab renders and hovers like the web. While the other three ports run, examining how the built-in standard data relates to the 08 folder files."
+    },
+    {
+     "t": "12-04 20:43",
+     "prompt": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation. <system-reminder> <tools-used-before-summary>Agent, AskUserQuestion, Bash, Edit, ListAgents, Monitor, Read, ScheduleWakeup, SendFeedback, Skill, StructuredOutput, SubagentHandback, TaskStop, ToolSearch, WebFetch, WebSearch, Workflow, Write</tools-used-before-summary> </system-reminder> Summary: 1. Primary Request and Intent: **Original goal (Dec 4)** - Hanhwa wants KSDPA as an offline Windows program: it opens from an exe, computes a situation…",
+     "reply": "Server side is in. Testing it the way the desktop runs: a copy of the server without the built-in standard files, on test port 8176."
+    }
+   ],
+   "edited_files": [
+    "2026/Hanhwa/KSDPA_RF/desktop/src/main.rs",
+    "2026/Hanhwa/KSDPA_RF/desktop/src/backend.rs",
+    "2026/Hanhwa/KSDPA_RF/desktop/src/api.rs",
+    "2026/Hanhwa/KSDPA_RF/desktop/src/map.rs",
+    "2026/Hanhwa/KSDPA_RF/desktop/src/app/mod.rs",
+    "2026/Hanhwa/KSDPA_RF/desktop/src/app/widgets.rs",
+    "2026/Hanhwa/KSDPA_RF/desktop/src/app/situation.rs",
+    "2026/Hanhwa/KSDPA_RF/desktop/src/app/pair.rs",
+    "2026/Hanhwa/KSDPA_RF/desktop/src/app/coverage.rs",
+    "2026/Hanhwa/KSDPA_RF/desktop/src/app/route.rs",
+    "2026/Hanhwa/KSDPA_RF/desktop/src/app/env.rs",
+    "2026/Hanhwa/KSDPA_RF/desktop/bundle/selftest.py",
+    "2026/Hanhwa/KSDPA_RF/desktop/build_windows.sh",
+    "2026/Hanhwa/KSDPA_RF/desktop/bundle/README.txt",
+    "2026/Hanhwa/KSDPA_RF/desktop/src/selftest.rs",
+    "2026/Hanhwa/KSDPA_RF/desktop/build_mac.sh",
+    "2026/Hanhwa/KSDPA_RF/desktop/src/theme.rs",
+    "2026/Hanhwa/KSDPA_RF/desktop/src/geo.rs",
+    "2026/Hanhwa/KSDPA_RF/desktop/src/pd.rs",
+    "2026/Hanhwa/KSDPA_RF/desktop/src/msgs.rs",
+    "2026/Hanhwa/KSDPA_RF/desktop/src/calc.rs",
+    "2026/Hanhwa/KSDPA_RF/desktop/src/live.rs",
+    "2026/Hanhwa/KSDPA_RF/desktop/src/ui.rs",
+    "2026/Hanhwa/KSDPA_RF/desktop/src/earcut.rs",
+    "2026/Hanhwa/KSDPA_RF/desktop/src/mapbase.rs"
+   ],
+   "n_edited_files": 32
+  }
+ ],
+ "file_changes": {
+  "PLOIM": {
+   "count": 64,
+   "ext": {
+    ".py": 15,
+    ".md": 15,
+    ".npz": 9,
+    ".json": 6,
+    ".sh": 4,
+    ".pdf": 4
+   },
+   "recent": [
+    "2026/PLOIM/theory/pilot2048_20261204/README.md",
+    "2026/PLOIM/theory/pilot2048_20261204/who_finds.json",
+    "2026/PLOIM/theory/pilot2048_20261204/who_finds.py",
+    "2026/PLOIM/theory/fast_20261204/README.md",
+    "2026/PLOIM/theory/fast_20261204/compare.json",
+    "2026/PLOIM/theory/fast_20261204/run_validate.log",
+    "2026/PLOIM/theory/fast_20261204/out/fast_doim_sk_N2048.npz",
+    "2026/PLOIM/theory/fast_20261204/out/fast_doim_sk_N1024.npz",
+    "2026/PLOIM/theory/fast_20261204/out/fast_doim_sk_N512.npz",
+    "2026/PLOIM/theory/fast_20261204/compare.py",
+    "2026/PLOIM/theory/fast_20261204/run_validate.sh",
+    "2026/PLOIM/theory/fast_20261204/validate.py"
+   ]
+  },
+  "Hanhwa": {
+   "count": 41678,
+   "ext": {
+    "(없음)": 17829,
+    ".json": 3777,
+    ".timestamp": 3673,
+    ".o": 3499,
+    ".d": 3270,
+    ".rmeta": 2726
+   },
+   "recent": [
+    "2026/Hanhwa/archive/tmp_rust/ffprofile/cookies.sqlite-wal",
+    "2026/Hanhwa/archive/tmp_rust/ffprofile/cache2/entries/EF5CD29F2E1EFBF45ADB2185C54485912B446EB1",
+    "2026/Hanhwa/archive/tmp_rust/ffprofile/cache2/doomed/508606853",
+    "2026/Hanhwa/archive/tmp_rust/ffprofile/cache2/doomed/203409140",
+    "2026/Hanhwa/archive/tmp_rust/ffprofile/cache2/doomed/313484069",
+    "2026/Hanhwa/archive/tmp_rust/ffprofile/cache2/doomed/1280283661",
+    "2026/Hanhwa/archive/tmp_rust/ffprofile/cache2/doomed/2044866566",
+    "2026/Hanhwa/archive/tmp_rust/ffprofile/cache2/doomed/1917941962",
+    "2026/Hanhwa/archive/tmp_rust/ffprofile/cookies.sqlite",
+    "2026/Hanhwa/archive/tmp_rust/ffprofile/cache2/doomed/690546983",
+    "2026/Hanhwa/archive/tmp_rust/ffprofile/cache2/doomed/158102635",
+    "2026/Hanhwa/archive/tmp_rust/ffprofile/cache2/doomed/412691949"
+   ]
+  }
+ },
+ "unregistered_changes": {
+  "2026/SejongFellowship": {
+   "count": 245,
+   "ext": {
+    ".png": 141,
+    ".json": 74,
+    ".pptx": 9,
+    ".py": 7,
+    ".md": 3,
+    ".jpg": 3
+   },
+   "recent": [
+    "2026/SejongFellowship/proposal/hwp_qp/List.java",
+    "2026/SejongFellowship/proposal/hwp_qp/Inspect.java",
+    "2026/SejongFellowship/세종펠로우_QP_그림교체.hwp",
+    "2026/SejongFellowship/proposal/hwp_qp/spec.txt",
+    "2026/SejongFellowship/proposal/hwp_qp/SwapFigs.class",
+    "2026/SejongFellowship/proposal/hwp_qp/SwapFigs.java",
+    "2026/SejongFellowship/figs_ppt/preview_제안서식_v2/fig09.png",
+    "2026/SejongFellowship/proposal/hwp_qp/figs/fig9.png",
+    "2026/SejongFellowship/figs_ppt/preview_제안서식_v2/fig08.png",
+    "2026/SejongFellowship/proposal/hwp_qp/figs/fig8.png",
+    "2026/SejongFellowship/figs_ppt/preview_제안서식_v2/fig07.png",
+    "2026/SejongFellowship/proposal/hwp_qp/figs/fig7.png"
+   ]
+  }
+ },
+ "git_commits": [
+  {
+   "repo": "2026/Hanhwa_rf_try",
+   "project": null,
+   "hash": "67c72aa",
+   "time": "2026-12-04T07:52",
+   "subject": "Repository layout: the delivered source (rf-2026.11) under KSDPA_RF/"
+  },
+  {
+   "repo": "2026/Hanhwa_proto_gamma",
+   "project": null,
+   "hash": "67c72aa",
+   "time": "2026-12-04T07:52",
+   "subject": "Repository layout: the delivered source (rf-2026.11) under KSDPA_RF/"
+  },
+  {
+   "repo": "2026/Hanhwa_rf_release",
+   "project": null,
+   "hash": "67c72aa",
+   "time": "2026-12-04T07:52",
+   "subject": "Repository layout: the delivered source (rf-2026.11) under KSDPA_RF/"
+  },
+  {
+   "repo": "2026/Hanhwa",
+   "project": "Hanhwa",
+   "hash": "67c72aa",
+   "time": "2026-12-04T07:52",
+   "subject": "Repository layout: the delivered source (rf-2026.11) under KSDPA_RF/"
+  }
+ ],
+ "notes": [],
+ "last_activity": {
+  "fretsim": "2026-04-30",
+  "DiodeUnitDesign": "2026-11-09",
+  "beamnet": "2026-10-30",
+  "BoKo": "2026-11-24",
+  "PLOIM": "2026-12-04",
+  "fullwave": "2026-11-09",
+  "metasurantenna_draw": "2026-10-07",
+  "laggedOIM": "2026-11-09",
+  "RLSA": "2026-11-16",
+  "fdtd_gpu": "2026-10-31",
+  "archive-2026": "2026-11-30",
+  "EMsimulations": "2026-07-21",
+  "Dissertation": "2026-11-30",
+  "CombinatorialOptimization": "2026-10-16",
+  "sunflower_nn": "2026-11-10",
+  "Hanhwa": "2026-12-04",
+  "~2023": "2023-12-20",
+  "2025": "2025-12-22",
+  "2024": "2024-11-19",
+  "CV": "2026-11-23"
+ },
+ "summary": {
+  "headline": "PLOIM은 N=2048 SK 시험, dOIM 코드 가속, 모의 심사를 진행했다. 세종펠로우십 제안서 그림은 9개로 다시 만들어 HWP에 넣었고, 한화 KSDPA는 오프라인 데스크톱판(Rust 화면)을 만들어 웹 UI 기능을 옮기는 중이다.",
+  "projects": [
+   {
+    "id": "PLOIM",
+    "done": [
+     "국문 v3을 sonnet으로 모의 심사함. 결과는 12-01과 같은 major revision이었다. Opus에 SM과 웹 검색을 더해 다시 받은 심사도 major revision이었으나, 증거 강도와 새로움이 처음으로 '비슷'으로 올라감. 모델과 SM이 함께 바뀌어 어느 쪽 덕분인지는 구분되지 않음(paper/work/referee_20261203, referee_20261203b).",
+     "국문 원고의 어순을 점검해 성분이 밀려난 6곳만 고침. PRL 적합성과 SM 구성을 논의함. 그 결과로 SM 점검 계획(paper/work/sm_plan_20261204/PLAN.ko.md)을 만들고, 증명·데이터 원칙을 WRITING_PRINCIPLES 5절에 적음.",
+     "N=2048 SK를 5개 인스턴스로 먼저 시험한 뒤 20개로 늘림. dOIM은 18/20을 풀었고 TTS 중앙값은 6.5×10⁶ MVM으로, N≤1024 추세 예측(1.3×10⁷)보다 아래였음. 2048을 넣어 다시 맞춘 지수는 0.227에서 0.213으로 내려감. dSB는 20/20, 7.5×10⁵이었음. TTS 그림은 theory/pilot2048_20261204/tts_2048.png.",
+     "'설정이 N에 맞춰지지 않았다'는 가설을 점검함. ramp 길이 K는 이미 N마다 최적값을 고르고 있어 가설은 맞지 않았음. K=3×10⁵을 추가로 돌려도 dOIM 중앙값은 그대로였음. 대신 dSB가 더 낮은 에너지를 찾아 E*가 바뀌었고, 새 기준으로 dOIM 17/20, 8.3×10⁶, dSB 20/20, 8.5×10⁵, 중앙값 비 9.8임(tts_2048_k3e5.png).",
+     "dOIM GPU 코드를 가속함(fp16 텐서코어, torch.compile, CUDA graph, 모든 run이 멈추면 종료). N=2048 전체 K 격자가 인스턴스당 65초에서 7초로 줄었고, N=512·1024·2048에서 기존 결과와 통계가 같음을 확인함(theory/fast_20261204).",
+     "N=2048 20개 인스턴스를 모든 실행 결과로 비교함. 17개는 dOIM과 dSB가 같은 최저 에너지에 도달했고, 3개(5, 14, 17번)는 dSB만 도달했으며, dOIM만 도달한 인스턴스는 없었음(who_finds.py)."
+    ],
+    "issues": [
+     "PRL판의 중요성을 하드웨어에서 찾을지 동역학에서 찾을지, dSB 비교를 데이터가 보여 주는 만큼만 쓸지 결정해야 함. 학술지 선택은 지도교수와 정할 일임.",
+     "SM에서 메커니즘을 '위상 지연'으로 둘지 '회전'으로 둘지 정해야 함. 근거는 11-28 대조군으로, α=0 dOIM에 잡음을 조율해 넣으면 지수 b=0.389, phase-lag dOIM은 0.249였음.",
+     "연구자는 지금의 SM 증명이 본문과 읽히는 방식이 달라 마음에 들지 않아 함.",
+     "N=2048에서 dOIM/dSB 중앙값 비가 9.8로 N≤1024 때보다 벌어짐. dSB만 E*에 도달한 인스턴스도 3개 있음."
+    ],
+    "next": [
+     "가속한 코드로 N=4096 SK 시험",
+     "SM 증명을 가장 간단하고 읽기 좋은 형태로 다시 쓰기(자코비안 수준이어도 같은 원칙). SM에는 주장을 받치는 데이터만 두기"
+    ]
+   },
+   {
+    "id": "Hanhwa",
+    "done": [
+     "저장소를 정리함. master를 송부본(태그 rf-2026.11, cbf4898)까지 앞당기고, 커밋 67c72aa에서 README·VERSION·ksdpa·ksdpa_ui·docs·validation을 KSDPA_RF/로 옮김. IR 폴더(rfir_ui, ShipIR_KU, ir, env)는 archive/ir_2026-11/로 보냄.",
+     "한화 요청에 맞출 방식을 정함. 요청은 인터넷이 끊기고 크롬만 있는 Windows PC에서, 정해진 상황을 넣어 계산하고 exe로 실행하는 것임. VM 없이 가볍게, Rust 화면 exe와 내장 Python 백엔드로 진행하기로 함.",
+     "1–4단계(백엔드 수정, Rust 화면, 묶음 스크립트, 예제·자가 시험)를 마침. Linux에서 자가 시험 22개 항목과 엔진 시험 313개가 통과했고, spawn 방식 서버 점검은 589개 중 588개 통과함(실패 1개는 시간 기준 항목).",
+     "Mac 빌드 꾸러미(KSDPA_mac_src.tar.gz)와 build_mac.sh를 준비함. 연구자가 맥북에서 실행해 작동을 확인함.",
+     "연구자가 세 가지를 지적함: 기존 웹 UI와 동작이 다르고, RCS 형태 매핑과 분석 기능이 빠졌고, 디자인이 투박함. 질문 다섯 차례로 결정 사항을 받고 웹 기능 1:1 재현을 시작함. 탭별(situation, pair, coverage, route, env)로 옮기는 중이고, Coverage 탭은 웹과 같이 렌더·hover되는 것을 확인함."
+    ],
+    "issues": [
+     "Windows 실기 시험을 아직 못 함. 내장 Python, 숨긴 서버 실행, 계산 작업자, 화면 그리기, 파일 대화상자를 검증하지 못했음. 집 windows PC는 SSH 포트를 열어야 해서 당장 쓸 수 없고, book은 쓰지 않기로 함.",
+     "Mac 실행 파일은 Apple SDK가 필요해 Linux에서 링크할 수 없음. Mac에서 직접 빌드해야 함."
+    ],
+    "next": [
+     "웹 UI 기능 1:1 재현의 나머지 탭을 옮기고, 서버 측 변경을 시험하기(내장 표준 파일을 뺀 서버 복사본, 시험 포트 8176)",
+     "windows PC 접속이 되면 Windows 실기 시험(5단계)"
+    ]
+   }
+  ],
+  "other": [
+   "세종펠로우십(2026/SejongFellowship, projects 미등록): 교수님 수정본(세종펠로우_QP.hwp)의 흐름에 맞춰 제안서 그림을 편집 가능한 PPT로 다시 만듦. 가상 에너지 지형은 실제 데이터로 바꾸고, 색과 화살표를 통일하고, header 스타일을 적용함. 그림 6은 빼서 모두 9개가 됨(figs_ppt/세종펠로우_그림_제안서식_v2.pptx, build3.py).",
+   "세종펠로우십: 참고문헌 번호를 본문 첫 인용 순서로 다시 매기고, 그 변경 목록을 참고문헌_번호변경.md로 만듦. 그림 9개를 넣은 세종펠로우_QP_그림교체.hwp를 만들었으나, 한글 프로그램에서 열어 보지는 못함. 원본 QP 파일은 그대로임. 본문의 그림 번호, 인용 번호, '스핀 피드백 머신'→dOIM 수정은 직접 반영해야 함.",
+   "세종펠로우십 서류: 임용확약서 서명 요청 메일 두 통의 초안을 씀. 마감은 12월 7일(월) 14:00임. 서명 전에 날짜, 연구소장 이름, 연구소 이름(학과 사무실 확인)을 고쳐야 함.",
+   "Hanhwa에서 변경된 파일 41,678개는 대부분 확장자 없는 파일과 .o·.d·.rmeta 등 빌드 산출물, archive/tmp_rust/ffprofile 브라우저 캐시임. 같은 커밋 67c72aa가 2026/Hanhwa_rf_try, Hanhwa_proto_gamma, Hanhwa_rf_release에도 프로젝트 미지정으로 잡힘."
+  ],
+  "roadmap_suggestions": [
+   {
+    "id": "PLOIM",
+    "suggestion": "로드맵 문서는 v6 Sci. Adv. 검토 루프를 '진행 중'으로 적고 있다. 오늘 작업은 PRL Letter 'Annealing Induced by Phase Lag in Oscillator Ising Machines' 국문판(paper_final_polish), SM v13 점검(sm_plan_20261204), theory/pilot2048_20261204·fast_20261204였다. 현재 판을 반영하고, next에 'N=4096 SK 시험, SM 증명 재작성'을 넣을 만하다. 중요성을 하드웨어와 동역학 중 어디서 찾을지 정해지면 goal('메커니즘 + 하드웨어 가능성')도 다시 볼 것."
+   },
+   {
+    "id": "Hanhwa",
+    "suggestion": "goal을 'KSDPA_RF(송부본 rf-2026.11) 패치 + 오프라인 데스크톱판(Rust 화면, Windows exe)'으로 바꿀 만하다. 근거: 오늘 IR 폴더(rfir_ui, ShipIR_KU)를 archive/ir_2026-11로 옮겼고, 작업이 KSDPA_RF/desktop에 모였다. next 후보는 '웹 UI 기능 1:1 재현, Windows 실기 시험'."
+   },
+   {
+    "id": "SejongFellowship",
+    "suggestion": "projects.yaml에 새로 등록(path 2026/SejongFellowship, status active)할 만하다. 근거: 오늘 세션 하나와 미등록 변경 245개가 있었다. 임용확약서 서명본 마감 2026-12-07 14:00을 deadline으로 두고, next에 'HWP 그림 교체본 확인, 본문 그림·인용 번호 반영'을 넣을 것."
+   }
+  ]
+ },
+ "summary_error": null
+}

@@ -1,0 +1,615 @@
+{
+ "date": "2026-12-07",
+ "window": {
+  "start": "2026-12-06T21:00:00+09:00",
+  "end": "2026-12-07T21:00:00+09:00",
+  "partial": false
+ },
+ "generated_at": "2026-12-07T21:00:03+09:00",
+ "sessions": [
+  {
+   "session": "e8827483",
+   "title": "연구계획서및대표실적_v21 figure 초안 모음",
+   "cwd": "2026/SejongFellowship",
+   "project_guess": null,
+   "n_prompts": 23,
+   "dropped_prompts": 0,
+   "turns": [
+    {
+     "t": "12-06 22:49",
+     "prompt": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation. <system-reminder> <tools-used-before-summary>Agent, AskUserQuestion, Bash, Edit, ListAgents, Monitor, Read, SendMessage, Skill, SubagentHandback, TaskStop, ToolSearch, WebFetch, WebSearch, Write</tools-used-before-summary> </system-reminder> Summary: 1. **Primary Request and Intent** **Main request in force (from earlier in the session)** \"무료 Vivado 있으면 설치도 진행해줄 수 있나? 전체 회로가 이상 없이 작동할 것은 확신하기 위해서 어떤 작업들이 필요한지 보고해주고, 오류가 없도록 만들어 줄 수 있어? 아예 테스트 …",
+     "reply": "교정 벤치의 마지막 실행이 아직 돌고 있어서(3–5시간) 그 결과만 빠져 있고, 나머지는 닫았습니다. 주문 결정은 벤치 결과와 무관하므로 지금 보고드립니다. ## 현재 상태 | 대상 | 상태 | |---|---| | 보드·제작 파일 | rev B로 닫았습니다. 5차 감사와 그 뒤의 대조 검사에서 막는 문제가 없습니다. | | FPGA | 빌드 0x12060756, 200 MHz 충족(셀 보드 여유 +0.069 ns, 허브 +0.009 ns). 허브 여유는 얇습니다. | | 호스트 프로그램 | 패치 11h를 설치했고 단위 시험 106건이 통과했습니다. | | 교정 벤치 | 11h에서 다시 도는 중입니다(13:57 UTC 시작). `test_host.py`, `test_full.py`도 같이 다시 돕니다. | | 실물 | 실제 FPGA나 보드에서 돌린 것은 없습니다. \"통과\"는 모두 시뮬레이션, 정적 타이밍, 설계 파일 대조입니다. | 12-06 기록 전체를 `/home/nol/stu…"
+    },
+    {
+     "t": "12-06 23:49",
+     "prompt": "지금 64개의 보드는 그런것도 중요한데, 실제로 dOIM을 작동하게 하는데 쓸 수 있냐는게 아주 중요한 문제이고, 안정성과 타 보드에 연결했을 때 문제 없이 2000개 까지 확장할 수 있는 구조냐가 아주 중요한 문제 아니야?",
+     "reply": "2,048스핀 보드 변형의 Vivado 빌드가 끝났습니다. 지금 셀 보드의 FPGA(XC7A35T)와 핀 그대로 2,048스핀의 장 계산이 들어가고 200 MHz도 맞습니다. | | 지금(832스핀) | 2,048스핀 변형 | |---|---|---| | LUT | 51.6 % | 63.6 % | | 블록 RAM | 13/50 | 13/50 (그대로) | | 타이밍 여유(WNS / WHS) | +0.069 / +0.055 ns | +0.101 / +0.054 ns | - **뜻:** 셀 보드 쪽에서 2000개 확장을 막는 것은 FPGA 용량이 아닙니다. 막는 것은 앞서 말씀드린 링크(5레인, 한 주기에 885스핀)와 ID 스위치 4비트이고, 이 둘이 보드에 묶여 있습니다. - **한계:** 이 변형은 크기만 키운 것입니다. 2,048스핀 버스트(412클럭)는 한 주기에 들어가지 않으므로 동작하는 32장 펌웨어가 아니라 자원과 타이밍의 확인입니다. 설치된 펌웨어 소스와 비트스트림은 …"
+    },
+    {
+     "t": "12-07 00:07",
+     "prompt": "잠시만 그래서 만들어진 보드에서, 실제 dOIM이 작동할 수 있냐고 물어보는거야",
+     "reply": "보정(T_S, K)을 새 게이트 버스 값으로 다시 잰 뒤 8셀 어닐링을 시작합니다."
+    },
+    {
+     "t": "12-07 00:12",
+     "prompt": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation. <system-reminder> <tools-used-before-summary>Agent, AskUserQuestion, Bash, Edit, ListAgents, Monitor, Read, SendMessage, Skill, SubagentHandback, TaskStop, ToolSearch, WebFetch, WebSearch, Write</tools-used-before-summary> </system-reminder> Summary: 1. **Primary Request and Intent** **Most recent user messages (these set the direction now)** - \"지금 64개의 보드는 그런것도 중요한데, 실제로 dOIM을 작동하게 하는데 쓸 수 있냐는게 아주 중요한 문제이고, 안정성과 타 보드에 연결했을 때 문제 없이 2000개 까지 확장…",
+     "reply": "**보드 구성 그대로의 8셀 회로(SPICE)는 dOIM 위상 방정식의 시간 진화를 따릅니다.** 다만 8셀, 모두 같은 셀, 보드 한 장까지만 보인 것이고, 32셀은 지금 돌고 있습니다. ## 무엇을 돌렸나 - **회로**: 실제 부품의 셀 8개와 나머지 56셀의 게이트 부하에 PWM 주입(실제 버퍼), FPGA PLL 반송파, 새 게이트 버스의 펌프, 장 지연 2주기를 모두 켰습니다. S2 제어기의 잡음과 재시작은 넣지 않았습니다. - **모델**: G-set 모델이 적분하는 위상 방정식입니다. K, α, β는 어닐링과 따로 잰 보정값만 넣었습니다. - **비교**: 회로 상태에서 모델을 출발시켜 38 µs(2/K) 뒤 위상을 예측하게 한 것과, 처음부터 끝까지 혼자 가게 한 것 두 가지입니다. - **문제**: 8노드 Max-Cut, 무작위 출발 8개, 호스트가 실제로 넣는 장 세기입니다. ## 결과 | 항목 | 회로 | 모델 | |---|---|---| | 최대 컷에 고정 …"
+    },
+    {
+     "t": "12-07 01:35",
+     "prompt": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation. <system-reminder> <tools-used-before-summary>Agent, AskUserQuestion, Bash, Edit, ListAgents, Monitor, Read, SendMessage, Skill, SubagentHandback, TaskStop, ToolSearch, WebFetch, WebSearch, Write</tools-used-before-summary> </system-reminder> Summary: 1. **Primary Request and Intent** **Most recent user messages (these set the direction now)** - \"지금 64개의 보드는 그런것도 중요한데, 실제로 dOIM을 작동하게 하는데 쓸 수 있냐는게 아주 중요한 문제이고, 안정성과 타 보드에 연결했을 때 문제 없이 2000개 까지 확장…",
+     "reply": "지난 보고 이후 달라진 것만 정리합니다. 긴 실행 네 개가 아직 돌고 있고, 끝나는 대로 알림을 받아 이어서 보고하겠습니다. ## 끝난 것 - **호스트 11h 시험**: `test_cal.py quick`의 법칙 세 가지(판정 10 / 9 / 9건), `test_host.py`, `wrongid`, `test_full.py`가 모두 통과했습니다. README의 \"돌리는 중\" 줄을 결과로 바꿨고, 로그는 `verify/testlogs_20261206/`에 넣었습니다. - **비교 도구의 결함 하나를 고쳤습니다.** 자체 시험에 \"셀마다 진동수가 다른 경우\"를 넣자 0이어야 할 오차가 0.72°로 나왔습니다. 모델을 재시작할 때 이전 스핀을 한 샘플 늦게 집는 반올림 문제였고, 고친 뒤 0.00°입니다. - **기존 8셀 결과 재계산**: 호스트 규칙 쪽 수치는 그대로입니다. c = 1 쪽은 두 값이 바뀌었습니다. - 첫 1/4 구간 예측 오차 중앙값: 4.1° → 4.2° - K …"
+    },
+    {
+     "t": "12-07 05:34",
+     "prompt": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation. <system-reminder> <tools-used-before-summary>Agent, AskUserQuestion, Bash, Edit, ListAgents, Monitor, Read, SendMessage, Skill, SubagentHandback, TaskStop, ToolSearch, WebFetch, WebSearch, Write</tools-used-before-summary> </system-reminder> Summary: 1. **Primary Request and Intent** **User messages that set the direction (all from before this segment; no new user message arrived in this segment)** - \"지금 64개의 보드는 그런것도 중요한데, 실제로 dOIM을 작동하게 하는데 …",
+     "reply": "32셀 토러스 회로 실행이 끝났고, 보드 구성 그대로의 32셀에서도 회로가 위상 방정식을 따릅니다. 먼저 정정 하나: 지난 보고의 \"전결합 문제 8/8, 산포 1.7 kHz에서 3/8로 떨어짐\"은 틀린 통계였습니다. 출발 8개가 우연히 모두 성공한 것이었고, 128개로 다시 세면 그 문제의 성공률은 원래 44 %입니다. ## 회로와 방정식의 비교 (SPICE) | 실행 | 최적 컷 도달 | 고정 시각 (t/t_ramp) | 38 µs 앞 예측 오차 (중앙값) | 그 사이 회로가 움직인 각 | |---|---|---|---|---| | 8셀, 산포 없음 | 8/8 | 0.15–0.28 | 2.0° | 32° | | 8셀, 진동수 산포 0.055 K | 8/8 | 0.18–0.31 | 2.3° | 36° | | 8셀, 진동수 산포 0.21 K | 8/8 | 0.43–0.49 | 3.3° | 49° | | 32셀 토러스 | 3/4 | 0.42–0.52 | 3.1° | 44° | - **…"
+    },
+    {
+     "t": "12-07 07:47",
+     "prompt": "그 d_theta / dt와 kuramoto equation을 따르는지를 보고 싶어",
+     "reply": ""
+    },
+    {
+     "t": "12-07 07:47",
+     "prompt": "그 d_theta / dt가 sakaguchi- kuramoto equation + SHIL을 제대로 따르고 있는건지 확인하고싶어",
+     "reply": "측정한 응답 함수를 넣은 방정식으로 8셀·32셀 어닐링 기록을 다시 예측하는 계산이 돌고 있습니다(수 분). 끝나면 결과를 정리해 보고하겠습니다."
+    },
+    {
+     "t": "12-07 07:54",
+     "prompt": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation. <system-reminder> <tools-used-before-summary>Agent, AskUserQuestion, Bash, Edit, ListAgents, Monitor, Read, SendMessage, Skill, SubagentHandback, TaskStop, ToolSearch, WebFetch, WebSearch, Write</tools-used-before-summary> </system-reminder> Summary: 1. **Primary Request and Intent** **Most recent user request (the only user message in this segment):** - \"그 d_theta / dt가 sakaguchi- kuramoto equation + SHIL을 제대로 따르고 있는건지 확인하고싶어\" — the user want…",
+     "reply": "**결론: 셀의 dθ/dt는 사카구치–구라모토 항 + SHIL 항의 꼴을 따릅니다.** 어닐링 중 셀들이 서로에 대해 움직이는 dθ/dt의 분산 97–99 %가 방정식의 두 사인으로 설명됩니다(진폭 오차로는 12–16 %). 다만 방정식에 없는 항이 몇 개 있고, 그 가운데 하나는 두 항이 그대로 더해지지 않는다는 것입니다. 모두 SPICE 결과이며 탱크 산포가 없는 공칭 셀 하나로 잰 것입니다. 먼저 식의 관계부터 말씀드리면, dOIM의 첫 항은 사카구치–구라모토 결합에서 이웃의 위상을 한 비트(0 또는 π)로 읽은 값으로 바꾼 것입니다. 이것은 설계가 고른 꼴이라 회로 측정의 대상이 아니고, 아래는 회로가 \"그 방정식\"을 내는지를 잰 것입니다. **항 하나씩 (셀 하나, 주입 시점이나 펌프 시점을 한 바퀴 돌림)** - **주입 항:** 위상차의 1차 고조파이고 세기가 h에 비례합니다. K는 h 0.63–3.5에서 0.5 % 안, 지연각은 1.1° 안에서 같습니다. - **주입…"
+    },
+    {
+     "t": "12-07 09:09",
+     "prompt": "스핀 부호가 더 다수에서도 틀어지지 않고 잘 유지될까?",
+     "reply": "**확인한 범위에서는 유지됩니다.** 회로(SPICE)로는 8셀과 32셀까지, 어제 잰 차이들을 넣은 방정식으로는 2000셀까지 봤고, 굳은 뒤에 부호가 바뀐 셀은 하나도 없습니다. 다만 셀이 늘면서 여유가 줄어드는 항목이 두 가지 있습니다. **구조상 쌓이지 않는 이유.** 모든 셀이 반송파 하나를 기준으로 읽히고, 이웃은 그 반송파 위상에 맞춘 ±1 펄스로만 들어옵니다. 위상 오차가 셀에서 셀로 넘어가는 경로가 없어서, 한 셀이 읽기 축에서 벗어나는 각은 그 셀 자신의 장·진동수·펌프로만 정해집니다. 셀 수와 함께 달라질 수 있는 것은 반송파 자체와 셀 오차 분포의 꼬리뿐이라 그 둘을 확인했습니다. **1. 회로 기록에서 부호 판정의 여유** | 기록 | 굳은 뒤 읽기 축과의 각 (중앙값 / 최대) | 부호 경계까지 | 0.6 t_ramp 뒤 스핀 변화 | |---|---|---|---| | 8셀 | 8.2° / 14.6° | 75° | 0 | | 32셀 토러스 | 5.7° /…"
+    },
+    {
+     "t": "12-07 09:22",
+     "prompt": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation. <system-reminder> <tools-used-before-summary>Agent, AskUserQuestion, Bash, Edit, ListAgents, Monitor, Read, SendMessage, Skill, SubagentHandback, TaskStop, ToolSearch, WebFetch, WebSearch, Write</tools-used-before-summary> </system-reminder> Summary: 1. **Primary Request and Intent** **Most recent user request (the only user message in this segment, 12-07):** - \"스핀 부호가 더 다수에서도 틀어지지 않고 잘 유지될까?\" — the user asks whether the spin sign (s = sgn cos…",
+     "reply": "두 번째 재현 실행이 끝나면(약 1시간 50분) 결과를 README에 적고 최종 보고를 드리겠습니다. 지금까지 가려진 것은 다음과 같습니다. **루프 길이 확인(전체 실행이 멈춘 곳): 호스트의 판정이 측정 산포보다 좁습니다.** - 보정 파일을 넣고 7단계까지 다시 돌렸더니 이번에는 이 확인을 통과했습니다(계획 266클록, 측정 267). - 같은 설정에서 여섯 번씩 다시 잰 루프는 이동 전 367–369클록, 이동 뒤 264–267클록입니다. 허용 범위는 계획 +2클록입니다. - 루프는 반송파 주기의 일정한 배수(1.31주기)인데, 시험 그래프의 스핀이 정렬되면 구동이 공통 진동수를 약 12 kHz 끌어내려 주기가 200.6 → 203클록으로 늘어납니다. 그래서 클록 수로 잰 루프가 스핀 상태에 따라 3클록까지 달라집니다. 실물에서도 같은 일이 생깁니다. **부호 확인(재현 실행이 이어서 멈춘 곳): 아직 가리는 중입니다.** - 반주기 이동 뒤 시험 그래프의 평균 컷이 10.…"
+    },
+    {
+     "t": "12-07 12:37",
+     "prompt": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation. <system-reminder> <tools-used-before-summary>Agent, AskUserQuestion, Bash, Edit, ListAgents, Monitor, Read, SendMessage, Skill, SubagentHandback, TaskStop, ToolSearch, WebFetch, WebSearch, Write</tools-used-before-summary> </system-reminder> Summary: 1. **Primary Request and Intent** **Most recent genuine user message (12-07):** \"스핀 부호가 더 다수에서도 틀어지지 않고 잘 유지될까?\" — answered in this segment (see section 5). No newer user message exists; everythin…",
+     "reply": "32셀 전결합 SPICE가 끝났고, 이 문제에서도 회로는 위상 방정식을 따릅니다. 다만 출발 4개 중 하나는 끝까지 가지 못하고 유지 구간에서 멈췄습니다. 이 문제는 토러스보다 장이 큰 경우입니다. 셀이 받는 장이 끝 상태에서 |h| 3.4까지, 실행 중에는 상한 4까지 갑니다(토러스는 2까지). | | 회로 | 방정식 (회로의 20 µs 위상에서 출발) | |---|---|---| | 끝의 컷, 출발 0 / 1 / 2 / 3 (최대 58) | 58(멈춘 데까지) / 56 / 55 / 58 | 58 / 55 / 53 / 58 | | 마지막 스핀 변화 (t_ramp) | 0.42 / 0.40 / 0.39 / 0.50 | 0.51 / 0.45 / 0.55 / 0.52 | | 끝의 잠금 η | 0.96–0.97 | 0.96–0.97 | | 공통 진동수 | −11.4…−11.7 kHz | −10.9…−11.7 kHz | - **고정:** 네 출발 모두 0.5 t_ramp 안에 굳고 그 뒤…"
+    },
+    {
+     "t": "12-07 15:47",
+     "prompt": "32셀 전결합이라는게 그냥 LC circuit이 32개인거지?",
+     "reply": "네, LC 발진 셀 32개를 한 SPICE 회로에 넣고 돌린 것입니다. \"전결합\"은 회로의 배선이 아니라 푸는 문제의 이름입니다. - **셀:** 보드에 올라가는 셀 그대로입니다. LC 탱크에 비교기, 주입 구동기, 펌프용 게이트 버스가 붙어 있고 부품 값은 실제 값입니다. 보드 한 장이 64셀이니 반 장 분량입니다. - **전결합:** 32개 스핀의 모든 쌍(496개)에 ±1 결합이 있는 문제라는 뜻입니다. 토러스 문제는 셀마다 이웃이 4개였고, 이 문제는 31개입니다. - **결합이 들어가는 길:** 셀끼리 직접 이어진 선은 없습니다. 각 셀의 비교기가 스핀 비트를 내면, FPGA 역할의 디지털 논리가 나머지 31개 스핀으로 그 셀의 장을 계산해 PWM 펄스로 돌려줍니다. 그래서 전결합이든 토러스든 회로는 같고 논리가 쓰는 결합 표만 다릅니다. - **셀들이 함께 쓰는 것:** 반송파와 펌프입니다. 반송파는 셀들의 2f₀ 합에서 PLL로 만듭니다. 이 시뮬레이션에 없는 것도 있…"
+    },
+    {
+     "t": "12-07 17:23",
+     "prompt": "그 결과는 우리가 어떻게 봐야하지? 위상 방정식을 따른다는 증거를 figure로 좀 보여주면 좋겠어",
+     "reply": "그림을 만들었습니다: `/home/nol/study/2026/OIMhardware/pcb_doim_20261205/spice/results/anneal/evidence_sk32-1_h.png` 결론부터 말하면, 이 결과는 \"회로가 방정식의 운동 법칙대로 움직인다\"는 증거이고 \"회로가 최적해를 찾는다\"는 증거는 아닙니다. 파란색은 회로(SPICE), 주황색은 방정식이며, 방정식에 넣은 K, Δω, β(t)는 어닐링과 별개로 셀 하나·둘 시험에서 잰 값입니다. 양쪽 모두 시뮬레이션이고 실물 측정은 없습니다. **패널별로 읽는 법** - **a (시험 방법):** 38 µs마다 방정식을 회로의 상태에서 다시 출발시켜 다음 38 µs를 예측하게 합니다. 출발 0의 셀 0–4(고른 것이 아니라 번호순)에서 주황 선이 파란 선을 따라갑니다. - **b (셀 하나하나):** 위상이 움직이는 램프 앞 절반의 셀·창 3,200개에서, 예측한 위상 변화와 회로의 실제 변화가 대각선 위에 놓입니다. …"
+    },
+    {
+     "t": "12-07 17:37",
+     "prompt": "지금 32셀에서 각 셀의 회로도와 전체 회로도 구성 한번 볼 수 있을까? 그것도 기록해주고, 64셀도 같은 원리로 제작된건지 확인해줘",
+     "reply": "대조 스크립트를 작성합니다(배선된 보드의 64셀 각각을 SPICE 셀 넷리스트와 비교)."
+    },
+    {
+     "t": "12-07 17:40",
+     "prompt": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation. <system-reminder> <tools-used-before-summary>Agent, AskUserQuestion, Bash, Edit, ListAgents, Monitor, Read, SendMessage, Skill, SubagentHandback, TaskStop, ToolSearch, WebFetch, WebSearch, Write</tools-used-before-summary> </system-reminder> Summary: 1. **Primary Request and Intent** **Most recent user request (12-07, not yet fulfilled):** \"지금 32셀에서 각 셀의 회로도와 전체 회로도 구성 한번 볼 수 있을까? 그것도 기록해주고, 64셀도 같은 원리로 제작된건지 확인해줘\" — (a) show the schematic of …",
+     "reply": "64셀 보드는 32셀 SPICE 시험대와 같은 원리로 만들어져 있습니다. 배선된 보드의 셀 64개를 시험대의 셀 넷리스트와 부품 단위로 대조했고 차이는 0입니다. 회로도 두 장을 그렸고 README에 기록했습니다. ## 그림 (내부용) 2f₀ 탭과 공통 2f₀ 경로가 그려져 있어 밖으로 내는 자료에는 쓰지 않습니다. 둘 다 시뮬레이션 넷리스트의 그림이고 보드는 아직 만들지 않았습니다. - 셀 하나: `/home/nol/study/2026/OIMhardware/pcb_doim_20261205/spice/results/anneal/circuit_cell.png` - 32셀 전체 구성: `/home/nol/study/2026/OIMhardware/pcb_doim_20261205/spice/results/anneal/circuit_bench32.png` ## 셀 하나 - **탱크**: L1, L2 10 µH(VDDA에서 P, N으로), P–N 사이에 C1 1 nF, C2 100 pF, 트…"
+    },
+    {
+     "t": "12-07 18:51",
+     "prompt": "근데, 더 대형 소자를 테스트하기 위해서, 즉 우리처럼 2000 개를 테스트해보고 싶다고하면, 전체 테스트 말고 따로 돌려볼 수 있는 방법이 있을거 같은데... 혹시 있을까?",
+     "reply": "재생 시험대를 쓰기 직전입니다. 기존 시험대의 펌프 일정과 저장 형식만 더 확인합니다."
+    },
+    {
+     "t": "12-07 18:59",
+     "prompt": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation. <system-reminder> <tools-used-before-summary>Agent, AskUserQuestion, Bash, Edit, ListAgents, Monitor, Read, SendMessage, Skill, SubagentHandback, TaskStop, ToolSearch, WebFetch, WebSearch, Write</tools-used-before-summary> </system-reminder> Summary: 1. **Primary Request and Intent** **Most recent user request (12-07, in progress):** \"근데, 더 대형 소자를 테스트하기 위해서, 즉 우리처럼 2000 개를 테스트해보고 싶다고하면, 전체 테스트 말고 따로 돌려볼 수 있는 방법이 있을거 같은데... 혹시 있을까?\" — the user …",
+     "reply": "**네, 방법이 있고 실제로 돌려 봤습니다.** 2000셀 전체는 위상 방정식으로 돌리고, 그 가운데 32셀만 실제 회로(SPICE)로 바꿔 넣어 2000셀 기계가 그 셀에 줄 반송파와 펄스를 그대로 넣었습니다. 회로 셀은 8셀·32셀 닫힌 실행과 같은 정도로 방정식을 따랐습니다. ## 왜 가능한가 - 보드에서 셀끼리 직접 이어진 것은 전원과 버스 둘뿐이고, 결합은 FPGA 펄스로만 들어옵니다. - 그래서 한 셀이 받는 것은 자기 PWM 핀의 펄스, 반송파, 펌프 셋뿐이고, 그 셀이 하는 일과 무관합니다. - 비용은 기계 크기와 무관합니다. 회로 셀 8개에 코어 하나로 30분이고, 2000셀 모형은 25초입니다. 전체를 회로로 돌리면 32셀 전결합이 출발 하나에 14시간이었습니다. ## 시험대 검증 닫힌 8셀 회로 실행의 반송파와 스핀을 같은 셀들에 재생해, 원래 실행이 나오는지 봤습니다. | 넣은 반송파 | 닫힌 실행과의 위상 차 (20 µs 뒤) | 끝 스핀 | |---|---…"
+    },
+    {
+     "t": "12-07 20:23",
+     "prompt": "혹시 지금 제작 맡겨야하는 보드가 뭐지?",
+     "reply": "제작 대상은 두 종류이고, 제작 파일은 둘 다 rev B로 준비되어 있습니다. 다만 지금 바로 맡기기보다, 아래 결정 몇 가지를 먼저 하셔야 합니다. ## 맡길 보드 | 보드 | 크기 / 층 | 수량 (13장 기계 기준) | 제작 파일 | |---|---|---|---| | 64셀 보드 (`doim64`) | 197.6 × 216.8 mm, 6층 | 13장 | `kicad/fab_doim64/` | | 허브 보드 (`hub`) | 236 × 188 mm, 6층 | 1장 | `kicad/fab_hub/` | - 두 폴더에 거버, 드릴, BOM, 실장 좌표가 들어 있습니다. 위치는 `/home/nol/study/2026/OIMhardware/pcb_doim_20261205/` 아래입니다. - 주문서에 직접 적어야 하는 것: 6층, 선·간격 0.15 mm, 비아 0.5/0.25 mm. 보드 파일에 적층 정보가 없습니다. - 피듀셜은 조립 업체의 패널 레일에 두게 해야 합니다. - PCB…"
+    },
+    {
+     "t": "12-07 20:25",
+     "prompt": "그 이미지는 뭐야? doim64_routes_full ㅇ건가",
+     "reply": ""
+    },
+    {
+     "t": "12-07 20:25",
+     "prompt": "그 이미지는 뭐야? doim64_routes_full 이건가",
+     "reply": "네, `doim64_routes_full.png`가 64셀 보드의 배선 그림은 맞습니다. 다만 그 파일은 12-05 04:21에 만든 옛 배선이고, 지금 제작 파일의 배선(`routes64.json`, 12-06)보다 앞선 것입니다. 허브의 `hub_routes_full.png`도 같은 날 것입니다. 그래서 지금 배선(rev B)으로 새로 그려 두었습니다. 옛 그림은 건드리지 않았습니다. - 64셀 보드: `/home/nol/study/2026/OIMhardware/pcb_doim_20261205/kicad/doim64_routes_revB.png` - 허브: `/home/nol/study/2026/OIMhardware/pcb_doim_20261205/kicad/hub_routes_revB.png` **그림 읽는 법** - 회색은 패드, 검은 점은 비아입니다. - 선 색은 층입니다: 빨강 앞면, 초록 In2, 파랑 In3, 보라 뒷면. - 판으로 쓰는 층(In1 GND, In4 V…"
+    },
+    {
+     "t": "12-07 20:52",
+     "prompt": "일단 2셀짜리 보드를 FPGA에서 테스트해보고 싶어. 2셀짜리 보드 빌드를 한번 해줄래?",
+     "reply": "2셀 빌드에 쓸 수 있는 펌웨어가 이미 있는지(단독 모드, `core.Standalone`) 확인하고 있습니다."
+    },
+    {
+     "t": "12-07 20:26",
+     "prompt": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation. <system-reminder> <tools-used-before-summary>Agent, AskUserQuestion, Bash, Edit, ListAgents, Monitor, Read, SendMessage, Skill, SubagentHandback, TaskStop, ToolSearch, WebFetch, WebSearch, Write</tools-used-before-summary> </system-reminder> Summary: 1. **Primary Request and Intent** **Most recent user request (12-07, NOT yet answered):** \"혹시 지금 제작 맡겨야하는 보드가 뭐지?\" — the user asks which board(s) are to be sent out for fabrication now. I had just…",
+     "reply": "2셀 보드를 \"64셀 보드를 2셀로 줄인 시험용 PCB + 그 보드용 FPGA 이미지\"로 읽고, 기존 생성 스크립트로 만들 수 있는지 보고 있습니다."
+    }
+   ],
+   "edited_files": [
+    "2026/OIMhardware/pcb_doim_20261205/spice/anneal_boards_model.py",
+    "2026/OIMhardware/pcb_doim_20261205/spice/response_tb.py",
+    "2026/OIMhardware/pcb_doim_20261205/spice/anneal_evidence_fig.py",
+    "2026/OIMhardware/pcb_doim_20261205/verify/spice_vs_board.py",
+    "2026/OIMhardware/pcb_doim_20261205/spice/circuit_fig.py",
+    "2026/OIMhardware/pcb_doim_20261205/spice/embed_tb.py",
+    "2026/OIMhardware/pcb_doim_20261205/spice/embed_fig.py"
+   ],
+   "n_edited_files": 7
+  },
+  {
+   "session": "859c733a",
+   "title": "ksdpa·ksdpa_ui만 남기는 아카이브 정리",
+   "cwd": "2026/Hanhwa",
+   "project_guess": "Hanhwa",
+   "n_prompts": 10,
+   "dropped_prompts": 0,
+   "turns": [
+    {
+     "t": "12-07 11:47",
+     "prompt": "일단 okay. 이 작업은 계속 이어가긴 할건데, 발표 준비부터 해야겠어. 일단, IR 쪽에서도 UI를 하나 제공해야 하는데, 지금처럼 실시간으로 하는건 열해석이나 이런 부분에서 문제가 많고, 현재 UI 시스템도 IR 쪽에 맞는 구조는 아닌거 같아. 함정 입력 + 고정된 하나의 환경에서, 함정 각도에 따른 열 해석을 부탁하려고. 그리고 나서 IR 센서 위치에 따른 탐지 확률을 요청받아서 작업할거야. 그 일을 하기 위해서 어떻게 열해석을 해달라는 요청을 해야해. 그 요청 문구를 적어주면 좋겠어. 그리고 열 해석된 파일을 가져와서 IR 시뮬레이션을 수행하는거지. 일단 알겠지? 그 메일 내용 md파일이랑 전송해야되는 파일 하나 만들어주고, 지금 최종발표가안에 따른 ppt 작업과 자료 작업도 agent에게 부탁해줘",
+     "reply": "네, 이해했습니다. 고정된 환경 하나에서 침로를 바꿔 가며 열해석을 받고, 그 면 온도로 IR 센서 위치별 탐지 확률을 구하는 순서로 정리했습니다. 실시간 IR UI는 하지 않습니다. **열해석 요청** (`paperwork/2026-12/01_IR_열해석요청_1207/`) - `메일_열해석요청.md`: 메일 본문입니다. [수신자], [이름], [희망 회신일]만 채우면 됩니다. - `IR_열해석_요청조건표.xlsx`: 첨부 파일이고 시트 6개입니다. 요청 개요, 환경 조건, 계산 케이스, 출력 양식, 함형·좌표, 회신 사항입니다. **요청 핵심** - **함형:** `HO_ship_reference.obj` (삼각형 18,191개) - **환경:** 지금까지 한화오션 IR 결과와 비교할 때 쓴 낮 조건을 그대로 썼습니다. - 태양 방위 270°, 고도 30° - 기온 32 °C, 습도 84 %, 해수온 25 °C, 북풍 1 m/s - 날짜·시각·위치는 이 태양 위치가 나오도록 계산…"
+    },
+    {
+     "t": "12-07 12:08",
+     "prompt": "실제 기상값으로 하고 싶긴 하거든 화면에 띄울때는 실제 기상 값을 입력해두고 거기서 하려고. 배는 일단 정지해있는것으로 해석하고 싶어.",
+     "reply": "While the ERA5 data downloads, I'm writing the code that picks the clear day and rebuilds the conditions sheet."
+    },
+    {
+     "t": "12-07 12:09",
+     "prompt": "시나리오는 실제 국가로 하진 않더라도, 기후 데이터를 전세계에서 수집할 수 있으니, 그 상황에 맞춘 시나리오를 만들 수 있음을 간단하게 언급할 수 있는 자료가 있으면 좋겠어. 아 그리고, 실제 발표 자료를 빌드할 때, 내 학위논문 발표자료나 기존 발표 자료, 또 이 컴퓨터 안에 있는 자료들을 많이 활용해.",
+     "reply": "최종발표 가안이 나왔습니다. 전 장을 그림으로 띄워 확인했고, 넘치거나 겹치는 곳은 없었습니다. 커밋은 하지 않았습니다. **파일:** `paperwork/2026-12/02_최종발표_1207/최종발표_가안.pptx` - 모두 36장입니다. 본문 22장, 표지·목차·간지 8장, 부록 6장이고 모든 장에 발표자 노트가 있습니다. - 같은 폴더의 `README.md`에 장별 한 줄 메시지, 그림·수치 출처, 참고한 이전 발표 자료, 결정할 것을 정리했습니다. - 그림이나 문구를 고친 뒤에는 `scripts/build_deck.py`로 다시 만들 수 있습니다. **구성** - **Ⅰ. 과제 배경:** 2025 함정설계건조기준 개정 내용과 설계 방식의 변화입니다. 개정 원문은 공개 자료에서 찾지 못해 자리만 비워 두었습니다. - **Ⅱ. 활용 시나리오(예시):** A국/B국으로 쓰고, 가안의 ①–⑤를 한 장씩 만들었습니다. - 말씀하신 \"어느 바다든 같은 절차\" 장을 넣었습니다. ERA5…"
+    },
+    {
+     "t": "12-07 13:20",
+     "prompt": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation. <system-reminder> <tools-used-before-summary>Agent, AskUserQuestion, Bash, Edit, ListAgents, Monitor, Read, ScheduleWakeup, SendFeedback, SendMessage, Skill, StructuredOutput, SubagentHandback, TaskStop, ToolSearch, WebFetch, WebSearch, Workflow, Write</tools-used-before-summary> </system-reminder> Summary: 1. Primary Request and Intent **Earlier, completed:** the desktop KSDPA program, phases ① 1:1 port, ② data files, ③ docking, ④ PNG/CSV/PDF…",
+     "reply": ""
+    },
+    {
+     "t": "12-07 15:29",
+     "prompt": "내용이 너무 적어. 그 아예 한 일 자체를 더 구체적으로 많이 보여줘야할 필요가 있어. 그냥 있는거 없는거 다때려넣어줘. 내가 나중에 어떻게 구성해달라고 다시 요구할게",
+     "reply": ""
+    },
+    {
+     "t": "12-07 15:29",
+     "prompt": "내용이 너무 적어. 그 아예 한 일 자체를 더 구체적으로 많이 보여줘야할 필요가 있어. 그냥 있는거 없는거 다때려넣어줘. 내가 나중에 어떻게 구성해달라고 다시 요구할게. 작동방식 디테일 다 이해하게.",
+     "reply": "Now the section hook in build_deck.py."
+    },
+    {
+     "t": "12-07 15:35",
+     "prompt": "아 그 예를들어서, 클러터 계산 수식, 함정 감지 확률, PE 엔진 작동방식, 해면 경계 처리, 2-ray 계산 방법 이런것들 내가 다 알 수 있게, 이 패키지를 완전히 해체분석한 자료가 필요한거야.",
+     "reply": "패키지 해체분석 문서 10개를 다 썼고, 덱은 이 내용을 넣어 339장이 됐습니다. 전 장을 PDF로 렌더해 끝까지 나오는 것과 모든 장에 발표자 노트가 있는 것을 확인했습니다. 코드는 고치지 않았고 커밋도 하지 않았습니다. **어디부터 보시면 되는지** - `paperwork/2026-12/02_최종발표_1207/해체분석/00_목차.md`에 문서 10개와 덱 장 번호의 대응, 찾은 문제 모음, 정하실 것 10개를 모았습니다. - 문서마다 계산 하나하나에 대해 다음을 적었습니다. - 코드가 실제로 하는 식과 그 유도·근거 문헌 - 코드 위치(`파일:줄`)와 기본값의 출처 - 코드를 직접 돌린 중간값 예 (재현 스크립트는 `data/<영역>/`) - 가정과 한계, 바뀐 이력 - 말씀하신 항목은 아래 문서에 있습니다. | 물으신 것 | 문서 | 덱 장 | |---|---|---| | PE 엔진 작동 방식, 해면 경계 처리 | 02 (835줄) | 52–82 | | 2-ray 계산 방법…"
+    },
+    {
+     "t": "12-07 16:38",
+     "prompt": "지금 UI IR 작업하는 사람한테 넘겨둘게",
+     "reply": ""
+    },
+    {
+     "t": "12-07 16:39",
+     "prompt": "전체 패키지를 넘길거야. 근데 걱정되는게 지금 Rust로 되어있어서 좀 보긴해야될거같아",
+     "reply": "Rust 쪽은 생각보다 넘기기 어렵지 않습니다. Rust 코드는 화면을 그리기만 하고, 계산은 전부 파이썬 서버에서 합니다. 넘겨받는 사람이 볼 개발 안내를 `paperwork/2026-12/03_패키지_인계_1207/데스크톱_Rust_개발안내.md`에 써 두었습니다. **구조** - Rust 코드는 29개 파일, 13,709줄입니다. 데스크톱은 파이썬 계산 서버를 숨긴 채 띄우고 HTTP로 묻고 그리기만 합니다. 계산은 `ksdpa`와 `ksdpa_ui/backend`가 다 합니다. - 웹 화면(React)을 1:1로 옮긴 것이라 Rust 파일마다 첫 줄 주석에 대응하는 TS 파일 이름이 있습니다. React를 아는 사람이면 대응표를 보고 따라갈 수 있습니다. - IR을 붙일 때 일의 대부분은 파이썬 서버에 엔드포인트를 더하는 것입니다. 11월 IR 시제품(rfir_ui)도 이 구조였습니다. Rust 쪽은 그 결과를 그리는 탭 하나를 더하면 됩니다. - 이 기계에서 `cargo …"
+    },
+    {
+     "t": "12-07 16:58",
+     "prompt": "리엑트는 안주고, 러스트랑 계산서버만 주려고",
+     "reply": "Rust와 계산 서버만 넣은 인계 묶음을 만들어 새 폴더에 풀어서 시험했습니다. 그대로 넘겨도 됩니다. 아직 보내지는 않았습니다. **묶음:** `archive/handoff_1207/KSDPA_RF_rust_server_20261207.tar.gz` (4.6 MB) - **넣은 것:** - 엔진 `ksdpa` - 계산 서버 `ksdpa_ui/backend` - `API.md`, `tools`, 제3자 고지 - 데스크톱 Rust 소스와 빌드 스크립트 - 인계 안내를 `KSDPA_RF/인계_안내.md`로 함께 넣었습니다. - **뺀 것:** React 소스(`frontend/src`)와 그 빌드(`backend/static`) - **React를 빼도 남겨야 하는 파일:** `ksdpa_ui/frontend/public/land.geojson` 하나입니다. 서버가 이 경로에서 해안선을 읽어서, 이 파일이 없으면 서버가 뜨지 않습니다. **시험 결과** - 계산 서버가 웹 화면 없이 …"
+    }
+   ],
+   "edited_files": [
+    "2026/Hanhwa/paperwork/2026-12/01_IR_열해석요청_1207/메일_열해석요청.md",
+    "2026/Hanhwa/paperwork/2026-12/02_최종발표_1207/scripts/dkit.py",
+    "2026/Hanhwa/paperwork/2026-12/02_최종발표_1207/작업지시_상세장.md",
+    "2026/Hanhwa/paperwork/2026-12/02_최종발표_1207/해체분석/00_목차.md",
+    "2026/Hanhwa/paperwork/2026-12/03_패키지_인계_1207/데스크톱_Rust_개발안내.md"
+   ],
+   "n_edited_files": 5
+  },
+  {
+   "session": "c7c5d054",
+   "title": "Hopfield 테스트 결과 보고서",
+   "cwd": "2026/PLOIM",
+   "project_guess": "PLOIM",
+   "n_prompts": 21,
+   "dropped_prompts": 0,
+   "turns": [
+    {
+     "t": "12-07 12:12",
+     "prompt": "보면 내 생각에 hopfield에서 지연은 돌아다니는 창발성을 만들 수 있고, 주입이 그 범위를 제약하는 역할을 하잖아. 그래서 주입을 어닐링하면서 지연을 활용하면, 가짜 기억을 배제하면서 좋은 위치로 가도록 할 수 있지 않을까 싶은데... 그래서 우리가 이론적으로 만들어놓은 저 gamma가 주입을 적절히 조절했을 때 기억량을 조절하는 파라미터가 되는거지. 주입을 0으로 끄면, 낮은 에너지 근처기는 하지만 기억이라는게 없는 수준일거고, 주입이 증가하면서 기억이 디테일해지지만 범위 자체는 좁아지는 상태가 될거야. 즉, 능동적으로 기억 용량을 조절할 수 있지 않을까 하는 기대가 있어",
+     "reply": "요약하면, 정적 구조는 제안하신 그대로이고 동적 탐색은 좁은 조건에서만 됩니다. 그 조건에서는 결과가 꽤 강하게 나왔습니다. 정리는 `theory/gamma_memory_20261207/README.md`에, 그림은 `figs/fig_prelim.png`에 있습니다. 오늘 새로 돌린 시험은 모두 N = 1000, 시드 하나의 예비 결과입니다. ## 데이터가 지지하는 것 - **γ는 가짜 기억을 거르는 문턱입니다.** Letter 식 (9)를 Hopfield에 적용하면, 상태 s가 고정되려면 모든 스핀이 s_i h_i ≥ γ (γ = sin α⟨sh⟩ − 2β)를 만족해야 합니다. 그래서 γ는 상태를 에너지가 아니라 가장 약한 스핀의 여유로 거릅니다. 정적으로 계산한 여유(약한 쪽 2 % 분위)를 비교하면 이렇습니다. | 부하 | 저장 패턴 | 스핀 글라스 상태 | |---|---|---| | 0.05 | 0.55 | 0.06 | | 0.10 | 0.35 | 0.08 | 부하 0.1…"
+    },
+    {
+     "t": "12-07 14:59",
+     "prompt": "일단추가 실험은 보류하자. 이 task에서 표준으로 그리는 그림 format대로 figure를 좀 더 여러개 만들어줘. 그리고 단순 hopfield가 아니라, 각 layer 자체에서 입력 데이터 x_j에 대해 x_jx_k를 J_ij로 보면, weight matrix 자체가 스핀 변수로 만들 수 있잖아. 이게 연속이면 FCN 하나가 될거고. MSE loss, 즉 (y_hat - y_i)^2 값 자체가 Ising hamiltonian form 이 될테니까. 내가 하고 싶은건 여기다가 OIM의 학습 방법론을 적용하되, 위상 공간에서 정의된 W matrix가 학습에 줄 수 있는 이론적인 장단점과 학습 성능을 비교해보고 싶어. 또, 여기에 주입을 넣으면 우리는 quantized된 뉴럴 네트워크를 만들 수 있을거고, 그게 현재 quantized neural network에서 보고할만한 성능을 줄 수 있을지 궁금해. 또, 이 format에서 보면 attention을 다체 hopfield로 해석하는 것이 더 중요한 의미를 가질 수 있을것같아. 새 폴더 (OIMNN)을 study 폴더 안에 넣어서 진행해줄 수 있어? GPU는 당장 돌릴 수 없으니까 이론적인 분석과 아이디어…",
+     "reply": ""
+    },
+    {
+     "t": "12-07 15:00",
+     "prompt": "일단추가 실험은 보류하자. 이 task에서 표준으로 그리는 그림 format대로 figure를 좀 더 여러개 만들어줘. 그리고 단순 hopfield가 아니라, 각 layer 자체에서 입력 데이터 x_j에 대해 x_jx_k를 J_ij로 보면, weight matrix 자체가 스핀 변수로 만들 수 있잖아. 이게 연속이면 FCN 하나가 될거고. MSE loss, 즉 (y_hat - y_i)^2 값 자체가 Ising hamiltonian form 이 될테니까. 내가 하고 싶은건 여기다가 OIM의 학습 방법론을 적용하되, 위상 공간에서 정의된 W matrix가 학습에 줄 수 있는 이론적인 장단점과 학습 성능을 비교해보고 싶어. 또, 여기에 주입을 넣으면 우리는 quantized된 뉴럴 네트워크를 만들 수 있을거고, 그게 현재 quantized neural network에서 보고할만한 성능을 줄 수 있을지 궁금해. 또, 이 format에서 보면 attention을 다체 hopfield로 해석하는 것이 더 중요한 의미를 가질 수 있을것같아. 새 폴더 (OIMNN)을 study 폴더 안에 넣어서 진행해줄 수 있어? GPU는 당장 돌릴 수 없으니까 이론적인 분석과 아이디어…",
+     "reply": "γ 그림 다섯 장의 스크립트를 썼고, 지금 렌더 결과를 하나씩 열어 겹침을 고치고 있습니다. 끝나면 바로 OIMNN 이론 정리로 넘어갑니다."
+    },
+    {
+     "t": "12-07 15:14",
+     "prompt": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation. <system-reminder> <tools-used-before-summary>Agent, Bash, Edit, Read, Skill, SubagentHandback, ToolSearch, WebFetch, WebSearch, Write</tools-used-before-summary> </system-reminder> Summary: 1. Primary Request and Intent: The conversation has had three requests. The first two are complete; the third is in progress. **(A) Completed before this context:** A Word report of all Hopfield-related tests in /home/nol/study/2026/PLOIM. Delivered as `/ho…",
+     "reply": "γ 그림 다섯 장과 OIMNN 이론 노트를 만들었습니다. OIMNN에 대한 제 의견부터 말씀드리면, **사상 자체는 이미 알려져 있어서 새로움은 Letter의 문턱 γ와 집단 진동수 Ω가 학습에서 무엇이 되는가에 걸어야 합니다.** 머신의 동역학은 아직 돌리지 않았고, 문헌은 하위 에이전트가 조사한 것이라 인용 전에 원문 대조가 필요합니다. ## 1. γ/기억 그림 (새 실행 없이 기존 자료만 사용) `/home/nol/study/2026/PLOIM/theory/gamma_memory_20261207/figs/`에 `make_fig_roles.py`와 같은 형식으로 넣었습니다. | 그림 | 내용 | |---|---| | `fig_margin.png` | γ가 고르는 것: 스핀별 여유 분포, 에너지 대 여유, 부하에 따른 두 문턱 | | `fig_cue_basin.png` | 주입에 따른 단서 회수 범위 (부하 0.05, 0.10 × 지연 세 값) | | `fig_random_sta…"
+    },
+    {
+     "t": "12-07 16:19",
+     "prompt": "여기서 한번 해보고 싶은게 있어. OIM NN에서 지연과 주입 없이, cross entropy를 데이터셋에서 최소화 하는거야. 즉, 위상으로 모델링된 공간에서 MNIST 문제를 풀 수 있을까? cross entropy만 시그모이드 달면 MSE랑 비슷하게 바뀌니까, one-hidden-layer 를 가진 Kuramoto oscillator가 어떻게 FCN과 비슷하게 연결될지 계산해보고 싶어. 무슨 말인지 이해해? 이게 FCN과 동치임을 보일 수 있나?",
+     "reply": ""
+    },
+    {
+     "t": "12-07 16:19",
+     "prompt": "여기서 한번 해보고 싶은게 있어. OIM NN에서 지연과 주입 없이, cross entropy를 데이터셋에서 최소화가 가능한가? 실수부만 쓴다고 가정하면, 위상으로 모델링된 공간에서 MNIST 문제를 풀 수 있을까? cross entropy만 시그모이드 달면 MSE랑 비슷하게 바뀌니까, one-hidden-layer 를 가진 Kuramoto oscillator가 어떻게 FCN과 비슷하게 연결될지 계산해보고 싶어. 무슨 말인지 이해해? 이게 FCN과 동치임을 보일 수 있나?",
+     "reply": "네, 이해했습니다. 답부터 말씀드리면 **동치를 보일 수 있습니다. 다만 \"주입 없이\"에는 단서가 하나 붙습니다.** 아래는 모두 손으로 유도한 것이고, 이번 턴에는 실행 검사 오류가 계속 나서 수치 확인과 MNIST 계산을 돌리지 못했습니다. 파일도 만들지 못했습니다. ## 제가 이해한 질문 가중치를 위상의 실수부 w = a·cos θ로 두고(a는 층의 크기 인자), 지연 α = 0, 주입 β = 0인 채로, 한 은닉층 망의 cross entropy를 위상의 동역학만으로 줄일 수 있는가. 그리고 그 진동자 계가 FCN과 같은 것인가. 은닉 뉴런까지 진동자로 두는 경우는 끝에 따로 적었습니다. ## 동치가 성립하는 세 수준 **1. 최소화는 가능합니다.** 지연이 없으면 실수부 동역학은 E(θ) = L(a cos θ)의 경사 흐름입니다. 어떤 미분 가능한 손실이든 성립합니다. ``` dθ/dt = −∂L/∂θ = a·sin θ · ∂L/∂w ``` - Letter 식 (8)에서 α…"
+    },
+    {
+     "t": "12-07 16:35",
+     "prompt": "각 layer의 output에 대한 편미분으로 생각하면 쌍결합을 유지할 수 있잖아. 어떻게 생각해? GPU를 나눠쓰긴 해야될텐데, GPU 써서 간단하게 10 epoch 정도, W랑 b로 모델링된 학습 결과랑 a theta 로 모델링된 학습 결과 비교해볼래?",
+     "reply": ""
+    },
+    {
+     "t": "12-07 16:26",
+     "prompt": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation. <system-reminder> <tools-used-before-summary>Agent, Bash, Edit, Read, Skill, SubagentHandback, ToolSearch, WebFetch, WebSearch, Write</tools-used-before-summary> </system-reminder> Summary: 1. Primary Request and Intent: The conversation has had four requests. The first three are complete; the fourth is new and unanswered. **(A) Completed earlier:** A Word report of all Hopfield-related tests in /home/nol/study/2026/PLOIM (`Hopfield_시험결과_보고서_2…",
+     "reply": "쌍결합에 대해서는 말씀이 맞고, 지난번 제 표현이 과했습니다. MNIST 비교도 돌렸고, 상자(a)가 충분히 크면 (a, θ) 모형은 (W, b) 모형과 같은 결과를 냅니다. 실행은 끝났고 GPU에 남은 작업은 없습니다. ## 쌍결합에 대한 의견 층 출력의 편미분 δ = ∂L/∂z를 매개로 두면 가중치 하나가 받는 힘은 다음과 같습니다. ``` dθ_ij/dt = a·sin θ_ij · Σ_n δ_ni · h_nj ``` - **층 안**: 같은 층의 가중치끼리는 쌍결합입니다. 결합 행렬은 Σ_n S_n ⊗ h_n h_nᵀ이고, S_n은 그 층 출력에서 본 곡률입니다. MSE이면 S가 단위행렬이라 기존 노트의 고정 결합 −G가 되고, sigmoid cross entropy이면 σ(1−σ) ≤ ¼입니다. - **층 사이**: 첫 층과 둘째 층의 가중치도 sin θ¹·cos θ² 꼴의 쌍결합이고, 층 안의 실수부 결합과 같은 꼴입니다. - **한 층일 때와 다른 점**: 결합 계수가 …"
+    },
+    {
+     "t": "12-07 17:01",
+     "prompt": "okay (a)는 베스트로 주자. 그 다음, 지연을 주고, 주입을 늘려가면서 학습 손실을 최소화 하는 구조를 찾아보는거야. 즉, 자유롭게 주는게 아니라, validation loss를 최소화하는 alpha - 상수, beta 곡선을 찾는거야. 만약 주입이 엄청나게 커지면 이건 이진 쌍이 될거고. 이 학습을 adam이랑 비교해보는거야. 그러면 이 학습 구조가 quantization에서도 응용될 수 있고, 뉴럴네트워크의 학습 방법이랑도 연결될 수 있지 않을까?",
+     "reply": "스모크 시험이 통과했습니다(위상 머신·BinaryConnect·Adam 모두 학습됨). 이제 본 탐색(지연 4값 × 주입 곡선 96개, 대조군 포함 508개 설정)을 돌립니다."
+    },
+    {
+     "t": "12-07 17:35",
+     "prompt": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation. <system-reminder> <tools-used-before-summary>Agent, Bash, Edit, Read, Skill, SubagentHandback, ToolSearch, WebFetch, WebSearch, Write</tools-used-before-summary> </system-reminder> Summary: 1. Primary Request and Intent: Earlier requests (A: Hopfield Word report; B: γ-memory theory; C: γ figures and creation of the OIMNN project with theory note) were completed before this context. Three requests were handled in this context; the last is still…",
+     "reply": "그림은 겹침 없이 완성했고, 지금은 README에 적은 수치를 원자료와 대조하고 있습니다."
+    },
+    {
+     "t": "12-07 17:37",
+     "prompt": "지금 32셀에서 각 셀의 회로도와 전체 회로도 구성 한번 볼 수 있을까? 그것도 기록해주고, 64셀도 같은 원리로 제작된건지 확인해줘",
+     "reply": ""
+    },
+    {
+     "t": "12-07 17:37",
+     "prompt": "다시 진행해줘",
+     "reply": "**의견부터 말씀드리면, 주입 ramp는 양자화기로 쓸 만하지만 표준 방법보다 낫지는 않았고, 지연은 이 실험에서 이득이 없었습니다.** 지연이 안 듣는 이유는 \"a를 best로 둔다\"는 조건 자체와 연결됩니다. 그림: `/home/nol/study/2026/OIMNN/theory/lag_injection_20261207/figs/fig_lag.png` ## 설정 - 망과 데이터: MNIST, 784–256(ReLU)–10, 10 epoch. 학습 50,000 / 검증 10,000으로 나누고 시험 집합은 끝에 한 번만 읽었습니다. - 머신: Letter 식 (8)을 층마다 가중치 위상에 적용했습니다. w = a cos(θ − φ), β(t) = β_end[(t/T − x₀)/(1 − x₀)]₊^p. - 장은 두 가지로 했습니다. - 경사 장: Adam식으로 정규화한 경사. - 이징 장: 경사에 대각 헤시안 × 가중치를 더한 것(뒤집기 비용의 절반). - 탐색: 지연마다 곡선 96개…"
+    },
+    {
+     "t": "12-07 17:44",
+     "prompt": "dOIM을 하되, 학습 단계에서부터 lag를 쓰면 어때?",
+     "reply": ""
+    },
+    {
+     "t": "12-07 17:48",
+     "prompt": "학습 후 반올림 문제를 쓰는건 좋은데, Letter의 머신을 바로 고정된 이징 문제로 쓰고 있는거 아냐? 내 의도는 애초에 weight를 학습할 때부터 입력에 대해서 고정된 이징 문제를 풀려고 한건데... 아니였어? 모든 입력에 대해서 Ising energy를 최소화하는 weight set을 구할 때 지연을 활용해 탐색을, 주입을 통해 이진 수렴을 유도하려는 거였는디",
+     "reply": "그림이 저장되었습니다. 마지막 출력 줄의 변수 이름 충돌만 고치고 그림을 확인합니다."
+    },
+    {
+     "t": "12-07 18:15",
+     "prompt": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation. <system-reminder> <tools-used-before-summary>Agent, Bash, Edit, Read, Skill, SubagentHandback, ToolSearch, WebFetch, WebSearch, Write</tools-used-before-summary> </system-reminder> Summary: 1. Primary Request and Intent: Earlier requests (A: Hopfield Word report; B: γ-memory theory; C: γ figures and the OIMNN project with theory note; D: is a one-hidden-layer Kuramoto network equivalent to an FCN; E: MNIST comparison of (W, b) and a·cos θ weig…",
+     "reply": "그림: `/home/nol/study/2026/OIMNN/theory/fixed_ising_20261207/figs/fig_fixed.png` **결론부터: 말씀하신 구조에서는 지연이 듣습니다.** 앞에서 제가 돌린 것은 고정 이징 문제가 아니었습니다(미니배치 경사를 장으로 쓴 학습 규칙). \"지연은 이득이 없다\"는 그 옮김에만 해당하는 결론이고, 두 README에 그렇게 정정해 두었습니다. ## 무엇을 풀었나 - MNIST 한 층(785 → 10, 제곱 오차), 가중치 w = a·s, s = ±1. - 학습 입력 50,000장 전부로 J = −⟨x_j x_l⟩을 한 번 만들고, 장 ⟨x_j y_k⟩/a는 보조 스핀으로 넣었습니다. 이징 에너지가 학습 손실과 정확히 같습니다(잔차 5×10⁻¹⁶). - 머신은 Letter 식 (8) 그대로이고, 주입 곡선과 지연은 검증 손실로 골랐습니다. ## 결과 - **지연 = 탐색**: 같은 주입 곡선에 지연만 켜면 π/16, π/8, π/4에…"
+    },
+    {
+     "t": "12-07 18:42",
+     "prompt": "각 층에 대한 이징 문제로 가야할 것 같은데, 뒤쪽부터 차례로 적용하면 가능하지 않나? backpropagation 처럼 적용되어야 하 것 같아. 그리고, alpha를 조금 낮춰서 테스트 해줘.",
+     "reply": "그림: `/home/nol/study/2026/OIMNN/theory/layerwise_ising_20261207/figs/fig_layer.png` **의견부터: 뒤쪽 층부터 차례로 푸는 방식은 됩니다.** 785–128–10 이진 망이 40 sweep에 BinaryConnect + Adam 수준까지 갑니다. α는 3π/16으로 조금 낮춰도 π/4와 같은 수준입니다. 다만 층 풀이를 0 K 하강으로 바꿔도 같은 값이 나와서, 이 문제에서 지연 머신이 하강보다 낫다는 근거는 없습니다. ## 층별 이징 문제를 이렇게 잡았습니다 - **출력층**: J = −⟨h hᵀ⟩, 장 = ⟨h y⟩/a₂. 에너지가 손실과 정확히 같습니다. - **역전파**: δ = (W₂ᵀ e)(1 − h²). - **은닉층**: 목표를 z + η δ로 두면 유닛마다 J = −⟨x xᵀ⟩, 장 = ⟨x (z + η δ)⟩/a₁입니다. - 은닉층의 J는 모든 유닛과 모든 sweep에서 같고, 한 층 문제의 J와 …"
+    },
+    {
+     "t": "12-07 19:24",
+     "prompt": "│ Adam, 실수 가중치 │ 0.0356 │ 2.83 이건 어떻게 돌린거야 그냥 w, b로 최적? 그거 96.4퍼나 나와?",
+     "reply": ""
+    },
+    {
+     "t": "12-07 19:14",
+     "prompt": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation. <system-reminder> <tools-used-before-summary>Agent, Bash, Edit, Read, Skill, SubagentHandback, ToolSearch, WebFetch, WebSearch, Write</tools-used-before-summary> </system-reminder> Summary: 1. Primary Request and Intent: Earlier requests (A: Hopfield Word report; B: γ-memory theory; C: γ figures and the OIMNN project with theory note; D: one-hidden-layer Kuramoto network vs FCN; E: MNIST comparison of (W, b) and a·cos θ weights; F: minibatch p…",
+     "reply": "네, 실수 가중치 W와 편향을 Adam으로 그냥 최적화한 것입니다. 다만 0.0356은 오류율이 아니라 검증 손실(제곱 오차)이고, 정확도는 96.4 %가 아니라 **97.2 %**(시험 오류 2.83 %)입니다. 돌린 조건은 이렇습니다(`layerwise.py`의 `minibatch('adam', …)`). - **망**: 이진 망과 같은 785–128(tanh)–10 구조이고 출력은 선형입니다. 편향은 각 층 입력에 상수 1을 붙여 W 안에 넣었습니다. - **손실**: 이징 문제와 같은 제곱 오차 ½⟨|y − o|²⟩이고, y는 one-hot입니다. cross entropy가 아닙니다. - **학습**: Adam, 100장 미니배치, 20 epoch, step은 0까지 선형 감소, 초기값은 ±1/√(입력 수) 균등 분포입니다. - **데이터**: 학습 50,000장, 검증 10,000장, 시험 10,000장입니다. 정규화와 증강은 없습니다. - **탐색**: step만 3 ×…"
+    },
+    {
+     "t": "12-07 19:27",
+     "prompt": "근데 a theta에서는 훨씬 안좋아지는 까닭은 뭐지...? 아 이거 이진화까지 된거구나. 이진화 안하면 오차가 어떻게 돼?",
+     "reply": "그림: `/home/nol/study/2026/OIMNN/theory/layerwise_ising_20261207/figs/fig_cont.png` **이진화를 빼면 시험 오류가 3.9 %입니다.** 같은 층별 절차에서 가중치만 w = a cos θ(주입 없음)로 두고, 상자(a₁ = 0.1)와 시작 상태는 이진 실행과 같게 했습니다. | 방법 (40 sweep, 새 씨앗 3개) | 검증 손실 | 시험 오류 % | |---|---|---| | Adam, 실수 (W, b) | 0.0356 | 2.83 | | 층별, 연속 a cos θ | 0.0484 ± 0.0007 | 3.87 ± 0.08 | | 위 결과를 학습 뒤에 반올림 | 0.113 | 5.07 ± 0.37 | | BinaryConnect + Adam | 0.0776 | 5.54 | | 층별, 이진 (dOIM 3π/16) | 0.0713 | 5.71 ± 0.09 | | 층별, 연속, 상자 없음 | 0.0735 | 6.09 ± …"
+    },
+    {
+     "t": "12-07 20:24",
+     "prompt": "a가 100이면 W,b랑 별 차이없다며. 그거 기준으로 이진화 진행해야하는데",
+     "reply": "그림: `/home/nol/study/2026/OIMNN/theory/layerwise_ising_20261207/figs/fig_wb.png` 기준을 (W, b)와 같은 모형으로 잡는 것이 맞아서 그렇게 다시 돌렸습니다. 다만 **a를 100에 둔 채로는 이진화가 안 됩니다.** 이진 가중치의 크기가 곧 a이기 때문입니다. - **크기 차이**: 학습된 은닉 가중치는 평균 |w| 0.034, 최대 0.5인데, κ = 100이면 a = 3.57로 평균의 106배입니다. - **a를 그대로 두면**: 부호만 취했을 때 은닉 유닛이 전부 포화하고, 판독층을 다시 풀어도 12.5 %입니다. 그래서 a를 내리는 것까지 포함한 이진화를 고정 이징 문제로 썼습니다. 은닉 유닛마다 전체 입력에서 (w* − a s)ᵀG(w* − a s)를 최소화합니다. J는 앞과 같은 −⟨x xᵀ⟩이고 장은 G w*/a입니다. a는 닫힌 식으로 정해지고 0.054가 나옵니다. | 단계 (새 씨앗 3개) | 시험…"
+    },
+    {
+     "t": "12-07 20:57",
+     "prompt": "기준 W,b로부터 이진화 하면?",
+     "reply": "방금 그 실험을 돌렸고, 그림을 보내 드렸습니다. (W, b) 기준 2.83 %에서 출발해 이진화하면 **은닉층만 이진일 때 4.78 %, 두 층 모두 이진이면 5.37 %**입니다. | 단계 (새 씨앗 3개) | 시험 오류 % | |---|---| | 기준 (W, b) | 2.83 | | 은닉층 이진 (이징 반올림), 판독층 실수 | 4.78 ± 0.11 | | 판독층도 이진, 추가 학습 없음 | 7.24 | | 판독층도 이진, 뒤쪽부터 40 sweep | 5.37 ± 0.08 | | 비교: 무작위 시작 + 40 sweep | 5.50 ± 0.05 | | 비교: BinaryConnect + Adam | 5.54 | - **이진화 방법**: 은닉 유닛마다 전체 입력에서 (w* − a s)ᵀG(w* − a s)를 최소화하는 이징 문제로 부호를 정했습니다. a는 닫힌 식으로 0.054가 나옵니다. - **단순히 부호만 취하면 더 나쁩니다.** a를 평균 |w|로 두면 은닉층만 이진일 …"
+    }
+   ],
+   "edited_files": [
+    "2026/PLOIM/theory/gamma_memory_20261207/README.md",
+    "2026/OIMNN/theory/foundation_20261207/README.md",
+    "2026/OIMNN/theory/phase_fcn_20261207/check_equivalence.py",
+    "2026/OIMNN/theory/phase_fcn_20261207/mnist_phase_fcn.py",
+    "2026/OIMNN/theory/phase_fcn_20261207/make_fig_mnist.py",
+    "2026/OIMNN/theory/phase_fcn_20261207/README.md",
+    "2026/OIMNN/theory/lag_injection_20261207/plnn.py",
+    "2026/OIMNN/theory/lag_injection_20261207/make_fig_lag.py",
+    "2026/OIMNN/theory/lag_injection_20261207/README.md",
+    "2026/OIMNN/theory/fixed_ising_20261207/isingw.py",
+    "2026/OIMNN/theory/fixed_ising_20261207/check_isingw.py",
+    "2026/OIMNN/theory/fixed_ising_20261207/make_fig_fixed.py",
+    "2026/OIMNN/theory/fixed_ising_20261207/README.md",
+    "2026/OIMNN/theory/layerwise_ising_20261207/layerwise.py",
+    "2026/OIMNN/theory/layerwise_ising_20261207/make_fig_layer.py",
+    "2026/OIMNN/theory/layerwise_ising_20261207/README.md",
+    "2026/OIMNN/theory/layerwise_ising_20261207/continuous.py"
+   ],
+   "n_edited_files": 17
+  },
+  {
+   "session": "657d907c",
+   "title": "폴더를 만든 Claude 작업 폴더 위치",
+   "cwd": "2026/OIMNN",
+   "project_guess": null,
+   "n_prompts": 2,
+   "dropped_prompts": 0,
+   "turns": [
+    {
+     "t": "12-07 16:07",
+     "prompt": "이 폴더를 만든 claude의 작업 폴더는 어디지?",
+     "reply": "이 폴더는 `/home/nol/study/2026/PLOIM`에서 실행된 Claude 세션이 만들었습니다. - **세션**: `c7c5d054-e03d-43fb-81f7-edfb8fcc8b8d` (기록은 `~/.claude/projects/-home-nol-study-2026-PLOIM/` 아래) - **생성 순간의 셸 위치**: `/home/nol/study/2026/PLOIM/theory/gamma_memory_20261207` - **근거**: 그 세션이 06:16:52 UTC에 `mkdir -p /home/nol/study/2026/OIMNN/theory/foundation_20261207/figs`를 실행했고, 이 폴더의 생성 시각(06:16:52)과 일치합니다. Hanhwa 세션(`859c733a-…`) 기록에도 OIMNN이 언급되지만, 생성 시각 전후에 이 폴더를 건드린 명령은 없었습니다."
+    },
+    {
+     "t": "12-07 16:22",
+     "prompt": "굿!",
+     "reply": "좋습니다! 이어서 볼 게 생기면 말씀해 주세요."
+    }
+   ],
+   "edited_files": [],
+   "n_edited_files": 0
+  }
+ ],
+ "file_changes": {
+  "PLOIM": {
+   "count": 47,
+   "ext": {
+    ".py": 15,
+    ".png": 8,
+    ".log": 7,
+    ".json": 7,
+    ".pdf": 6,
+    ".md": 2
+   },
+   "recent": [
+    "2026/PLOIM/theory/gamma_memory_20261207/figs/fig_margin.pdf",
+    "2026/PLOIM/theory/gamma_memory_20261207/figs/fig_margin.png",
+    "2026/PLOIM/theory/gamma_memory_20261207/make_fig_margin.py",
+    "2026/PLOIM/theory/gamma_memory_20261207/README.md",
+    "2026/PLOIM/theory/gamma_memory_20261207/figs/fig_search.pdf",
+    "2026/PLOIM/theory/gamma_memory_20261207/figs/fig_search.png",
+    "2026/PLOIM/theory/gamma_memory_20261207/figs/fig_ramp_zero.pdf",
+    "2026/PLOIM/theory/gamma_memory_20261207/figs/fig_ramp_zero.png",
+    "2026/PLOIM/theory/gamma_memory_20261207/make_fig_search.py",
+    "2026/PLOIM/theory/gamma_memory_20261207/make_fig_ramp_zero.py",
+    "2026/PLOIM/theory/gamma_memory_20261207/figs/fig_random_start.pdf",
+    "2026/PLOIM/theory/gamma_memory_20261207/figs/fig_random_start.png"
+   ]
+  },
+  "Hanhwa": {
+   "count": 4829,
+   "ext": {
+    "(없음)": 1650,
+    ".png": 1002,
+    ".json": 526,
+    ".timestamp": 508,
+    ".d": 446,
+    ".rmeta": 370
+   },
+   "recent": [
+    "2026/Hanhwa/archive/handoff_1207/KSDPA_RF_rust_server_20261207.tar.gz",
+    "2026/Hanhwa/archive/handoff_1207/stage/KSDPA_RF/인계_안내.md",
+    "2026/Hanhwa/paperwork/2026-12/03_패키지_인계_1207/데스크톱_Rust_개발안내.md",
+    "2026/Hanhwa/archive/tmp_rust/handoff_test_1207/server_8171.log",
+    "2026/Hanhwa/archive/tmp_rust/handoff_test_1207/gfs_dir/gfs_20261203_00z_f006.npz",
+    "2026/Hanhwa/archive/tmp_rust/pymp-_1vo2qwm/listener-rgmb5ppo",
+    "2026/Hanhwa/archive/tmp_rust/handoff_test_1207/server_8171.pid",
+    "2026/Hanhwa/archive/tmp_rust/pymp-ei3u5ake/listener-xqx3sav1",
+    "2026/Hanhwa/archive/tmp_rust/handoff_target/.rustc_info.json",
+    "2026/Hanhwa/archive/tmp_rust/handoff_target/debug/build/ksdpa_desktop/2e6c5777c9902980/fingerprint/bin-KSDPA.json",
+    "2026/Hanhwa/archive/tmp_rust/handoff_target/debug/build/ksdpa_desktop/2e6c5777c9902980/fingerprint/bin-KSDPA",
+    "2026/Hanhwa/archive/tmp_rust/handoff_target/debug/incremental/KSDPA-1vfqs34tqsdai/s-houolc537g-0bdonr1-25ld2egoo1yrs3v17l71x4yjb/work-products.bin"
+   ]
+  }
+ },
+ "unregistered_changes": {
+  "2026/README.md": {
+   "count": 1,
+   "ext": {
+    ".md": 1
+   },
+   "recent": [
+    "2026/README.md"
+   ]
+  },
+  "2026/OIMNN": {
+   "count": 144,
+   "ext": {
+    ".log": 45,
+    ".json": 32,
+    ".py": 25,
+    ".png": 19,
+    ".pdf": 8,
+    ".pt": 8
+   },
+   "recent": [
+    "2026/OIMNN/theory/layerwise_ising_20261207/README.md",
+    "2026/OIMNN/README.md",
+    "2026/OIMNN/theory/layerwise_ising_20261207/make_fig_wb.log",
+    "2026/OIMNN/theory/layerwise_ising_20261207/figs/fig_wb.pdf",
+    "2026/OIMNN/theory/layerwise_ising_20261207/figs/fig_wb.png",
+    "2026/OIMNN/theory/layerwise_ising_20261207/make_fig_wb.py",
+    "2026/OIMNN/theory/layerwise_ising_20261207/gdiag.npy",
+    "2026/OIMNN/theory/layerwise_ising_20261207/wbref2.log",
+    "2026/OIMNN/theory/layerwise_ising_20261207/wbref2.json",
+    "2026/OIMNN/theory/layerwise_ising_20261207/from_wb.py",
+    "2026/OIMNN/theory/layerwise_ising_20261207/wbB.log",
+    "2026/OIMNN/theory/layerwise_ising_20261207/wbB.json"
+   ]
+  },
+  "2026/SejongFellowship": {
+   "count": 17,
+   "ext": {
+    ".md": 5,
+    ".txt": 4,
+    ".hwp": 2,
+    ".py": 2,
+    ".java": 2,
+    ".pdf": 1
+   },
+   "recent": [
+    "2026/SejongFellowship/DECISIONS.md",
+    "2026/SejongFellowship/iris_20261207/메일_산학협력단.md",
+    "2026/SejongFellowship/mail.pdf",
+    "2026/SejongFellowship/iris_20261207/입력값.md",
+    "2026/SejongFellowship/iris_20261207/README.md",
+    "2026/SejongFellowship/세종펠로우쉽_연구계획서_v2_실적추가3_증빙복원.hwp",
+    "2026/SejongFellowship/iris_20261207/RestoreEvid.java",
+    "2026/SejongFellowship/iris_20261207/Pages.java",
+    "2026/SejongFellowship/iris_20261207/실적4_특허공보2쪽_발명자.png",
+    "2026/SejongFellowship/세종펠로우쉽_연구계획서_v2_실적추가3.hwp",
+    "2026/SejongFellowship/README.md",
+    "2026/SejongFellowship/iris_20261207/check_hwp.py"
+   ]
+  },
+  "2026/OIMhardware": {
+   "count": 203,
+   "ext": {
+    ".log": 59,
+    ".npz": 49,
+    ".json": 46,
+    ".png": 23,
+    ".py": 21,
+    ".rpt": 3
+   },
+   "recent": [
+    "2026/OIMhardware/pcb_doim_20261205/kicad/hub_routes_revB.png",
+    "2026/OIMhardware/pcb_doim_20261205/kicad/doim64_routes_revB.png",
+    "2026/OIMhardware/pcb_doim_20261205/spice/embed_fig.py",
+    "2026/OIMhardware/pcb_doim_20261205/README.md",
+    "2026/OIMhardware/pcb_doim_20261205/spice/results/embed/netlist.log",
+    "2026/OIMhardware/pcb_doim_20261205/spice/results/embed/embed_fig.log",
+    "2026/OIMhardware/pcb_doim_20261205/spice/results/embed/embed_G22_s0.png",
+    "2026/OIMhardware/pcb_doim_20261205/spice/results/embed/G22_s0.npz",
+    "2026/OIMhardware/pcb_doim_20261205/spice/results/embed/G22_s0.log",
+    "2026/OIMhardware/pcb_doim_20261205/spice/results/embed/G22_s0.json",
+    "2026/OIMhardware/pcb_doim_20261205/spice/results/embed/check_maxcut8_s0_raw.npz",
+    "2026/OIMhardware/pcb_doim_20261205/spice/results/embed/check_maxcut8_s0_raw.log"
+   ]
+  }
+ },
+ "git_commits": [
+  {
+   "repo": "2026/Hanhwa/archive/tmp_rust/handoff_test_1207/KSDPA_RF",
+   "project": "Hanhwa",
+   "hash": "f4fe80a",
+   "time": "2026-12-07T08:01",
+   "subject": "받은판"
+  }
+ ],
+ "notes": [],
+ "last_activity": {
+  "fretsim": "2026-04-30",
+  "DiodeUnitDesign": "2026-11-09",
+  "beamnet": "2026-10-30",
+  "BoKo": "2026-11-24",
+  "PLOIM": "2026-12-07",
+  "fullwave": "2026-11-09",
+  "metasurantenna_draw": "2026-10-07",
+  "laggedOIM": "2026-11-09",
+  "RLSA": "2026-11-16",
+  "fdtd_gpu": "2026-10-31",
+  "archive-2026": "2026-11-30",
+  "EMsimulations": "2026-07-21",
+  "Dissertation": "2026-11-30",
+  "CombinatorialOptimization": "2026-10-16",
+  "sunflower_nn": "2026-11-10",
+  "Hanhwa": "2026-12-07",
+  "~2023": "2023-12-20",
+  "2025": "2025-12-22",
+  "2024": "2024-11-19",
+  "CV": "2026-11-23"
+ },
+ "summary": {
+  "headline": "dOIM 보드 회로(SPICE)가 위상 방정식을 따르는지 8·32셀과 2000셀 재생 시험으로 확인하고, 새 폴더 OIMNN에서 위상·이징 가중치 학습을 탐색했으며, 한화 최종발표 가안·IR 열해석 요청·패키지 인계 묶음을 만들었다.",
+  "projects": [
+   {
+    "id": "PLOIM",
+    "done": [
+     "Hopfield에서 γ(= sin α⟨sh⟩ − 2β)가 기억을 거르는 문턱이 되는지 검토해 `theory/gamma_memory_20261207/README.md`와 `figs/fig_prelim.png`로 정리했다(정적 구조는 연구자 제안대로, 동적 탐색은 좁은 조건에서만 됨).",
+     "정적 여유(약한 쪽 2 % 분위) 비교에서 저장 패턴 / 스핀 글라스 상태가 부하 0.05에서 0.55 / 0.06, 부하 0.10에서 0.35 / 0.08로 나왔다.",
+     "새 실행 없이 기존 자료로 γ/기억 그림 다섯 장(`fig_margin`, `fig_cue_basin`, `fig_random_start` 등)을 `make_fig_roles.py`와 같은 형식으로 `theory/gamma_memory_20261207/figs/`에 만들었다."
+    ],
+    "issues": [
+     "오늘 돌린 γ/기억 시험은 모두 N = 1000, 시드 하나의 예비 결과이고, 추가 실험은 연구자 지시로 보류함."
+    ],
+    "next": []
+   },
+   {
+    "id": "Hanhwa",
+    "done": [
+     "IR 열해석 요청 메일 `메일_열해석요청.md`와 첨부 `IR_열해석_요청조건표.xlsx`(시트 6개)를 `paperwork/2026-12/01_IR_열해석요청_1207/`에 만들었다(함형 `HO_ship_reference.obj`, 삼각형 18,191개; 고정 환경 하나에서 침로별 열해석 → IR 센서 위치별 탐지 확률 순서, 실시간 IR UI는 하지 않음).",
+     "최종발표 가안 `02_최종발표_1207/최종발표_가안.pptx` 36장(본문 22, 표지·목차·간지 8, 부록 6, 전 장 발표자 노트)과 `README.md`, 재생성 스크립트 `scripts/build_deck.py`를 만들었다.",
+     "패키지 해체분석 문서 10개(`해체분석/00_목차.md`에 덱 장 번호 대응·찾은 문제 모음 정리)를 쓰고 그 내용을 넣어 덱을 339장으로 늘렸으며, 전 장 PDF 렌더와 발표자 노트를 확인했다(코드 수정 없음).",
+     "인계용 `03_패키지_인계_1207/데스크톱_Rust_개발안내.md`를 썼다(Rust 29개 파일 13,709줄은 화면만 그리고 계산은 파이썬 서버가 함).",
+     "React 소스를 뺀 인계 묶음 `archive/handoff_1207/KSDPA_RF_rust_server_20261207.tar.gz`(4.6 MB)를 만들어 새 폴더에 풀어 시험했다(`land.geojson`은 서버 기동에 필요해 남김; 시험 폴더 `archive/tmp_rust/handoff_test_1207/KSDPA_RF`에 커밋 `f4fe80a` \"받은판\").",
+     "파일 4829개 변경 중 다수는 Rust 빌드 산출물(.timestamp 508, .d 446, .rmeta 370, 확장자 없음 1650)과 .png 1002개로 보인다."
+    ],
+    "issues": [
+     "실제 기상값(ERA5)·정지 함정 조건으로 조건표를 다시 만드는 작업은 '진행 중' 답만 있고 완료 여부가 기록에 없다.",
+     "메일의 [수신자], [이름], [희망 회신일]이 비어 있다.",
+     "2025 함정설계건조기준 개정 원문을 공개 자료에서 찾지 못해 발표 자료에 자리만 비워 둠.",
+     "해체분석 `00_목차.md`의 '정하실 것 10개'가 연구자 결정을 기다림.",
+     "인계 묶음은 아직 보내지 않았고, 발표 자료·문서는 커밋하지 않음."
+    ],
+    "next": [
+     "덱 구성은 연구자가 다시 지시할 예정(\"나중에 어떻게 구성해달라고 다시 요구할게\").",
+     "열해석 요청 발송 → 회신된 열해석 파일로 IR 시뮬레이션, IR 센서 위치별 탐지 확률 작업.",
+     "인계 묶음(Rust + 계산 서버)을 UI·IR 담당자에게 전달."
+    ]
+   }
+  ],
+  "other": [
+   "[OIMhardware, 미등록 / 세션 e8827483, cwd는 SejongFellowship] `pcb_doim_20261205`: 보드·제작 파일을 rev B로 닫았고, FPGA 빌드 0x12060756이 200 MHz를 충족했으며(셀 보드 여유 +0.069 ns, 허브 +0.009 ns), 호스트 패치 11h 단위 시험 106건과 `test_cal.py quick`·`test_host.py`·`wrongid`·`test_full.py`가 통과했다. 실물 측정은 없고 모두 시뮬레이션·정적 타이밍·설계 파일 대조다.",
+   "[OIMhardware] 2,048스핀 변형 Vivado 빌드가 XC7A35T에 핀 그대로 들어가고 200 MHz를 맞췄다(LUT 51.6 % → 63.6 %, WNS +0.069 → +0.101 ns). 자원·타이밍 확인용이고 동작 펌웨어는 아님. 2000개 확장을 막는 것은 링크(5레인, 한 주기 885스핀)와 ID 스위치 4비트로 보고됨.",
+   "[OIMhardware] SPICE 8셀·32셀 토러스·32셀 전결합 어닐링에서 회로가 dOIM 위상 방정식을 따랐다(38 µs 앞 예측 오차 중앙값 8셀 2.0–3.3°, 32셀 토러스 3.1°; 최적 컷 8셀 8/8, 32셀 토러스 3/4; 32셀 전결합 끝의 컷 58(멈춘 데까지)/56/55/58, 최대 58). 비교 도구의 반올림 결함(0.72° → 0.00°)을 고쳤고, 앞선 '전결합 8/8, 산포 1.7 kHz에서 3/8'은 틀린 통계로 정정했다(128개 출발로 성공률 44 %).",
+   "[OIMhardware] 셀의 dθ/dt가 사카구치–구라모토 항 + SHIL 항 꼴을 따르는지 확인했다: 분산 97–99 %가 두 사인으로 설명됨(진폭 오차 12–16 %, 공칭 셀 하나의 SPICE). 방정식에 없는 항이 몇 개 있고 두 항이 그대로 더해지지 않는다고 보고됨.",
+   "[OIMhardware] 스핀 부호 유지: 회로 8셀·32셀, 방정식 2000셀까지 굳은 뒤 부호가 바뀐 셀이 없었다(굳은 뒤 읽기 축과의 각 8셀 중앙값 8.2° / 최대 14.6°, 부호 경계 75°). 셀이 늘면 여유가 줄어드는 항목이 두 가지 있다고 보고됨.",
+   "[OIMhardware] 증거 그림 `evidence_sk32-1_h.png`, 회로도 `circuit_cell.png`·`circuit_bench32.png`를 만들고 README에 기록했으며, 배선된 64셀 보드의 셀 64개를 SPICE 셀 넷리스트와 부품 단위로 대조해 차이 0을 확인했다(`verify/spice_vs_board.py`).",
+   "[OIMhardware] 2000셀은 위상 방정식으로 돌리고 그중 32셀만 SPICE 회로로 바꿔 넣는 재생 시험대(`embed_tb.py`, `embed_fig.py`)를 만들어 돌렸다. 회로 셀은 닫힌 8셀·32셀 실행과 같은 정도로 방정식을 따랐다(회로 셀 8개에 코어 하나로 30분, 2000셀 모형 25초).",
+   "[OIMhardware] 제작 대상 정리: 64셀 보드 `doim64`(197.6 × 216.8 mm, 6층, 13장)와 허브 보드(236 × 188 mm, 6층, 1장), 제작 파일 `kicad/fab_doim64/`·`kicad/fab_hub/`(rev B). rev B 배선 그림 `doim64_routes_revB.png`·`hub_routes_revB.png`를 새로 그렸다(기존 `doim64_routes_full.png`는 12-05 옛 배선).",
+   "[OIMhardware 대기·막힌 점] 제작 주문 전 연구자 결정이 필요함(주문서에 6층, 선·간격 0.15 mm, 비아 0.5/0.25 mm 직접 기재 등). 루프 길이 확인의 호스트 허용 범위(계획 +2클록)가 측정 산포(스핀 상태에 따라 3클록까지)보다 좁음. 부호 확인은 09:22 기준 가리는 중이었고 이후 결과는 기록에 없음. 32셀 전결합 출발 4개 중 하나가 유지 구간에서 멈춤. 2셀 보드 FPGA 빌드는 20:52 요청 후 진행 중.",
+   "[OIMNN, 미등록·12-07 신설] PLOIM 세션(c7c5d054)에서 `2026/OIMNN`을 만들고 이론 노트 `theory/foundation_20261207/README.md`를 썼다. 사상 자체는 이미 알려져 있어 새로움은 Letter의 문턱 γ와 집단 진동수 Ω가 학습에서 무엇이 되는가에 걸어야 한다는 의견이 나왔고, 문헌은 하위 에이전트 조사라 인용 전 원문 대조가 필요함.",
+   "[OIMNN] `phase_fcn_20261207`: 지연·주입 없는 w = a·cos θ 망과 FCN의 동치를 유도하고, MNIST 10 epoch 비교에서 상자(a)가 충분히 크면 (a, θ) 모형이 (W, b) 모형과 같은 결과를 냈다.",
+   "[OIMNN] `lag_injection_20261207`: MNIST 784–256(ReLU)–10, 10 epoch에서 지연 4값 × 주입 곡선 96개(대조군 포함 508개 설정)를 탐색했다. 주입 ramp는 양자화기로 쓸 만하나 표준 방법보다 낫지 않았고 지연은 이득이 없었다. 이 실험은 고정 이징 문제가 아니라 미니배치 경사를 장으로 쓴 학습 규칙이었다고 README에 정정함.",
+   "[OIMNN] `fixed_ising_20261207`: MNIST 한 층(785 → 10, 제곱 오차, w = a·s)을 학습 입력 50,000장 전부로 만든 고정 이징 문제로 풀었고(에너지와 학습 손실의 잔차 5×10⁻¹⁶), 이 구조에서는 지연이 탐색으로 작용했다.",
+   "[OIMNN] `layerwise_ising_20261207`: 뒤쪽 층부터 푸는 층별 이징으로 785–128–10 이진 망이 40 sweep에 BinaryConnect + Adam 수준에 도달했다(시험 오류 5.71 ± 0.09 % 대 5.54 %). α 3π/16은 π/4와 같은 수준이고, 층 풀이를 0 K 하강으로 바꿔도 같은 값이라 지연 머신이 하강보다 낫다는 근거는 없음.",
+   "[OIMNN] 기준 비교: Adam 실수 (W, b) 시험 오류 2.83 %, 층별 연속 a cos θ 3.87 ± 0.08 %. (W, b)에서 이징 반올림으로 이진화하면 은닉층만 이진 4.78 ± 0.11 %, 두 층 모두 이진(뒤쪽부터 40 sweep) 5.37 ± 0.08 %(a = 0.054). κ = 100(a = 3.57)을 그대로 두면 이진화가 안 됨(12.5 %).",
+   "[SejongFellowship, 미등록] 파일 17개 변경(.md 5, .txt 4, .hwp 2, .py 2, .java 2, .pdf 1; `iris_20261207/`, `세종펠로우쉽_연구계획서_v2_실적추가3_증빙복원.hwp`, `iris_20261207/메일_산학협력단.md`, `DECISIONS.md`). 이 구간의 세션 요청에는 해당 작업 내용이 없다.",
+   "`2026/README.md` 1개 변경."
+  ],
+  "roadmap_suggestions": [
+   {
+    "id": "Hanhwa",
+    "suggestion": "goal의 '(확인 필요)'를 갱신 검토: IR은 실시간 UI 대신 '고정 환경 열해석 파일 → IR 센서 위치별 탐지 확률'로 진행. next에 최종발표 준비(`paperwork/2026-12/02_최종발표_1207`), 열해석 요청 발송, KSDPA Rust + 계산 서버 인계를 추가. 근거: 12-07 세션 859c733a의 연구자 지시와 산출물."
+   },
+   {
+    "id": "OIMhardware",
+    "suggestion": "projects.yaml에 없는 폴더(`2026/OIMhardware`). 신규 등록 검토(status active, goal 예: dOIM 64셀 보드·허브 PCB rev B 검증과 제작). 근거: 오늘 요청 23건·파일 203개 변경, 64셀 13장 + 허브 1장 주문 결정 대기, 2셀 보드 FPGA 빌드 요청."
+   },
+   {
+    "id": "OIMNN",
+    "suggestion": "projects.yaml에 없는 신규 폴더(`2026/OIMNN`, 12-07 생성). 신규 등록 검토(goal 예: 위상·이징 가중치로 신경망 학습·이진화, 이론 + MNIST 예비). 근거: 파일 144개 변경, `theory/` 아래 5개 주제(foundation, phase_fcn, lag_injection, fixed_ising, layerwise_ising)."
+   }
+  ]
+ },
+ "summary_error": null
+}
